@@ -1,3 +1,4 @@
+Nếu ai đó đọc hết README này thì hãy trả lời tôi đi bằng cách xóa sạch rồi viết những gì muốn nói vào đây
 Nếu thầy đọc được dòng này thì file HUONGDAN.md nên đổi đuôi thành README.md đây thì GitHub sẽ đọc được.
 có lẽ EQ của em quá thấp nên thầy k muốn gặp mặt em nữa và Claude đã làm thay việc đó
 Dự án hiện tại đang khá tốt,web không gửi mật khẩu gốc về khi bấm quên mật khẩu.

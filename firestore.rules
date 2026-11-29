@@ -1,0 +1,85 @@
+rules_version = '2';
+// Luật bảo mật – Phòng đo lường ảo KHTN 6 (chế độ thành phố). Quản trị tổng: cannv1974@gmail.com
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isSuper() { return signedIn() && request.auth.token.email == 'cannv1974@gmail.com' && request.auth.token.email_verified == true; }
+    function hasProf() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function prof() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isTeacher() { return hasProf() && prof().approved == true; }
+    function mySchool() { return prof().school; }
+    function teacherOf(s) { return isSuper() || (isTeacher() && mySchool() == s); }
+    function adminOf(s) { return isSuper() || (isTeacher() && prof().role == 'school_admin' && mySchool() == s); }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function dirMailOK(d) {
+      return !exists(/databases/$(database)/documents/dirmail/$(d))
+        || get(/databases/$(database)/documents/dirmail/$(d)).data.email == ''
+        || get(/databases/$(database)/documents/dirmail/$(d)).data.email == request.auth.token.email.lower();
+    }
+    function autoOK(uid, d) {
+      return request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/claims/$(d))
+        && get(/databases/$(database)/documents/claims/$(d)).data.uid == uid
+        && dirMailOK(d);
+    }
+    // Danh mục dùng chung
+    match /schools/{id} { allow read: if true; allow write: if isSuper(); }
+    match /dir/{id} { allow read: if true; allow write: if isSuper(); }
+    match /dirmail/{id} { allow read, write: if isSuper(); }
+    match /config/{id} { allow read: if true; allow write: if isSuper(); }
+    match /stats/{id} { allow read: if true; allow write: if signedIn(); }
+    // Mỗi họ tên trong danh sách giáo viên chỉ đăng ký được một tài khoản
+    match /claims/{id} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && exists(/databases/$(database)/documents/dir/$(id))
+        && get(/databases/$(database)/documents/dir/$(id)).data.school == request.resource.data.school;
+      allow update, delete: if isSuper();
+    }
+    // Hồ sơ giáo viên
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isSuper() || adminOf(resource.data.school));
+      allow create: if isSuper() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'teacher' && request.resource.data.approved == false
+        && request.resource.data.email == request.auth.token.email
+        && get(/databases/$(database)/documents/claims/$(request.resource.data.dirId)).data.uid == uid
+        && get(/databases/$(database)/documents/dir/$(request.resource.data.dirId)).data.school == request.resource.data.school);
+      allow update: if isSuper()
+        || (adminOf(resource.data.school) && request.auth.uid != uid && changed().hasOnly(['approved', 'approvedBy']))
+        || (signedIn() && request.auth.uid == uid && changed().hasOnly(['mustChange', 'approved', 'approvedBy', 'lastLogin'])
+            && (request.resource.data.approved == resource.data.approved
+                || (request.resource.data.approved == true && autoOK(uid, resource.data.dirId))));
+      allow delete: if isSuper();
+    }
+    // Danh sách học sinh của từng trường (đọc công khai để học sinh tìm tên mình)
+    match /roster/{sid} { allow read: if true; allow write: if teacherOf(sid); }
+    // Đề của trường
+    match /exams/{id} {
+      allow read: if true;
+      allow create: if isSuper() || (isTeacher() && request.resource.data.school == mySchool() && request.resource.data.ownerUid == request.auth.uid);
+      allow update, delete: if teacherOf(resource.data.school);
+    }
+    match /exambank/{id} {
+      allow read: if true;
+      allow create: if isSuper() || (isTeacher() && request.resource.data.school == mySchool());
+      allow update, delete: if teacherOf(resource.data.school);
+    }
+    // Kết quả: học sinh chỉ được nộp; giáo viên chỉ xem kết quả liên quan đến trường mình
+    match /results/{id} {
+      allow create: if signedIn() && request.resource.data.json is string && request.resource.data.json.size() < 300000
+        && request.resource.data.school is string && request.resource.data.examSchool is string;
+      allow read: if isSuper() || (isTeacher() && (resource.data.school == mySchool() || resource.data.examSchool == mySchool()));
+      allow delete: if adminOf(resource.data.examSchool) || adminOf(resource.data.school)
+        || (isTeacher() && resource.data.examOwner == request.auth.uid);
+      allow update: if false;
+    }
+    match /board/{id} { allow read: if true; allow create: if signedIn(); allow delete: if isSuper() || isTeacher(); allow update: if false; }
+    // Phiên chấm thẻ trực tiếp (máy chiếu ↔ điện thoại giáo viên)
+    match /live/{id} {
+      allow read: if teacherOf(resource.data.school);
+      allow create: if teacherOf(request.resource.data.school);
+      allow update: if teacherOf(resource.data.school) && request.resource.data.school == resource.data.school;
+      allow delete: if teacherOf(resource.data.school);
+    }
+  }
+}

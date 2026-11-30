@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 9 – Sự đa dạng của chất | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ===== Bổ sung cho Chương II – III ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #d9cce6;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;min-height:44px;color:var(--ink);touch-action:manipulation;transition:transform .15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{background:var(--c2);color:#fff;border-color:var(--c2);box-shadow:0 0 0 3px rgba(194,24,91,.25)}
+.chip.done{opacity:.35;pointer-events:none}
+.bins{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:640px){.bins{grid-template-columns:repeat(var(--n,2),1fr)}}
+.bin{border:2px dashed #cdbfdc;border-radius:14px;padding:10px;min-height:96px;background:#fdfbff;cursor:pointer;transition:background .2s}
+.bin:hover,.bin.hot{background:#f4ecfb}
+.bin h4{margin:0 0 6px;color:var(--c1);font-size:16px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#e6f6ec;border:1px solid #b6e2c6;border-radius:999px;padding:3px 10px;font-size:14px}
+.bin .in span.no{background:#fdecec;border-color:#f3c0c0}
+.bar{height:22px;border-radius:999px;background:#eee;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.bar b{position:absolute;right:8px;top:1px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{color:var(--c1)}
+.big{font-size:26px;font-weight:800;color:var(--c1)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600}
+.flow em{font-style:normal;color:var(--c2);font-weight:800}
+.tbl-res td.y{background:#e6f6ec;color:#0f5c31;font-weight:700}.tbl-res td.n{background:#fdecec;color:#8a1c1c;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="tabs">
+  <button class="on" data-tab="t1">🌍 Vật thể quanh ta</button>
+  <button data-tab="t2">🧱 Vật thể &amp; chất</button>
+  <button data-tab="t3">🔬 Thí nghiệm tính chất</button>
+  <button data-tab="t4">✅ Luyện tập</button>
+  <button data-tab="t5">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<section class="tab on" id="t1">
+  <div class="card goal">
+    <h2>Nhiệm vụ</h2>
+    <p style="margin:0">Xung quanh ta có rất nhiều <b>vật thể</b>. ① Chạm vào một thẻ vật thể, rồi chạm vào ô phù hợp để phân loại <b>vật thể tự nhiên</b> – <b>vật thể nhân tạo</b>. ② Tiếp tục phân loại <b>vật vô sinh</b> – <b>vật hữu sinh</b> (vật sống).</p>
+  </div>
+  <div class="card"><h2>① Tự nhiên hay nhân tạo?</h2><p class="hint">Vật thể tự nhiên có sẵn trong tự nhiên; vật thể nhân tạo do con người tạo ra.</p><div id="g1"></div></div>
+  <div class="card"><h2>② Vô sinh hay hữu sinh?</h2><p class="hint">Vật hữu sinh (vật sống) có các đặc trưng sống: trao đổi chất, lớn lên, sinh sản…; vật vô sinh thì không.</p><div id="g2"></div></div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="card goal">
+    <h2>Vật thể được tạo nên từ chất</h2>
+    <p style="margin:0">Mỗi vật thể được tạo nên từ một hay nhiều <b>chất</b>. Chọn chất chính tạo nên mỗi vật thể dưới đây.</p>
+  </div>
+  <div class="grid2">
+    <div class="card"><svg id="objSvg" class="stage" viewBox="0 0 600 300"></svg><p class="cap" id="objCap">Chạm vào ô chọn bên cạnh để xem vật thể.</p></div>
+    <div class="card"><div id="m1"></div></div>
+  </div>
+  <div class="card">
+    <h2>🔎 Chất có ở khắp nơi</h2>
+    <div class="tablewrap"><table class="data">
+      <tr><th>Nơi có chất</th><th>Ví dụ vật thể</th><th>Chất có trong vật thể</th></tr>
+      <tr><td>Vật thể tự nhiên</td><td>Không khí, nước biển, quặng, cây mía</td><td>Oxygen, nitrogen, muối ăn, nước, đường (saccharose)…</td></tr>
+      <tr><td>Vật thể nhân tạo</td><td>Xe đạp, bút chì, chai nhựa, ấm nhôm</td><td>Sắt, than chì, nhựa, nhôm…</td></tr>
+      <tr><td>Vật hữu sinh</td><td>Con người, cây lúa, con gà</td><td>Nước, tinh bột, chất đạm, chất béo…</td></tr>
+      <tr><td>Vật vô sinh</td><td>Hòn đá, cục muối, đám mây</td><td>Đá vôi, muối ăn, nước…</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="card goal">
+    <h2>Thí nghiệm ảo: Tìm hiểu tính chất của đường và muối ăn</h2>
+    <p style="margin:0">① Chọn chất. ② Lần lượt <b>quan sát</b>, <b>hoà vào nước</b>, <b>đun nóng</b>. ③ Ghi kết quả vào bảng và cho biết đó là <b>tính chất vật lí</b> hay <b>tính chất hoá học</b>.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <svg id="ex" class="stage" viewBox="0 0 640 380"></svg>
+      <div class="row"><span class="status" id="exStatus">Chọn chất và thao tác.</span></div>
+    </div>
+    <div class="card">
+      <h3>1. Chọn chất</h3>
+      <div class="seg" id="exSub"><button data-v="salt" class="on">🧂 Muối ăn</button><button data-v="sugar">🍬 Đường</button><button data-v="sand">🏖 Cát</button><button data-v="wax">🕯 Nến (paraffin)</button></div>
+      <h3>2. Thao tác</h3>
+      <div class="row"><button class="btn" id="aLook">👀 Quan sát</button><button class="btn" id="aWater">💧 Hoà vào nước</button><button class="btn warm" id="aHeat">🔥 Đun nóng</button><button class="btn ghost" id="aReset">↻ Làm lại</button></div>
+      <div class="fb" id="exFb"></div>
+      <h3>3. Hiện tượng thuộc loại tính chất nào?</h3>
+      <div class="row"><button class="btn ghost" id="kVL">Tính chất vật lí</button><button class="btn ghost" id="kHH">Tính chất hoá học</button></div>
+      <div class="fb" id="kFb"></div>
+    </div>
+  </div>
+  <div class="card"><h2>📋 Bảng kết quả</h2><div class="tablewrap"><table class="data tbl-res" id="exTbl"><tr><th>Chất</th><th>Thao tác</th><th>Hiện tượng</th><th>Loại tính chất</th></tr></table></div>
+  <p class="note">Ghi nhớ: Khi đun nóng, <b>đường</b> chảy lỏng, sau đó chuyển màu vàng → nâu → đen và có mùi khét: đã tạo thành <b>chất mới</b> (than) ⇒ tính chất hoá học. <b>Muối ăn</b> và <b>cát</b> không biến đổi; <b>nến</b> chỉ nóng chảy (vẫn là paraffin) ⇒ tính chất vật lí.</p></div>
+  <div class="card safety"><h2>⚠️ An toàn khi làm thí nghiệm thật</h2><ul class="tight"><li>Dùng kẹp ống nghiệm, hơ đều ống nghiệm trước khi đun tập trung; miệng ống nghiệm không hướng vào người.</li><li>Tắt đèn cồn bằng nắp, <b>không thổi</b>. Không nếm hoá chất trong phòng thí nghiệm.</li></ul></div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="card"><h2>🧩 Tính chất vật lí hay tính chất hoá học?</h2><div id="g3"></div></div>
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<section class="tab" id="t5">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 9: Sự đa dạng của chất</h2>
+  <ol>
+    <li>Xung quanh ta có rất nhiều <b>vật thể</b>: vật thể <b>tự nhiên</b> (có sẵn trong tự nhiên) và vật thể <b>nhân tạo</b> (do con người tạo ra); vật <b>vô sinh</b> (không có đặc trưng sống) và vật <b>hữu sinh</b> (vật sống).</li>
+    <li>Mọi vật thể đều được tạo nên từ <b>chất</b>. Chất có ở khắp nơi, trong mọi vật thể ⇒ <b>chất rất đa dạng</b>.</li>
+    <li><b>Tính chất vật lí</b>: thể (rắn, lỏng, khí), màu sắc, mùi, vị, hình dạng, kích thước, khối lượng riêng, tính tan, tính dẫn điện, dẫn nhiệt, nhiệt độ nóng chảy, nhiệt độ sôi…</li>
+    <li><b>Tính chất hoá học</b>: khả năng bị biến đổi thành <b>chất khác</b> (chất mới), ví dụ: bị đốt cháy, bị phân huỷ, sắt bị gỉ, đường bị cháy thành than…</li>
+  </ol>
+  <div class="key">🔑 Có chất mới tạo thành ⇒ tính chất hoá học. Không tạo chất mới (chỉ đổi thể, hình dạng, kích thước…) ⇒ tính chất vật lí.</div>
+</div>
+<div class="card"><h2>Cách tìm hiểu tính chất của chất</h2><ul class="tight"><li><b>Quan sát</b>: thể, màu sắc, hình dạng…</li><li><b>Dùng dụng cụ đo</b>: nhiệt kế (nhiệt độ sôi, nóng chảy), cân, ống đong (khối lượng riêng)…</li><li><b>Làm thí nghiệm</b>: hoà tan, đun nóng, đốt cháy…</li></ul></div>
+</section>
+</main>
+<script>const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+/* ===== Trò chơi phân loại: chạm thẻ rồi chạm ô (chạy tốt trên điện thoại) ===== */
+function sortGame(box, items, bins, { onDone } = {}) {
+  box.innerHTML = '';
+  let sel = null, right = 0, done = 0;
+  const chips = document.createElement('div'); chips.className = 'chips';
+  const grid = document.createElement('div'); grid.className = 'bins'; grid.style.setProperty('--n', Math.min(bins.length, 4));
+  const fbx = document.createElement('div'); fbx.className = 'fb';
+  const sc = document.createElement('div'); sc.className = 'row';
+  const order = items.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach(i => {
+    const it = items[i], b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = it.t;
+    b.onclick = () => { $$('.chip', chips).forEach(x => x.classList.remove('sel')); sel = { b, it }; b.classList.add('sel'); };
+    chips.appendChild(b);
+  });
+  bins.forEach((name, k) => {
+    const d = document.createElement('div'); d.className = 'bin';
+    d.innerHTML = `<h4>${name}</h4><div class="in"></div>`;
+    d.onclick = () => {
+      if (!sel) { toast('Hãy chạm chọn một thẻ trước, rồi chạm vào ô.'); return; }
+      const ok = sel.it.bin === k, sp = document.createElement('span');
+      sp.innerHTML = sel.it.t + (ok ? ' ✔' : ' ✘'); if (!ok) sp.className = 'no';
+      $('.in', d).appendChild(sp); sel.b.classList.remove('sel'); sel.b.classList.add('done');
+      done++; if (ok) right++;
+      feedback(fbx, ok ? 'good' : 'bad', (ok ? '✔ Đúng! ' : `✘ Chưa đúng – thẻ này thuộc ô "<b>${bins[sel.it.bin]}</b>". `) + (sel.it.e || ''));
+      sel = null; upd();
+      if (done === items.length) { toast(`Hoàn thành! Đúng ${right}/${items.length}.`); onDone && onDone(right, items.length); }
+    };
+    grid.appendChild(d);
+  });
+  const s = document.createElement('span'); s.className = 'score';
+  const again = document.createElement('button'); again.className = 'btn ghost'; again.textContent = '↻ Chơi lại';
+  again.onclick = () => sortGame(box, items, bins, { onDone });
+  const upd = () => s.textContent = `Đúng ${right}/${done} (còn ${items.length - done} thẻ)`;
+  sc.append(s, again); upd();
+  box.append(chips, grid, fbx, sc);
+}
+
+/* ===== Nối cột bằng ô chọn ===== */
+function matchGame(box, rows, opts) {
+  box.innerHTML = ''; box.classList.add('match');
+  rows.forEach(([left, ans]) => {
+    const r = document.createElement('div'); r.className = 'mrow';
+    r.innerHTML = `<div>${left}</div><select class="sel"><option value="">– chọn –</option>${opts.map(o => `<option>${o}</option>`).join('')}</select><div class="mk"></div>`;
+    r.dataset.a = ans; box.appendChild(r);
+  });
+  const row = document.createElement('div'); row.className = 'row';
+  const chk = document.createElement('button'); chk.className = 'btn main'; chk.textContent = '✔ Kiểm tra';
+  const sc = document.createElement('span'); sc.className = 'score';
+  chk.onclick = () => {
+    let k = 0;
+    $$('.mrow', box).forEach(r => { const ok = $('select', r).value === r.dataset.a; r.classList.toggle('ok', ok); r.classList.toggle('no', !ok); $('.mk', r).textContent = ok ? '✔' : '✘'; if (ok) k++; });
+    sc.textContent = `Đúng ${k}/${rows.length}`; if (k === rows.length) toast('Xuất sắc! Nối đúng tất cả.');
+  };
+  row.append(chk, sc); box.appendChild(row);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ===== TAB 1 ===== */
+sortGame($('#g1'), [
+  { t: '🌳 Cây xanh', bin: 0 }, { t: '⛰ Núi đá', bin: 0 }, { t: '🌊 Nước biển', bin: 0 }, { t: '🐟 Con cá', bin: 0 }, { t: '☁️ Đám mây', bin: 0 },
+  { t: '🚲 Xe đạp', bin: 1 }, { t: '✏️ Bút chì', bin: 1 }, { t: '🏠 Ngôi nhà', bin: 1 }, { t: '🧴 Chai nhựa', bin: 1 }, { t: '📱 Điện thoại', bin: 1 }
+], ['🌿 Vật thể tự nhiên', '🏭 Vật thể nhân tạo']);
+sortGame($('#g2'), [
+  { t: '🐶 Con chó', bin: 1 }, { t: '🌾 Cây lúa', bin: 1 }, { t: '🧒 Em học sinh', bin: 1 }, { t: '🍄 Cây nấm', bin: 1 }, { t: '🦠 Vi khuẩn', bin: 1 },
+  { t: '🪨 Hòn đá', bin: 0 }, { t: '🧂 Cục muối', bin: 0 }, { t: '🪑 Cái ghế', bin: 0 }, { t: '💧 Giọt nước', bin: 0 }, { t: '🍂 Chiếc lá khô đã rụng', bin: 0, e: 'Lá khô đã rụng không còn các đặc trưng sống.' }
+], ['🪨 Vật vô sinh', '🌱 Vật hữu sinh']);
+
+/* ===== TAB 2 ===== */
+(function () {
+  const svg = $('#objSvg');
+  const ART = {
+    'Lõi dây điện': `<path d="M40 150 C180 60 300 240 560 150" stroke="#e65100" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M40 150 C180 60 300 240 560 150" stroke="#ffb74d" stroke-width="10" fill="none" stroke-dasharray="1 0"/><text x="300" y="270" font-size="22" text-anchor="middle">🔌 vỏ nhựa – lõi kim loại màu đỏ</text>`,
+    'Cốc thuỷ tinh': `<path d="M230 60 h140 l-15 190 h-110z" fill="#b3e5fc" fill-opacity=".45" stroke="#0277bd" stroke-width="4"/><path d="M240 140 h120 l-8 105 h-104z" fill="#4fc3f7" opacity=".5"/>`,
+    'Lốp xe đạp': `<circle cx="300" cy="150" r="110" fill="none" stroke="#263238" stroke-width="26"/><circle cx="300" cy="150" r="90" fill="none" stroke="#90a4ae" stroke-width="4"/><circle cx="300" cy="150" r="10" fill="#607d8b"/>`,
+    'Ấm đun nước': `<ellipse cx="300" cy="190" rx="120" ry="70" fill="#cfd8dc" stroke="#546e7a" stroke-width="4"/><rect x="250" y="95" width="100" height="40" rx="10" fill="#b0bec5" stroke="#546e7a" stroke-width="4"/><path d="M420 180 l70 -50" stroke="#546e7a" stroke-width="14" stroke-linecap="round"/><path d="M240 100 Q300 30 360 100" fill="none" stroke="#3e2723" stroke-width="10"/>`,
+    'Ruột bút chì': `<polygon points="80,130 470,130 540,150 470,170 80,170" fill="#fbc02d" stroke="#8d6e63" stroke-width="3"/><polygon points="500,140 540,150 500,160" fill="#212121"/><text x="300" y="230" font-size="20" text-anchor="middle">vỏ gỗ – ruột màu đen</text>`,
+    'Cây mía': `<g stroke="#558b2f" stroke-width="22" stroke-linecap="round"><line x1="260" y1="280" x2="300" y2="40"/><line x1="330" y1="280" x2="350" y2="60"/></g><g stroke="#33691e" stroke-width="3"><line x1="250" y1="200" x2="305" y2="200"/><line x1="265" y1="120" x2="315" y2="120"/></g>`
+  };
+  const rows = [['Lõi dây điện', 'Đồng'], ['Cốc thuỷ tinh', 'Thuỷ tinh'], ['Lốp xe đạp', 'Cao su'], ['Ấm đun nước', 'Nhôm'], ['Ruột bút chì', 'Than chì'], ['Cây mía', 'Đường (saccharose)']];
+  matchGame($('#m1'), rows, ['Đồng', 'Thuỷ tinh', 'Cao su', 'Nhôm', 'Than chì', 'Đường (saccharose)']);
+  function show(name) { svg.innerHTML = `<rect width="600" height="300" fill="#fbf6ea"/>` + (ART[name] || ''); $('#objCap').textContent = name; }
+  $$('#m1 .mrow').forEach(r => { r.addEventListener('click', () => show($('div', r).textContent)); $('select', r).addEventListener('focus', () => show($('div', r).textContent)); });
+  show('Lõi dây điện');
+})();
+
+/* ===== TAB 3: thí nghiệm ===== */
+(function () {
+  const svg = $('#ex');
+  const SUB = {
+    salt: { name: 'Muối ăn', col: '#ffffff', look: 'Chất rắn, dạng hạt, màu trắng, không mùi, vị mặn.', water: ['Muối tan hết trong nước, tạo nước muối trong suốt.', 'VL'], heat: ['Muối không chảy, không đổi màu (muối nóng chảy ở khoảng 801 °C – cao hơn nhiều so với ngọn lửa đèn cồn).', 'VL'], heatCols: ['#ffffff'] },
+    sugar: { name: 'Đường', col: '#fffdf5', look: 'Chất rắn, dạng hạt, màu trắng, không mùi, vị ngọt.', water: ['Đường tan hết trong nước, tạo nước đường trong suốt.', 'VL'], heat: ['Đường chảy lỏng, chuyển vàng → nâu → đen, có mùi khét: tạo thành than và hơi nước (chất mới).', 'HH'], heatCols: ['#fffdf5', '#f6d365', '#c47f1a', '#5d3a12', '#1b1b1b'] },
+    sand: { name: 'Cát', col: '#e0c48c', look: 'Chất rắn, dạng hạt nhỏ, màu vàng nâu, không mùi.', water: ['Cát không tan, lắng xuống đáy cốc.', 'VL'], heat: ['Cát không biến đổi.', 'VL'], heatCols: ['#e0c48c'] },
+    wax: { name: 'Nến (paraffin)', col: '#fff3e0', look: 'Chất rắn, màu trắng ngà, mềm, không mùi.', water: ['Nến không tan, nổi trên mặt nước.', 'VL'], heat: ['Nến nóng chảy thành chất lỏng trong suốt; để nguội lại đông đặc – vẫn là paraffin, không tạo chất mới.', 'VL'], heatCols: ['#fff3e0', '#ffe0b2', '#fff8e1'] }
+  };
+  let cur = 'salt', last = null, stop = null, tblKeys = new Set();
+  const base = () => `<rect width="640" height="380" fill="#fdfbff"/><rect x="0" y="340" width="640" height="40" fill="#d7ccc8"/>`;
+  function lamp(on) {
+    return `<g transform="translate(150 250)"><path d="M-45 90 q0 -55 45 -60 q45 5 45 60z" fill="#e3f2fd" stroke="#78909c" stroke-width="3"/><rect x="-6" y="10" width="12" height="22" fill="#bdbdbd"/>${on ? `<path d="M0 -40 q-16 26 0 50 q16 -24 0 -50z" fill="#ffb300"><animate attributeName="d" values="M0 -40 q-16 26 0 50 q16 -24 0 -50z;M0 -46 q-14 28 0 56 q14 -26 0 -56z;M0 -40 q-16 26 0 50 q16 -24 0 -50z" dur=".5s" repeatCount="indefinite"/></path><path d="M0 -15 q-7 12 0 25 q7 -12 0 -25z" fill="#64b5f6"/>` : ''}</g>`;
+  }
+  function tube(col, tilt = 0, fx = '') {
+    return `<g transform="translate(150 70) rotate(${tilt} 0 120)"><rect x="-16" y="0" width="32" height="170" rx="16" fill="#e1f5fe" fill-opacity=".55" stroke="#546e7a" stroke-width="3"/><path d="M-13 130 h26 v24 a13 13 0 0 1 -26 0z" fill="${col}" stroke="#9e9e9e"/>${fx}<rect x="-24" y="40" width="70" height="10" rx="4" fill="#8d6e63"/></g>`;
+  }
+  function draw(mode, col) {
+    const S0 = SUB[cur]; col = col || S0.col;
+    let s = base();
+    if (mode === 'water') {
+      const sinks = cur === 'sand', floats = cur === 'wax', dis = !sinks && !floats;
+      s += `<path d="M380 120 h160 l-10 210 h-140z" fill="#b3e5fc" fill-opacity=".35" stroke="#0277bd" stroke-width="4"/><rect x="386" y="170" width="148" height="158" fill="#81d4fa" opacity=".45"/>`;
+      if (sinks) for (let i = 0; i < 40; i++) s += `<circle cx="${395 + Math.random() * 130}" cy="${318 + Math.random() * 8}" r="3" fill="#c8a55a"/>`;
+      if (floats) s += `<rect x="430" y="160" width="50" height="16" rx="4" fill="#fff3e0" stroke="#bcaaa4"/>`;
+      if (dis) s += `<text x="460" y="260" font-size="18" text-anchor="middle" fill="#01579b">dung dịch trong suốt</text>`;
+      s += `<text x="460" y="105" font-size="18" text-anchor="middle">Cốc nước + ${S0.name.toLowerCase()}</text>`;
+      s += `<g transform="translate(160 160)"><ellipse cx="0" cy="40" rx="70" ry="20" fill="#eceff1" stroke="#90a4ae"/><ellipse cx="0" cy="32" rx="45" ry="12" fill="${S0.col}" stroke="#bdbdbd"/></g>`;
+    } else {
+      s += lamp(mode === 'heat') + tube(col, mode === 'heat' ? 0 : 0, mode === 'heat' && cur === 'sugar' && col === '#1b1b1b' ? `<path d="M0 -10 q-10 -20 0 -40 q10 -20 0 -40" stroke="#9e9e9e" stroke-width="5" fill="none" opacity=".6"/>` : '');
+      s += `<text x="420" y="80" font-size="20" font-weight="700" fill="#6a1070">${S0.name}</text>`;
+      s += `<circle cx="470" cy="210" r="90" fill="#fff" stroke="#7e57c2" stroke-width="4"/><circle cx="470" cy="210" r="70" fill="${col}" stroke="#bdbdbd"/>`;
+      if (mode !== 'heat' || cur !== 'wax') for (let i = 0; i < 30; i++) { const a = Math.random() * 6.28, r = Math.random() * 55; s += `<rect x="${470 + r * Math.cos(a)}" y="${210 + r * Math.sin(a)}" width="7" height="7" fill="${cur === 'sand' ? '#b8913f' : '#e0e0e0'}" transform="rotate(${Math.random() * 90} ${470 + r * Math.cos(a)} ${210 + r * Math.sin(a)})"/>`; }
+      s += `<text x="470" y="330" font-size="15" text-anchor="middle">🔍 kính lúp</text>`;
+    }
+    svg.innerHTML = s;
+  }
+  function addRow(act, text, kind) {
+    const key = cur + act; if (tblKeys.has(key)) return; tblKeys.add(key);
+    const tr = document.createElement('tr'); tr.innerHTML = `<td>${SUB[cur].name}</td><td>${act}</td><td style="text-align:left">${text}</td><td class="pend">?</td>`;
+    tr.dataset.k = kind || ''; $('#exTbl').appendChild(tr);
+  }
+  $$('#exSub button').forEach(b => b.onclick = () => { $$('#exSub button').forEach(x => x.classList.toggle('on', x === b)); cur = b.dataset.v; last = null; stop && stop(); draw('look'); $('#exStatus').textContent = 'Đã chọn: ' + SUB[cur].name; $('#exFb').className = 'fb'; $('#kFb').className = 'fb'; });
+  $('#aLook').onclick = () => { stop && stop(); draw('look'); last = ['Quan sát', SUB[cur].look, 'VL']; feedback($('#exFb'), 'info', '👀 ' + SUB[cur].look); addRow(...last); $('#kFb').className = 'fb'; };
+  $('#aWater').onclick = () => { stop && stop(); draw('water'); last = ['Hoà vào nước', ...SUB[cur].water]; feedback($('#exFb'), 'info', '💧 ' + SUB[cur].water[0]); addRow(...last); $('#kFb').className = 'fb'; };
+  $('#aHeat').onclick = () => {
+    stop && stop(); const cols = SUB[cur].heatCols; let t = 0;
+    $('#exStatus').textContent = '🔥 Đang đun…'; feedback($('#exFb'), 'info', 'Đang đun nóng, hãy quan sát…'); $('#kFb').className = 'fb';
+    stop = loop(dt => {
+      t += dt; const k = Math.min(cols.length - 1, Math.floor(t / 1.2));
+      draw('heat', cols[k]);
+      if (t > cols.length * 1.2 + .3) { stop(); stop = null; draw('heat', cols[cols.length - 1]); last = ['Đun nóng', ...SUB[cur].heat]; feedback($('#exFb'), 'info', '🔥 ' + SUB[cur].heat[0]); $('#exStatus').textContent = 'Đun xong.'; addRow(...last); }
+    });
+  };
+  function judge(k) {
+    if (!last) { feedback($('#kFb'), 'bad', 'Hãy thực hiện một thao tác trước.'); return; }
+    const ok = last[2] === k;
+    feedback($('#kFb'), ok ? 'good' : 'bad', ok ? (k === 'HH' ? '✔ Đúng! Có chất mới tạo thành ⇒ tính chất hoá học.' : '✔ Đúng! Không có chất mới tạo thành ⇒ tính chất vật lí.') : '✘ Chưa đúng. Hãy tự hỏi: có tạo thành chất mới không?');
+    const rows = $$('#exTbl tr'); const r = rows.find(x => x.children[0] && x.children[0].textContent === SUB[cur].name && x.children[1].textContent === last[0]);
+    if (r && ok) { r.children[3].textContent = k === 'HH' ? 'Hoá học' : 'Vật lí'; r.children[3].className = k === 'HH' ? 'n' : 'y'; }
+  }
+  $('#kVL').onclick = () => judge('VL'); $('#kHH').onclick = () => judge('HH');
+  $('#aReset').onclick = () => { stop && stop(); tblKeys.clear(); $$('#exTbl tr').slice(1).forEach(r => r.remove()); last = null; draw('look'); $('#exFb').className = 'fb'; $('#kFb').className = 'fb'; };
+  draw('look');
+})();
+
+/* ===== TAB 4 ===== */
+sortGame($('#g3'), [
+  { t: 'Nước sôi ở 100 °C', bin: 0 }, { t: 'Đồng dẫn điện tốt', bin: 0 }, { t: 'Muối ăn tan trong nước', bin: 0 }, { t: 'Đường có vị ngọt', bin: 0 }, { t: 'Nước đá tan thành nước lỏng', bin: 0 }, { t: 'Oxygen là chất khí không màu', bin: 0 },
+  { t: 'Củi cháy thành than và tro', bin: 1 }, { t: 'Đinh sắt bị gỉ', bin: 1 }, { t: 'Đường đun lâu hoá đen', bin: 1 }, { t: 'Thức ăn bị ôi thiu', bin: 1 }, { t: 'Cồn cháy trong không khí', bin: 1 }, { t: 'Đá vôi bị nung thành vôi sống', bin: 1 }
+], ['📏 Tính chất vật lí', '⚗️ Tính chất hoá học']);
+buildQuiz($('#quiz'), [
+  { q: 'Vật thể nào sau đây là vật thể tự nhiên?', o: ['Con sông', 'Cái bàn', 'Quyển vở', 'Xe máy'], a: 0 },
+  { q: 'Vật thể nào sau đây là vật thể nhân tạo?', o: ['Cái cốc', 'Cây bàng', 'Hòn núi', 'Con mèo'], a: 0 },
+  { q: 'Vật nào sau đây là vật hữu sinh (vật sống)?', o: ['Con gà', 'Hòn đá', 'Chiếc xe đạp', 'Bức tượng'], a: 0 },
+  { q: 'Chất có ở đâu?', o: ['Ở khắp nơi, trong mọi vật thể', 'Chỉ có trong vật thể tự nhiên', 'Chỉ có trong vật thể nhân tạo', 'Chỉ có trong vật sống'], a: 0 },
+  { q: 'Lõi dây điện thường được làm bằng chất nào?', o: ['Đồng', 'Cao su', 'Nhựa', 'Thuỷ tinh'], a: 0, e: 'Đồng dẫn điện tốt nên dùng làm lõi dây điện; vỏ bọc làm bằng nhựa cách điện.' },
+  { q: 'Đâu là tính chất vật lí của nước?', o: ['Sôi ở 100 °C (ở áp suất thường)', 'Bị phân huỷ thành khí hydrogen và oxygen bằng dòng điện', 'Tác dụng với vôi sống', 'Bị biến đổi thành chất khác'], a: 0 },
+  { q: 'Hiện tượng nào thể hiện tính chất hoá học?', o: ['Than cháy tạo thành khí carbon dioxide', 'Thuỷ tinh nóng chảy', 'Muối tan trong nước', 'Nước bay hơi'], a: 0 },
+  { q: 'Khi đun nóng, đường chuyển màu đen và có mùi khét. Đây là', o: ['tính chất hoá học, vì có chất mới tạo thành', 'tính chất vật lí, vì đường đổi màu', 'tính chất vật lí, vì đường nóng chảy', 'không phải tính chất của đường'], a: 0 },
+  { q: 'Để biết nhiệt độ sôi của một chất lỏng, ta dùng cách nào?', o: ['Dùng nhiệt kế đo khi chất lỏng sôi', 'Quan sát màu sắc', 'Ngửi mùi', 'Cân khối lượng'], a: 0 },
+  { q: 'Nhóm nào chỉ gồm các tính chất vật lí?', o: ['Màu sắc, mùi, tính tan, nhiệt độ sôi', 'Màu sắc, tính cháy, tính tan', 'Bị gỉ, nhiệt độ sôi, mùi', 'Bị phân huỷ, khối lượng riêng'], a: 0 }
+]);
+</script>
+</body>
+</html>

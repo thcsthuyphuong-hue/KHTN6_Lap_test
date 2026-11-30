@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Bài 7 – Đo thời gian | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+main{padding-top:8px}
+.digital{font-family:"Courier New",monospace;font-weight:700;font-size:clamp(34px,9vw,54px);background:#1c2a1f;color:#7cff6b;
+  border-radius:12px;padding:6px 16px;text-align:center;letter-spacing:2px;text-shadow:0 0 8px rgba(124,255,107,.5)}
+.digital.small{font-size:30px}
+.bigbtn{min-height:56px;font-size:18px;flex:1 1 120px}
+#react{height:220px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:22px;font-weight:700;color:#fff;background:#6a1b9a;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;padding:10px}
+#react.wait{background:#c62828}
+#react.go{background:#2e7d32}
+.laps{max-height:180px;overflow:auto}
+</style>
+</head>
+<body>
+
+<nav class="tabs">
+  <button class="on" data-tab="t1">⏱ Đồng hồ bấm giây</button>
+  <button data-tab="t2">🕰 Đo chu kì con lắc</button>
+  <button data-tab="t3">⚡ Phản xạ &amp; cổng quang</button>
+  <button data-tab="tx">🧰 Các loại đồng hồ</button>
+  <button data-tab="t4">✅ Luyện tập</button>
+  <button data-tab="t5">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<!-- ============ TAB 1 ============ -->
+<section class="tab on" id="t1">
+  <div class="card goal">
+    <h2>Làm quen với đồng hồ bấm giây</h2>
+    <p style="margin:0">Đồng hồ bấm giây điện tử có <b>ĐCNN 0,01 s</b>. Nút <span class="kbd">Bấm</span> để bắt đầu/dừng, <span class="kbd">Vòng</span> để ghi lại thời điểm mà đồng hồ vẫn chạy, <span class="kbd">Về 0</span> để đưa đồng hồ về số 0 trước mỗi lần đo.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <svg id="swDial" class="stage" viewBox="0 0 320 320" style="max-width:340px;margin:0 auto;background:transparent;border:0"></svg>
+      <div class="digital" id="swDig">00:00,00</div>
+      <div class="row">
+        <button class="btn main bigbtn" id="swStart">▶ Bấm</button>
+        <button class="btn bigbtn" id="swLap">⚑ Vòng</button>
+        <button class="btn ghost bigbtn" id="swReset">⟲ Về 0</button>
+      </div>
+      <div class="laps"><table class="data" id="lapTbl"><thead><tr><th>Vòng</th><th>Thời gian vòng</th><th>Tổng</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>🎯 Trò chơi: Ước lượng 10 giây</h2>
+      <p>Màn hình sẽ bị <b>che</b>. Em bấm bắt đầu, đếm thầm trong đầu, rồi bấm dừng khi nghĩ đã đúng <b>10 giây</b>.</p>
+      <div class="row">
+        <label class="lbl">Mục tiêu:</label>
+        <div class="seg" id="segGoal"><button data-v="5">5 s</button><button data-v="10" class="on">10 s</button><button data-v="30">30 s</button></div>
+      </div>
+      <div class="digital small" id="gDig">??:??</div>
+      <div class="row"><button class="btn warm bigbtn" id="gBtn">▶ Bắt đầu</button></div>
+      <div class="fb" id="gFb"></div>
+      <p class="note" id="gBest"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="t2">
+  <div class="card goal">
+    <h2>Nhiệm vụ</h2>
+    <p style="margin:0"><b>Chu kì</b> của con lắc là thời gian để con lắc thực hiện <b>một dao động</b> (đi từ biên này sang biên kia rồi quay về chỗ cũ). Một dao động diễn ra rất nhanh, nên ta đo thời gian của <b>10 dao động</b> rồi chia cho 10 để kết quả chính xác hơn.</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <svg id="pend" class="stage" viewBox="0 0 420 380"></svg>
+      <div class="row">
+        <button class="btn main" id="pGo">▶ Thả con lắc</button>
+        <button class="btn ghost" id="pStop">■ Giữ lại</button>
+        <label class="lbl" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pCount"> Hiện bộ đếm dao động</label>
+      </div>
+      <label class="lbl">Chiều dài dây: <span id="pLv" class="pill"></span></label>
+      <input type="range" id="pL" min="0.25" max="1.5" step="0.05" value="1">
+      <label class="lbl">Góc kéo lệch ban đầu: <span id="pAv" class="pill"></span></label>
+      <input type="range" id="pA" min="4" max="15" step="1" value="10">
+    </div>
+    <div class="card">
+      <h3>Đồng hồ bấm giây</h3>
+      <div class="digital small" id="p2Dig">00:00,00</div>
+      <div class="row">
+        <button class="btn main bigbtn" id="p2Start">▶ Bấm</button>
+        <button class="btn ghost bigbtn" id="p2Reset">⟲ Về 0</button>
+      </div>
+      <div class="row">
+        <label class="lbl">Thời gian 10 dao động:</label>
+        <input class="num" id="pAns" inputmode="decimal"> <span>s</span>
+        <button class="btn main" id="pCheck">Ghi &amp; kiểm tra</button>
+      </div>
+      <div class="fb" id="pFb"></div>
+      <div class="tablewrap"><table class="data" id="pTbl"><thead><tr><th>Chiều dài dây</th><th>t (10 dao động)</th><th>Chu kì T = t : 10</th><th>Giá trị chuẩn</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">Gợi ý: đo với nhiều chiều dài dây khác nhau. Em thấy chu kì thay đổi thế nào khi dây dài hơn?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="t3">
+  <div class="grid2">
+    <div class="card">
+      <h2>⚡ Đo thời gian phản xạ của em</h2>
+      <p>Chạm vào ô bên dưới để bắt đầu. Khi ô chuyển sang <b style="color:#2e7d32">MÀU XANH</b>, hãy chạm thật nhanh!</p>
+      <div id="react">Chạm để bắt đầu</div>
+      <div class="tablewrap" style="margin-top:10px"><table class="data" id="rTbl"><thead><tr><th>Lần</th><th>Thời gian phản xạ</th></tr></thead><tbody></tbody></table></div>
+      <p id="rAvg" class="note"></p>
+    </div>
+    <div class="card">
+      <h2>🚦 Cổng quang điện và đồng hồ hiện số</h2>
+      <p>Viên bi lăn trên máng nghiêng, đi qua <b>cổng quang A</b> và <b>cổng quang B</b>. Đồng hồ đo thời gian hiện số (ĐCNN 0,001 s) <b>tự động</b> đo thời gian bi đi từ A đến B. Em hãy thử bấm tay cùng lúc để so sánh!</p>
+      <svg id="ramp" class="stage" viewBox="0 0 520 300"></svg>
+      <label class="lbl">Độ nghiêng của máng: <span id="rAv" class="pill"></span></label>
+      <input type="range" id="rA" min="4" max="20" step="1" value="8">
+      <div class="row">
+        <button class="btn main" id="rGo">▶ Thả bi</button>
+        <button class="btn warm bigbtn" id="rHand">✋ BẤM TAY (A rồi B)</button>
+      </div>
+      <div class="tablewrap"><table class="data" id="gTbl"><thead><tr><th>Lần</th><th>Đồng hồ hiện số</th><th>Bấm tay</th><th>Chênh lệch</th></tr></thead><tbody></tbody></table></div>
+      <div class="fb" id="rFb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="t4">
+  <div class="card">
+    <h2>🔁 Đổi đơn vị thời gian</h2>
+    <div class="row">
+      <span id="convQ" style="font-size:20px;font-weight:700"></span>
+      <input class="num" id="convIn" inputmode="decimal">
+      <span id="convU" style="font-weight:700"></span>
+      <button class="btn main" id="convBtn">Kiểm tra</button>
+      <button class="btn ghost" id="convNext">Câu khác</button>
+    </div>
+    <div class="fb" id="convFb"></div>
+    <p class="note">Đã làm đúng: <b id="convScore">0</b> câu</p>
+  </div>
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<!-- ============ TAB 5 ============ -->
+<section class="tab" id="t5">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 7: Đo thời gian</h2>
+  <ol>
+    <li>Đơn vị đo thời gian trong hệ đơn vị đo lường hợp pháp của nước ta là <b>giây (s)</b>; ngoài ra còn dùng phút (min), giờ (h), ngày, tuần, tháng, năm…</li>
+    <li>Dụng cụ đo thời gian: <b>đồng hồ</b> (đồng hồ treo tường, đồng hồ đeo tay, đồng hồ điện tử, đồng hồ bấm giây…).</li>
+    <li>Cần ước lượng khoảng thời gian cần đo để chọn đồng hồ phù hợp; đo khoảng thời gian ngắn, cần chính xác thì dùng <b>đồng hồ bấm giây</b>.</li>
+    <li>Các bước đo: ① ước lượng → ② chọn đồng hồ phù hợp → ③ hiệu chỉnh đồng hồ về số 0 → ④ thực hiện đo (bấm bắt đầu và kết thúc đúng lúc) → ⑤ đọc, ghi kết quả.</li>
+    <li>Thời gian phản ứng của tay người làm kết quả đo bằng tay có sai số; cổng quang điện giúp đo chính xác hơn.</li>
+  </ol>
+  <div class="key">🔑 1 h = 60 min = 3 600 s; 1 min = 60 s.</div>
+</div>
+
+  <div class="card">
+    <h2>Đơn vị đo thời gian</h2>
+    <p>Trong Hệ đơn vị đo lường hợp pháp của nước ta, đơn vị đo thời gian là <b>giây</b> (kí hiệu <b>s</b>).</p>
+    <div class="tablewrap"><table class="data">
+      <tr><th>1 phút (min)</th><th>1 giờ (h)</th><th>1 ngày</th><th>1 tuần</th></tr>
+      <tr><td>60 s</td><td>60 phút = 3 600 s</td><td>24 giờ</td><td>7 ngày</td></tr>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2>Dụng cụ đo thời gian</h2>
+    <p>Đồng hồ treo tường, đồng hồ đeo tay, đồng hồ bấm giây (cơ hoặc điện tử), đồng hồ đo thời gian hiện số dùng cổng quang điện…</p>
+  </div>
+  <div class="card">
+    <h2>Cách đo thời gian bằng đồng hồ bấm giây</h2>
+    <ol class="tight">
+      <li>Ước lượng khoảng thời gian cần đo để chọn đồng hồ phù hợp.</li>
+      <li>Hiệu chỉnh đồng hồ về vạch số 0 (nút Về 0 / Reset).</li>
+      <li>Thực hiện đo bằng cách nhấn nút Bấm (Start) để bắt đầu tính thời gian, nhấn nút Dừng (Stop) khi kết thúc.</li>
+      <li>Đọc và ghi kết quả đo.</li>
+    </ol>
+    <p class="note">Khi bấm tay, người đo luôn mất một khoảng <b>thời gian phản xạ</b> (khoảng 0,2 – 0,3 s), nên với những khoảng thời gian rất ngắn người ta dùng đồng hồ đo thời gian hiện số với cổng quang điện.</p>
+  </div>
+</section>
+<section class="tab" id="tx">
+  <div class="card goal">
+    <h2>Các loại đồng hồ – từ xưa đến nay</h2>
+    <p style="margin:0">Người xưa đo thời gian dựa vào những hiện tượng diễn ra <b>đều đặn</b>: bóng nắng di chuyển, cát chảy, nước nhỏ giọt, con lắc dao động… Ngày nay chúng ta dùng đồng hồ kim, đồng hồ điện tử, đồng hồ bấm giây.</p>
+  </div>
+  <div class="tgrid">
+    <div class="card tool">
+      <h2><span class="ic">☀️</span>Đồng hồ mặt trời</h2>
+      <svg id="mtSvg" class="stage" viewBox="0 0 420 260"></svg>
+      <div class="row"><label class="lbl">Giờ trong ngày:</label><input type="range" id="mtR" min="6" max="18" step="0.25" value="9" style="flex:1"><span class="pill" id="mtV"></span></div>
+      <p class="note">Một chiếc cọc (kim) cắm trên mặt chia giờ. Mặt Trời di chuyển trên bầu trời làm <b>bóng của cọc</b> quay dần; vị trí bóng cho biết giờ. Chỉ dùng được khi trời nắng.</p>
+    </div>
+    <div class="card tool">
+      <h2><span class="ic">⏳</span>Đồng hồ cát</h2>
+      <svg id="dcSvg" class="stage" viewBox="0 0 420 260"></svg>
+      <div class="row"><button class="btn warm" id="dcFlip">🔄 Lật đồng hồ</button><span class="pill" id="dcV">Đồng hồ cát 30 giây</span></div>
+      <p class="note">Cát mịn chảy qua lỗ nhỏ với tốc độ gần như không đổi. Cát chảy hết từ bầu trên xuống bầu dưới là hết một khoảng thời gian xác định (ví dụ 30 giây, 1 phút, 3 phút).</p>
+    </div>
+    <div class="card tool">
+      <h2><span class="ic">💧</span>Đồng hồ nước</h2>
+      <svg id="dnSvg" class="stage" viewBox="0 0 420 260"></svg>
+      <div class="row"><button class="btn warm" id="dnGo">▶ Cho nước chảy</button><button class="btn ghost" id="dnRs">↻ Đổ đầy lại</button><span class="pill" id="dnV"></span></div>
+      <p class="note">Nước nhỏ giọt đều từ bình trên xuống bình dưới có vạch chia. Mực nước trong bình dưới dâng lên đều đặn, đọc vạch chia để biết thời gian đã trôi qua. <i>(Mô phỏng chạy nhanh: 1 giây ứng với 1 phút)</i></p>
+    </div>
+    <div class="card tool">
+      <h2><span class="ic">🕰</span>Đồng hồ quả lắc</h2>
+      <svg id="qlSvg" class="stage" viewBox="0 0 420 260"></svg>
+      <div class="row"><button class="btn warm" id="qlGo">⏸ Dừng / ▶ Chạy</button></div>
+      <p class="note">Con lắc dao động đều đặn: mỗi lần lắc qua lắc lại, bánh răng đẩy kim giây nhích thêm một nấc. Đồng hồ quả lắc cần được lên dây cót hoặc thay pin.</p>
+    </div>
+  </div>
+  <div class="card tool" style="margin-top:14px">
+    <h2><span class="ic">⌚</span>Đồng hồ điện tử và đồng hồ bấm giây</h2>
+    <div class="row"><span class="lcd dark" id="dtV">00:00:00</span><span class="note">Đồng hồ điện tử – hiển thị số, ĐCNN 1 s</span></div>
+    <div class="specs"><span>Đồng hồ bấm giây cơ: ĐCNN 0,1 s – 0,2 s</span><span>Đồng hồ bấm giây điện tử: ĐCNN 0,01 s</span></div>
+    <p class="note">Đồng hồ bấm giây dùng đo những khoảng thời gian ngắn và cần độ chính xác cao: thi chạy, bơi, thí nghiệm (xem tab <b>⏱ Đồng hồ bấm giây</b>).</p>
+  </div>
+  <div class="card">
+    <h2>🎯 Thử thách: Đồng hồ nào hoạt động dựa vào hiện tượng nào?</h2>
+    <div id="mt7"></div>
+  </div>
+</section>
+
+</main>
+
+<script>/* ===== Thư viện dùng chung cho các thí nghiệm ảo ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+var TEX_DEC = ',';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* ================== LaTeX → MathML (bộ chuyển đổi gọn, chạy offline) ================== */
+const TEX_SYM = { times: '×', cdot: '·', approx: '≈', Rightarrow: '⇒', to: '→', rightarrow: '→', le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠',
+  Delta: 'Δ', pi: 'π', '%': '%', ldots: '…', pm: '±', circ: '°', '{': '{', '}': '}', div: ':' };
+function tex2mml(src) {
+  let i = 0;
+  const peek = () => src[i];
+  function readGroupRaw() { // đọc {…} thô (cho \text)
+    while (src[i] === ' ') i++;
+    if (src[i] !== '{') return src[i++] || '';
+    let depth = 0, s = '';
+    for (i++; i < src.length; i++) {
+      if (src[i] === '{') depth++;
+      else if (src[i] === '}') { if (depth === 0) { i++; break; } depth--; }
+      s += src[i];
+    }
+    return s;
+  }
+  function atom() {
+    while (src[i] === ' ') i++;
+    const c = src[i];
+    if (c === undefined) return '';
+    if (c === '{') {
+      if (src.substr(i, 3) === '{,}') { i += 3; return '<mn>' + TEX_DEC + '</mn>'; }
+      i++; const inner = seq('}'); i++; return '<mrow>' + inner + '</mrow>';
+    }
+    if (c === '\\') {
+      i++;
+      let name = '';
+      if (/[a-zA-Z]/.test(src[i])) { while (/[a-zA-Z]/.test(src[i])) name += src[i++]; }
+      else name = src[i++];
+      if (name === ',') return '<mspace width="0.17em"/>';
+      if (name === ';' || name === ':') return '<mspace width="0.28em"/>';
+      if (name === 'quad') return '<mspace width="1em"/>';
+      if (name === 'text' || name === 'mathrm' || name === 'textrm') return '<mtext>' + esc(readGroupRaw()) + '</mtext>';
+      if (name === 'frac') { const a = atom(), b = atom(); return `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`; }
+      if (name === 'sqrt') { const a = atom(); return `<msqrt><mrow>${a}</mrow></msqrt>`; }
+      if (TEX_SYM[name]) return '<mo>' + TEX_SYM[name] + '</mo>';
+      return '<mtext>' + esc(name) + '</mtext>';
+    }
+    if (/[0-9]/.test(c)) {
+      let s = '';
+      while (i < src.length) {
+        if (/[0-9]/.test(src[i])) s += src[i++];
+        else if (src.substr(i, 3) === '{,}' && /[0-9]/.test(src[i + 3])) { s += TEX_DEC; i += 3; }
+        else if (src[i] === '.' && /[0-9]/.test(src[i + 1])) { s += TEX_DEC; i++; }
+        else break;
+      }
+      return '<mn>' + s + '</mn>';
+    }
+    if (/[a-zA-Z]/.test(c)) { i++; return '<mi>' + c + '</mi>'; }
+    i++;
+    if (c === '~') return '<mspace width="0.28em"/>';
+    if (c === '-') return '<mo>−</mo>';
+    if (c === '*') return '<mo>×</mo>';
+    return '<mo>' + esc(c) + '</mo>';
+  }
+  function seq(stop) {
+    let out = '';
+    while (i < src.length && src[i] !== stop) {
+      while (src[i] === ' ') i++;
+      if (i >= src.length || src[i] === stop) break;
+      if (src[i] === '^' || src[i] === '_') { i++; out += '<mrow></mrow>'; continue; }
+      let base = atom();
+      while (src[i] === '^' || src[i] === '_') {
+        const op = src[i]; i++;
+        while (src[i] === ' ') i++;
+        if (op === '^' && src.substr(i, 5) === '\\circ') { i += 5; base += '<mi mathvariant="normal">°</mi>'; continue; }
+        const s = atom();
+        base = op === '^' ? `<msup><mrow>${base}</mrow><mrow>${s}</mrow></msup>` : `<msub><mrow>${base}</mrow><mrow>${s}</mrow></msub>`;
+      }
+      out += base;
+    }
+    return out;
+  }
+  const body = seq(undefined);
+  return '<math display="inline" displaystyle="true"><mrow>' + body + '</mrow></math>';
+}
+/* Thay mọi $…$ trong một chuỗi HTML bằng MathML */
+function texify(html) { return String(html).replace(/\$([^$]+)\$/g, (m, t) => tex2mml(t)); }
+
+
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.tex').forEach(el=>el.innerHTML=texify(el.innerHTML)));
+
+/* ===== Tiện ích cho tab "Các loại dụng cụ" ===== */
+let _ac;
+function beep(f = 2000, d = 0.12, n = 1, gap = 0.08) {
+  try {
+    _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+    let t = _ac.currentTime + 0.02;
+    for (let i = 0; i < n; i++) {
+      const o = _ac.createOscillator(), g = _ac.createGain();
+      o.type = 'square'; o.frequency.value = f; g.gain.value = 0.08;
+      o.connect(g); g.connect(_ac.destination); o.start(t); o.stop(t + d); t += d + gap;
+    }
+  } catch (_) {}
+}
+/* Trò chơi ghép: chọn dụng cụ phù hợp */
+function toolMatch(el, items, choices, title) {
+  el.classList.add('match');
+  const opts = '<option value="">– Chọn –</option>' + choices.map((c, i) => `<option value="${i}">${c}</option>`).join('');
+  el.innerHTML = items.map((it, i) => `<div class="mrow" data-i="${i}"><div>${i + 1}. ${it.q}</div><select class="sel">${opts}</select><div class="mk"></div></div>`).join('') +
+    `<div class="row"><button class="btn main">✔ Kiểm tra</button><button class="btn ghost">↻ Làm lại</button><span class="score"></span></div><div class="fb"></div>`;
+  const [bC, bR] = el.querySelectorAll('.row button'), sc = el.querySelector('.score'), fb = el.querySelector('.fb');
+  bC.onclick = () => {
+    let ok = 0, blank = 0;
+    el.querySelectorAll('.mrow').forEach(r => {
+      const it = items[+r.dataset.i], v = r.querySelector('select').value;
+      r.classList.remove('ok', 'no');
+      if (v === '') { blank++; r.querySelector('.mk').textContent = '❔'; return; }
+      const good = +v === it.a; if (good) ok++;
+      r.classList.add(good ? 'ok' : 'no'); r.querySelector('.mk').textContent = good ? '✅' : '❌';
+    });
+    sc.textContent = `Đúng ${ok}/${items.length}`;
+    if (blank) feedback(fb, 'info', 'Em hãy chọn đủ cho tất cả các dòng nhé.');
+    else if (ok === items.length) { feedback(fb, 'good', '🎉 Xuất sắc! Em đã chọn đúng tất cả.'); beep(1500, .08, 2); }
+    else feedback(fb, 'bad', 'Còn dòng chưa đúng (❌). Gợi ý: ' + items.filter((it, i) => { const r = el.querySelectorAll('.mrow')[i]; return r.classList.contains('no'); }).map(it => it.h || '').filter(Boolean).join(' ') );
+  };
+  bR.onclick = () => { el.querySelectorAll('.mrow').forEach(r => { r.classList.remove('ok', 'no'); r.querySelector('select').value = ''; r.querySelector('.mk').textContent = ''; }); sc.textContent = ''; fb.className = 'fb'; };
+}
+/* Thước có vạch chia (SVG) */
+function drawScale(g, { x0, y, len, unit, n, dir = -1, major = 10, mid = 5, label = i => i / major, lab = true, color = '#222', h = [8, 13, 19], fs = 13, ly = null }) {
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + i * unit, L = i % major === 0 ? h[2] : i % mid === 0 ? h[1] : h[0];
+    S('line', { x1: x, y1: y, x2: x, y2: y + dir * L, stroke: color, 'stroke-width': i % major === 0 ? 1.6 : 1 }, g);
+    if (lab && i % major === 0) S('text', { x, y: ly != null ? ly : y + dir * (h[2] + 6) + (dir > 0 ? fs * .8 : 0), 'text-anchor': 'middle', 'font-size': fs, fill: color, 'font-weight': 700, text: label(i) }, g);
+  }
+}
+
+/* ================== TAB: CÁC LOẠI ĐỒNG HỒ ================== */
+(function () {
+  const ms = $('#mtSvg'); if (!ms) return;
+  const R = $('#mtR');
+  function drawMT() {
+    const h = +R.value; ms.innerHTML = '';
+    const sx = 30 + (h - 6) / 12 * 360, sy = 90 - Math.sin((h - 6) / 12 * Math.PI) * 70;
+    S('rect', { x: 0, y: 0, width: 420, height: 260, fill: '#e3f2fd' }, ms);
+    S('circle', { cx: sx, cy: sy, r: 16, fill: '#ffca28', stroke: '#f57f17', 'stroke-width': 3 }, ms);
+    const cx = 210, cy = 200;
+    S('ellipse', { cx, cy, rx: 170, ry: 46, fill: '#d7ccc8', stroke: '#6d4c41', 'stroke-width': 3 }, ms);
+    for (let t = 6; t <= 18; t++) { const a = (t - 6) / 12 * Math.PI; const x = cx + 150 * Math.cos(a), y = cy - 40 * Math.sin(a); S('text', { x, y: y + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#4e342e', text: t }, ms); S('line', { x1: cx, y1: cy, x2: cx + 128 * Math.cos(a), y2: cy - 34 * Math.sin(a), stroke: '#a1887f', 'stroke-width': .8 }, ms); }
+    // bóng: ngược phía Mặt Trời
+    const a = (h - 6) / 12 * Math.PI, bx = cx + 140 * Math.cos(a), by = cy - 37 * Math.sin(a);
+    S('line', { x1: cx, y1: cy, x2: bx, y2: by, stroke: 'rgba(30,30,30,.65)', 'stroke-width': 7, 'stroke-linecap': 'round' }, ms);
+    S('line', { x1: cx, y1: cy, x2: cx, y2: cy - 60, stroke: '#3e2723', 'stroke-width': 6 }, ms);
+    const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    $('#mtV').textContent = `${hh} giờ ${mm ? mm + ' phút' : ''}`;
+  }
+  R.addEventListener('input', drawMT); drawMT();
+
+  /* --- Đồng hồ cát --- */
+  const dc = $('#dcSvg'); let p = 1, run = false, t0 = 0, T = 30000;
+  function drawDC() {
+    dc.innerHTML = ''; const cx = 210;
+    S('rect', { x: cx - 80, y: 14, width: 160, height: 14, rx: 4, fill: '#8d6e63' }, dc); S('rect', { x: cx - 80, y: 232, width: 160, height: 14, rx: 4, fill: '#8d6e63' }, dc);
+    const top = 1 - p; // phần cát còn ở trên: p = tỉ lệ đã chảy
+    const ht = 92 * (1 - p), hb = 92 * p;
+    S('path', { d: `M${cx - 62} ${130 - ht} L${cx + 62} ${130 - ht} L${cx + 6} 128 L${cx - 6} 128 Z`, fill: '#f4c430', transform: '', opacity: ht > 1 ? 1 : 0 }, dc);
+    S('path', { d: `M${cx - 66} 230 L${cx + 66} 230 L${cx + 20 + 46 * (1 - p)} ${230 - hb} L${cx - 20 - 46 * (1 - p)} ${230 - hb} Z`, fill: '#f4c430' }, dc);
+    if (run && p < 1) S('line', { x1: cx, y1: 128, x2: cx, y2: 230 - hb, stroke: '#f4c430', 'stroke-width': 3 }, dc);
+    S('path', { d: `M${cx - 70} 28 Q${cx - 70} 100 ${cx - 6} 130 Q${cx - 70} 160 ${cx - 70} 232 M${cx + 70} 28 Q${cx + 70} 100 ${cx + 6} 130 Q${cx + 70} 160 ${cx + 70} 232`, fill: 'none', stroke: '#5c8db8', 'stroke-width': 4 }, dc);
+    const left = Math.ceil((1 - p) * T / 1000);
+    $('#dcV').textContent = run && p < 1 ? `Còn ${left} giây` : p >= 1 ? 'Hết 30 giây – lật lại để đo tiếp' : 'Đồng hồ cát 30 giây';
+  }
+  function tickDC(t) { if (!run) return; p = Math.min(1, (t - t0) / T); drawDC(); if (p < 1) requestAnimationFrame(tickDC); else { run = false; beep(900, .2, 3); drawDC(); } }
+  $('#dcFlip').onclick = () => { p = 0; run = true; t0 = performance.now(); requestAnimationFrame(tickDC); };
+  p = 0; drawDC();
+
+  /* --- Đồng hồ nước --- */
+  const dn = $('#dnSvg'); let lv = 0, go = false, last = 0;
+  function drawDN() {
+    dn.innerHTML = '';
+    S('rect', { x: 140, y: 20, width: 140, height: 80, fill: '#e1f5fe', stroke: '#0277bd', 'stroke-width': 3 }, dn);
+    S('rect', { x: 142, y: 22 + 76 * lv / 60, width: 136, height: 76 * (1 - lv / 60), fill: '#4fc3f7' }, dn);
+    S('rect', { x: 205, y: 100, width: 10, height: 14, fill: '#0277bd' }, dn);
+    if (go && lv < 60) { const yd = 120 + (performance.now() / 4 % 40); S('circle', { cx: 210, cy: yd, r: 4, fill: '#29b6f6' }, dn); }
+    S('rect', { x: 150, y: 120, width: 120, height: 125, fill: '#e1f5fe', stroke: '#0277bd', 'stroke-width': 3 }, dn);
+    const hb = 120 * lv / 60; S('rect', { x: 152, y: 243 - hb, width: 116, height: hb, fill: '#4fc3f7' }, dn);
+    for (let i = 0; i <= 60; i += 10) { const y = 243 - 120 * i / 60; S('line', { x1: 268, y1: y, x2: 285, y2: y, stroke: '#01579b', 'stroke-width': 2 }, dn); S('text', { x: 290, y: y + 4, 'font-size': 12, fill: '#01579b', 'font-weight': 700, text: i + ' phút' }, dn); }
+    $('#dnV').textContent = `Đã trôi qua: ${Math.floor(lv)} phút`;
+  }
+  function tickDN(t) { if (!go) return; lv = Math.min(60, lv + (t - last) / 1000); last = t; drawDN(); if (lv < 60) requestAnimationFrame(tickDN); else { go = false; drawDN(); } }
+  $('#dnGo').onclick = () => { if (go) { go = false; return; } go = true; last = performance.now(); requestAnimationFrame(tickDN); };
+  $('#dnRs').onclick = () => { go = false; lv = 0; drawDN(); };
+  drawDN();
+
+  /* --- Đồng hồ quả lắc --- */
+  const ql = $('#qlSvg'); let qrun = true, tq = 0, lastQ = performance.now(), sec = 0;
+  function drawQL() {
+    ql.innerHTML = ''; const cx = 210;
+    S('rect', { x: cx - 70, y: 6, width: 140, height: 248, rx: 14, fill: '#6d4c41', stroke: '#3e2723', 'stroke-width': 3 }, ql);
+    S('circle', { cx, cy: 66, r: 50, fill: '#fffde7', stroke: '#3e2723', 'stroke-width': 3 }, ql);
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; S('line', { x1: cx + 44 * Math.sin(a), y1: 66 - 44 * Math.cos(a), x2: cx + 38 * Math.sin(a), y2: 66 - 38 * Math.cos(a), stroke: '#333', 'stroke-width': 2 }, ql); }
+    const now = new Date(); const H = now.getHours() % 12 + now.getMinutes() / 60, M = now.getMinutes();
+    const hand = (a, L, w, c) => S('line', { x1: cx, y1: 66, x2: cx + L * Math.sin(a), y2: 66 - L * Math.cos(a), stroke: c, 'stroke-width': w, 'stroke-linecap': 'round' }, ql);
+    hand(H * Math.PI / 6, 24, 4, '#222'); hand(M * Math.PI / 30, 36, 3, '#222'); hand(sec * Math.PI / 30, 40, 1.5, '#d32f2f');
+    S('rect', { x: cx - 52, y: 124, width: 104, height: 122, rx: 8, fill: '#4e342e' }, ql);
+    const th = 0.32 * Math.sin(tq * Math.PI); // chu kì 2 s
+    const lx = cx + 100 * Math.sin(th), ly = 128 + 100 * Math.cos(th);
+    S('line', { x1: cx, y1: 128, x2: lx, y2: ly, stroke: '#ffd54f', 'stroke-width': 3 }, ql);
+    S('circle', { cx: lx, cy: ly, r: 14, fill: '#ffb300', stroke: '#8d6e00', 'stroke-width': 2 }, ql);
+  }
+  function tickQL(t) { if (qrun) { const d = (t - lastQ) / 1000, before = Math.floor(tq); tq += d; if (Math.floor(tq) !== before) { sec = (sec + 1) % 60; } } lastQ = t; drawQL(); requestAnimationFrame(tickQL); }
+  sec = new Date().getSeconds(); requestAnimationFrame(tickQL);
+  $('#qlGo').onclick = () => { qrun = !qrun; };
+
+  /* --- Đồng hồ điện tử --- */
+  setInterval(() => { const d = new Date(), z = n => String(n).padStart(2, '0'); const e = $('#dtV'); if (e) e.textContent = `${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; }, 500);
+
+  toolMatch($('#mt7'), [
+    { q: 'Đồng hồ mặt trời', a: 0, h: 'Đồng hồ mặt trời đọc giờ theo bóng nắng của cọc.' },
+    { q: 'Đồng hồ cát', a: 1, h: 'Đồng hồ cát: cát chảy qua lỗ nhỏ.' },
+    { q: 'Đồng hồ nước', a: 2, h: 'Đồng hồ nước: nước nhỏ giọt đều.' },
+    { q: 'Đồng hồ quả lắc', a: 3, h: 'Đồng hồ quả lắc: con lắc dao động đều.' },
+    { q: 'Muốn đo thời gian chạy 60 m trong giờ thể dục, nên dùng', a: 4, h: 'Khoảng thời gian ngắn, cần chính xác → đồng hồ bấm giây.' }
+  ], ['Bóng của cọc thay đổi theo vị trí Mặt Trời', 'Cát chảy qua một lỗ nhỏ', 'Nước nhỏ giọt đều đặn', 'Con lắc dao động đều đặn', 'Đồng hồ bấm giây']);
+})();
+
+
+const now = () => performance.now() / 1000;
+function fmtTime(s) {
+  const m = Math.floor(s / 60), r = s - m * 60;
+  const cs = Math.floor(r * 100 + 1e-6);
+  return String(m).padStart(2, '0') + ':' + String(Math.floor(cs / 100)).padStart(2, '0') + ',' + String(cs % 100).padStart(2, '0');
+}
+/* Đồng hồ bấm giây dùng chung */
+function Stopwatch() { this.acc = 0; this.t0 = null; }
+Stopwatch.prototype.running = function () { return this.t0 !== null; };
+Stopwatch.prototype.value = function () { return this.acc + (this.t0 !== null ? now() - this.t0 : 0); };
+Stopwatch.prototype.toggle = function () { if (this.t0 === null) this.t0 = now(); else { this.acc += now() - this.t0; this.t0 = null; } };
+Stopwatch.prototype.reset = function () { this.acc = 0; this.t0 = null; };
+
+/* ================== TAB 1 ================== */
+(function () {
+  const svg = $('#swDial'), C = 160, R = 120;
+  S('rect', { x: 140, y: 6, width: 40, height: 22, rx: 5, fill: '#9e9e9e' }, svg);
+  S('circle', { cx: C, cy: C + 6, r: R + 24, fill: '#cfd8dc', stroke: '#78909c', 'stroke-width': 4 }, svg);
+  S('circle', { cx: C, cy: C + 6, r: R + 12, fill: '#fff' }, svg);
+  for (let i = 0; i < 120; i++) {
+    const a = (i / 120) * 2 * Math.PI - Math.PI / 2, big = i % 10 === 0, mid = i % 2 === 0;
+    const r1 = R - (big ? 14 : mid ? 8 : 4);
+    S('line', { x1: C + r1 * Math.cos(a), y1: C + 6 + r1 * Math.sin(a), x2: C + R * Math.cos(a), y2: C + 6 + R * Math.sin(a), stroke: '#222', 'stroke-width': big ? 2 : 1 }, svg);
+    if (big) S('text', { x: C + (R - 28) * Math.cos(a), y: C + 6 + (R - 28) * Math.sin(a) + 6, 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', text: i / 2 || 60 }, svg);
+  }
+  S('text', { x: C, y: C + 46, 'font-size': 12, 'text-anchor': 'middle', fill: '#555', text: 'giây' }, svg);
+  const hand = S('line', { x1: C, y1: C + 6, x2: C, y2: C + 6 - R + 4, stroke: '#d32f2f', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+  S('circle', { cx: C, cy: C + 6, r: 7, fill: '#d32f2f' }, svg);
+  const sw = new Stopwatch(); let lastLap = 0, laps = 0;
+  loop(() => {
+    const v = sw.value();
+    $('#swDig').textContent = fmtTime(v);
+    hand.setAttribute('transform', `rotate(${(v % 60) * 6} ${C} ${C + 6})`);
+  });
+  $('#swStart').onclick = () => { sw.toggle(); $('#swStart').textContent = sw.running() ? '■ Dừng' : '▶ Bấm'; };
+  $('#swLap').onclick = () => {
+    if (!sw.running()) return toast('Đồng hồ phải đang chạy mới ghi vòng được');
+    const v = sw.value(); laps++;
+    const tr = document.createElement('tr'); tr.innerHTML = `<td>${laps}</td><td>${fmt(v - lastLap, 2)} s</td><td>${fmt(v, 2)} s</td>`;
+    $('#lapTbl tbody').prepend(tr); lastLap = v;
+  };
+  $('#swReset').onclick = () => {
+    if (sw.running()) return toast('Hãy dừng đồng hồ trước khi đưa về 0');
+    sw.reset(); lastLap = 0; laps = 0; $('#lapTbl tbody').innerHTML = '';
+  };
+  // trò chơi ước lượng
+  let goal = 10, g0 = null, best = null;
+  $$('#segGoal button').forEach(b => b.onclick = () => { $$('#segGoal button').forEach(x => x.classList.toggle('on', x === b)); goal = +b.dataset.v; });
+  $('#gBtn').onclick = () => {
+    if (g0 === null) { g0 = now(); $('#gBtn').textContent = '■ Dừng'; $('#gDig').textContent = '??:??'; $('#gFb').className = 'fb'; }
+    else {
+      const t = now() - g0; g0 = null; $('#gBtn').textContent = '▶ Bắt đầu';
+      $('#gDig').textContent = fmtTime(t);
+      const e = Math.abs(t - goal), pct = e / goal * 100;
+      feedback($('#gFb'), pct < 5 ? 'good' : 'info', `Em dừng ở <b>${fmt(t, 2)} s</b>, lệch ${fmt(e, 2)} s (${fmt(pct, 0)}%). ${pct < 5 ? '🏆 Tuyệt vời!' : pct < 15 ? '👍 Khá tốt!' : 'Thử lại nhé!'}`);
+      if (best === null || e < best) { best = e; $('#gBest').textContent = 'Kỉ lục của em: lệch ' + fmt(best, 2) + ' s'; }
+    }
+  };
+})();
+
+/* ================== TAB 2: CON LẮC ================== */
+(function () {
+  const svg = $('#pend'), G = 9.8, PX = 220, O = { x: 210, y: 30 };
+  S('rect', { x: 120, y: 14, width: 180, height: 16, rx: 3, fill: '#6d4c41' }, svg);
+  S('rect', { x: 200, y: 30, width: 20, height: 6, fill: '#424242' }, svg);
+  const arcG = S('g', {}, svg);
+  const str = S('line', { x1: O.x, y1: O.y, x2: O.x, y2: 200, stroke: '#333', 'stroke-width': 1.6 }, svg);
+  const bob = S('circle', { cx: O.x, cy: 200, r: 14, fill: 'url(#gb)' }, svg);
+  const defs = S('defs', {}, svg);
+  const gr = S('radialGradient', { id: 'gb', cx: '35%', cy: '35%' }, defs);
+  S('stop', { offset: '0%', 'stop-color': '#fff' }, gr); S('stop', { offset: '100%', 'stop-color': '#1565c0' }, gr);
+  const cnt = S('text', { x: 400, y: 360, 'font-size': 18, 'text-anchor': 'end', 'font-weight': 700, fill: '#8e1f8f', text: '' }, svg);
+  const st = { L: 1, A0: 10, th: 0, w: 0, run: false, n: 0, prevW: 0 };
+  function period() { const a = st.A0 * Math.PI / 180; return 2 * Math.PI * Math.sqrt(st.L / G) * (1 + a * a / 16); }
+  function drawArc() {
+    arcG.innerHTML = '';
+    const r = st.L * PX, a = st.A0 * Math.PI / 180;
+    S('path', { d: `M${O.x - r * Math.sin(a)} ${O.y + r * Math.cos(a)} A${r} ${r} 0 0 0 ${O.x + r * Math.sin(a)} ${O.y + r * Math.cos(a)}`, fill: 'none', stroke: '#b39ddb', 'stroke-dasharray': '4 4' }, arcG);
+    S('line', { x1: O.x, y1: O.y, x2: O.x, y2: O.y + r + 20, stroke: '#ccc', 'stroke-dasharray': '3 4' }, arcG);
+  }
+  function place() {
+    const r = st.L * PX, x = O.x + r * Math.sin(st.th), y = O.y + r * Math.cos(st.th);
+    str.setAttribute('x2', x); str.setAttribute('y2', y); bob.setAttribute('cx', x); bob.setAttribute('cy', y);
+    cnt.textContent = $('#pCount').checked ? 'Số dao động: ' + st.n : '';
+  }
+  function reset() { st.run = false; st.th = -st.A0 * Math.PI / 180; st.w = 0; st.n = 0; drawArc(); place(); }
+  loop(dt => {
+    if (st.run) {
+      const sub = 20, h = dt / sub;
+      for (let i = 0; i < sub; i++) {
+        st.w += -(G / st.L) * Math.sin(st.th) * h;
+        st.th += st.w * h;
+        if (st.prevW < 0 && st.w >= 0) st.n++; // trở về biên ban đầu: tròn 1 dao động
+        st.prevW = st.w;
+      }
+    }
+    place();
+  });
+  const upd = () => { st.L = +$('#pL').value; st.A0 = +$('#pA').value; $('#pLv').textContent = fmt(st.L * 100, 0) + ' cm'; $('#pAv').textContent = st.A0 + '°'; reset(); };
+  $('#pL').oninput = upd; $('#pA').oninput = upd; $('#pCount').onchange = place;
+  $('#pGo').onclick = () => { reset(); st.run = true; st.prevW = 0; };
+  $('#pStop').onclick = reset;
+  upd();
+
+  const sw = new Stopwatch();
+  loop(() => $('#p2Dig').textContent = fmtTime(sw.value()));
+  $('#p2Start').onclick = () => { sw.toggle(); $('#p2Start').textContent = sw.running() ? '■ Dừng' : '▶ Bấm'; if (!sw.running()) $('#pAns').value = fmt(sw.value(), 2); };
+  $('#p2Reset').onclick = () => { if (sw.running()) return toast('Hãy dừng đồng hồ trước'); sw.reset(); };
+  $('#pCheck').onclick = () => {
+    const v = parseNum($('#pAns').value), fb = $('#pFb');
+    if (!(v > 0)) return feedback(fb, 'info', 'Hãy nhập thời gian của 10 dao động.');
+    const T = period(), T10 = 10 * T, e = Math.abs(v - T10) / T10;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${fmt(st.L * 100, 0)} cm</td><td>${fmt(v, 2)} s</td><td><b>${fmt(v / 10, 3)} s</b></td><td>${fmt(T, 3)} s</td>`;
+    $('#pTbl tbody').appendChild(tr);
+    if (e < 0.04) feedback(fb, 'good', `✔ Rất tốt! Chu kì đo được T = ${fmt(v, 2)} : 10 = <b>${fmt(v / 10, 3)} s</b> (giá trị chuẩn ${fmt(T, 3)} s, sai lệch ${fmt(e * 100, 1)}%).`);
+    else if (Math.abs(v - T) / T < 0.15) feedback(fb, 'bad', '✘ Hình như em chỉ đo <b>1 dao động</b>. Hãy đo thời gian của <b>10 dao động</b> rồi chia cho 10.');
+    else if (Math.abs(v - T10 / 2) / T10 < 0.06) feedback(fb, 'bad', '✘ Em đếm nhầm: mỗi lần con lắc đi từ biên này sang biên kia mới chỉ là <b>nửa dao động</b>. Một dao động là đi rồi quay về đúng chỗ cũ.');
+    else feedback(fb, 'bad', `✘ Sai lệch ${fmt(e * 100, 0)}% – khá lớn. Hãy bấm đồng hồ đúng lúc con lắc ở <b>biên</b> và đếm cẩn thận 10 dao động. Bật "Hiện bộ đếm dao động" để kiểm tra.`);
+  };
+})();
+
+/* ================== TAB 3 ================== */
+(function () {
+  // Thời gian phản xạ
+  const box = $('#react'); let state = 'idle', t0 = 0, timer = null, n = 0; const res = [];
+  box.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (state === 'idle' || state === 'done') {
+      state = 'wait'; box.className = 'wait'; box.textContent = 'Chờ màu xanh…';
+      timer = setTimeout(() => { state = 'go'; box.className = 'go'; box.textContent = 'CHẠM NGAY!'; t0 = now(); }, rnd(1500, 4000));
+    } else if (state === 'wait') {
+      clearTimeout(timer); state = 'done'; box.className = ''; box.textContent = '⚠️ Sớm quá! Chạm để thử lại';
+    } else if (state === 'go') {
+      const t = now() - t0; state = 'done'; box.className = '';
+      box.textContent = `${fmt(t, 3)} s – Chạm để đo lần nữa`; n++; res.push(t);
+      const tr = document.createElement('tr'); tr.innerHTML = `<td>${n}</td><td>${fmt(t, 3)} s</td>`; $('#rTbl tbody').appendChild(tr);
+      const avg = res.reduce((a, b) => a + b, 0) / res.length;
+      $('#rAvg').innerHTML = `Thời gian phản xạ trung bình: <b>${fmt(avg, 3)} s</b>. Mỗi lần bấm đồng hồ bằng tay, kết quả có thể bị sai khoảng chừng ấy thời gian!`;
+    }
+  });
+
+  // Máng nghiêng + cổng quang điện
+  const svg = $('#ramp'), PX = 400, S1 = 0.2, S2 = 0.8, ORG = { x: 50, y: 0 };
+  const st = { a: 8, run: false, t: 0, done: false, hand: [], tA: 0, tB: 0, trial: 0 };
+  const g = S('g', {}, svg), ball = S('circle', { r: 11, fill: '#ef6c00', stroke: '#bf360c', 'stroke-width': 2 }, svg);
+  const meter = S('g', {}, svg);
+  S('rect', { x: 330, y: 220, width: 170, height: 64, rx: 10, fill: '#37474f' }, meter);
+  S('rect', { x: 342, y: 230, width: 146, height: 34, rx: 4, fill: '#1c2a1f' }, meter);
+  const mTxt = S('text', { x: 480, y: 256, 'font-size': 24, 'text-anchor': 'end', fill: '#ff5252', 'font-family': 'monospace', 'font-weight': 700, text: '0.000' }, meter);
+  S('text', { x: 415, y: 279, 'font-size': 10, 'text-anchor': 'middle', fill: '#fff', text: 'Đồng hồ hiện số – ĐCNN 0,001 s' }, meter);
+  const acc = () => 5 / 7 * 9.8 * Math.sin(st.a * Math.PI / 180);
+  function geo() {
+    const a = st.a * Math.PI / 180, y0 = 40, top = { x: ORG.x, y: y0 };
+    return { a, top, pt: s => ({ x: top.x + s * PX * Math.cos(a), y: top.y + s * PX * Math.sin(a) }) };
+  }
+  function drawRamp() {
+    g.innerHTML = '';
+    const G2 = geo(), end = G2.pt(1.05);
+    S('line', { x1: G2.top.x - 10, y1: G2.top.y + 12, x2: end.x, y2: end.y + 12, stroke: '#8d6e63', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+    S('line', { x1: G2.top.x, y1: G2.top.y + 12, x2: G2.top.x, y2: 290, stroke: '#a1887f', 'stroke-width': 6 }, g);
+    S('line', { x1: 0, y1: 292, x2: 520, y2: 292, stroke: '#bcaaa4', 'stroke-width': 4 }, g);
+    [[S1, 'A'], [S2, 'B']].forEach(([s, n]) => {
+      const p = G2.pt(s), nx = -Math.sin(G2.a), ny = Math.cos(G2.a);
+      S('line', { x1: p.x - nx * 32, y1: p.y - ny * 32, x2: p.x + nx * 18, y2: p.y + ny * 18, stroke: '#455a64', 'stroke-width': 4 }, g);
+      S('line', { x1: p.x - nx * 30, y1: p.y - ny * 30, x2: p.x - nx * 0, y2: p.y - ny * 0, stroke: '#ff1744', 'stroke-width': 1, 'stroke-dasharray': '2 2' }, g);
+      S('text', { x: p.x - nx * 42, y: p.y - ny * 42, 'font-size': 15, 'font-weight': 700, 'text-anchor': 'middle', fill: '#8e1f8f', text: n }, g);
+    });
+    S('text', { x: 60, y: 285, 'font-size': 12, fill: '#6d4c41', text: 'AB = 60 cm' }, g);
+  }
+  function placeBall(s) {
+    const G2 = geo(), p = G2.pt(s);
+    ball.setAttribute('cx', p.x - Math.sin(G2.a) * 0); ball.setAttribute('cy', p.y + 12 - 11 / Math.cos(G2.a) * 1);
+  }
+  function setA() { st.a = +$('#rA').value; $('#rAv').textContent = st.a + '°'; st.run = false; drawRamp(); placeBall(0.03); }
+  $('#rA').oninput = setA;
+  loop(dt => {
+    if (!st.run) return;
+    st.t += dt;
+    const s = 0.03 + 0.5 * acc() * st.t * st.t;
+    const tA = st.tA, tB = st.tB;
+    if (st.t < tA) mTxt.textContent = '0.000';
+    else if (st.t < tB) mTxt.textContent = (st.t - tA).toFixed(3);
+    else mTxt.textContent = (tB - tA).toFixed(3);
+    if (s > 1.02) { st.run = false; placeBall(1.02); finish(); return; }
+    placeBall(s);
+  });
+  $('#rGo').onclick = () => {
+    const a = acc();
+    st.tA = Math.sqrt(2 * (S1 - 0.03) / a); st.tB = Math.sqrt(2 * (S2 - 0.03) / a);
+    st.t = 0; st.run = true; st.hand = []; mTxt.textContent = '0.000'; $('#rFb').className = 'fb';
+  };
+  $('#rHand').onclick = () => {
+    if (!st.run) return toast('Hãy thả bi trước rồi bấm khi bi qua A và qua B');
+    if (st.hand.length < 2) st.hand.push(st.t);
+    toast(st.hand.length === 1 ? 'Đã bấm lúc bi qua A' : 'Đã bấm lúc bi qua B');
+  };
+  function finish() {
+    st.trial++;
+    const auto = st.tB - st.tA;
+    const hand = st.hand.length === 2 ? st.hand[1] - st.hand[0] : null;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${st.trial}</td><td>${fmt(auto, 3)} s</td><td>${hand !== null ? fmt(hand, 2) + ' s' : '–'}</td><td>${hand !== null ? fmt(Math.abs(hand - auto), 2) + ' s' : '–'}</td>`;
+    $('#gTbl tbody').appendChild(tr);
+    feedback($('#rFb'), 'info', hand !== null
+      ? `Bấm tay lệch <b>${fmt(Math.abs(hand - auto), 2)} s</b> so với đồng hồ hiện số (${fmt(Math.abs(hand - auto) / auto * 100, 0)}%). Với khoảng thời gian ngắn như thế này, đồng hồ hiện số dùng cổng quang điện cho kết quả <b>chính xác hơn nhiều</b>.`
+      : 'Đồng hồ hiện số đã tự đo được thời gian bi đi từ A đến B. Lần sau hãy thử bấm nút "BẤM TAY" khi bi qua A và khi bi qua B để so sánh.');
+  }
+  setA();
+})();
+
+/* ================== TAB 4 ================== */
+(function () {
+  const U = { 'giờ': 3600, 'phút': 60, 'giây': 1, 'ngày': 86400 };
+  const pairs = [['phút', 'giây'], ['giờ', 'phút'], ['giờ', 'giây'], ['ngày', 'giờ'], ['giây', 'phút'], ['phút', 'giờ']];
+  const valsFor = { 'giây': [30, 90, 120, 150, 300, 3600], 'phút': [0.5, 1.5, 2, 15, 30, 45, 90, 120], 'giờ': [0.25, 0.5, 1, 1.5, 2, 3], 'ngày': [1, 2, 0.5, 7] };
+  let cur, score = 0; const nice = v => +v.toPrecision(10);
+  function next() {
+    const [a, b] = pairs[rndInt(0, pairs.length - 1)], vs = valsFor[a], v = vs[rndInt(0, vs.length - 1)];
+    cur = { b, ans: nice(v * U[a] / U[b]) };
+    $('#convQ').textContent = String(v).replace('.', ',') + ' ' + a + ' ='; $('#convU').textContent = b; $('#convIn').value = ''; $('#convFb').className = 'fb';
+  }
+  $('#convBtn').onclick = () => {
+    const v = parseNum($('#convIn').value); if (isNaN(v)) return;
+    if (Math.abs(v - cur.ans) < 1e-6 * Math.max(1, cur.ans)) { score++; $('#convScore').textContent = score; feedback($('#convFb'), 'good', '✔ Đúng rồi!'); setTimeout(next, 1100); }
+    else feedback($('#convFb'), 'bad', `✘ Chưa đúng. Đáp án: ${String(+cur.ans.toFixed(4)).replace('.', ',')} ${cur.b}.`);
+  };
+  $('#convNext').onclick = next; next();
+  buildQuiz($('#quiz'), [
+    { q: 'Đơn vị đo thời gian trong Hệ đơn vị đo lường hợp pháp của nước ta là', o: ['giây (s)', 'phút', 'giờ (h)', 'ngày'], a: 0 },
+    { q: '1 giờ bằng bao nhiêu giây?', o: ['3 600 s', '60 s', '360 s', '6 000 s'], a: 0 },
+    { q: 'Để đo thời gian chạy 60 m của học sinh trong giờ thể dục, nên dùng', o: ['đồng hồ bấm giây', 'đồng hồ treo tường', 'lịch', 'đồng hồ cát 1 giờ'], a: 0 },
+    { q: 'Để đo thời gian một viên bi lăn qua hai điểm cách nhau 20 cm (rất ngắn), nên dùng', o: ['đồng hồ đo thời gian hiện số với cổng quang điện', 'đồng hồ đeo tay', 'đồng hồ treo tường', 'đồng hồ bấm giây cơ bấm bằng tay'], a: 0, e: 'Thời gian rất ngắn, bấm tay sẽ sai số lớn do thời gian phản xạ.' },
+    { q: 'Trước khi đo bằng đồng hồ bấm giây, cần', o: ['đưa đồng hồ về số 0', 'bấm nút Vòng', 'cho đồng hồ chạy trước 5 giây', 'tắt đồng hồ'], a: 0 },
+    { q: 'Vì sao khi đo chu kì con lắc, người ta thường đo thời gian 10 dao động rồi chia cho 10?', o: ['Để giảm ảnh hưởng của sai số khi bấm đồng hồ', 'Vì đồng hồ không đo được thời gian ngắn', 'Để con lắc dao động nhanh hơn', 'Vì 1 dao động không có thời gian'], a: 0 },
+    { q: 'Khi dây treo con lắc dài hơn thì chu kì dao động', o: ['lớn hơn (dao động chậm hơn)', 'nhỏ hơn (dao động nhanh hơn)', 'không thay đổi', 'bằng 0'], a: 0 },
+    { q: 'Đồng hồ bấm giây hiển thị 01:25,40. Thời gian đo được là', o: ['85,40 s', '125,40 s', '1,2540 s', '25,40 s'], a: 0, e: '1 phút 25,40 giây = 60 + 25,40 = 85,40 s.' },
+    { q: 'ĐCNN của đồng hồ bấm giây điện tử hiển thị đến hàng phần trăm giây là', o: ['0,01 s', '0,1 s', '1 s', '0,001 s'], a: 0 },
+    { q: '2,5 phút bằng', o: ['150 giây', '250 giây', '125 giây', '25 giây'], a: 0 }
+  ]);
+})();
+</script>
+</body>
+</html>

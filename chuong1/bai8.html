@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Bài 8 – Đo nhiệt độ | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+main{padding-top:8px}
+.feel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.feel div{background:#f4eef9;border-radius:12px;padding:10px;text-align:center;font-weight:700}
+.feel .big{font-size:22px;display:block;margin-top:4px}
+.thermo-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.thermo-wrap>div:first-child{grid-column:1/-1}
+@media(min-width:620px){.thermo-wrap{grid-template-columns:2fr 1fr 1fr}.thermo-wrap>div:first-child{grid-column:auto}}
+.thermo-wrap svg{width:100%;display:block}
+.lens{border:2px solid #b38bd0;border-radius:14px;background:#fffef8}
+.steps{display:grid;gap:8px}
+.steps button{text-align:left}
+.steps button.done{background:#e6f6ec;color:#0f5c31}
+.clock{font-family:monospace;font-size:22px;font-weight:700;color:var(--c1)}
+</style>
+</head>
+<body>
+
+<nav class="tabs">
+  <button class="on" data-tab="t1">✋ Cảm giác nóng lạnh</button>
+  <button data-tab="t2">🌡 Nhiệt kế &amp; thang Celsius</button>
+  <button data-tab="t3">🤒 Nhiệt kế y tế</button>
+  <button data-tab="t4">🔁 °C và °F</button>
+  <button data-tab="tx">🧰 Các loại nhiệt kế</button>
+  <button data-tab="t5">✅ Luyện tập</button>
+  <button data-tab="t6">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<!-- ============ TAB 1 ============ -->
+<section class="tab on" id="t1">
+  <div class="card goal">
+    <h2>Thí nghiệm: Tay có "đo" đúng nhiệt độ không?</h2>
+    <p style="margin:0">Có ba bình nước: <b>A – nước nóng</b>, <b>B – nước ấm (bình thường)</b>, <b>C – nước lạnh</b>.<br>
+    ① Nhúng <b>tay trái vào bình A</b>, <b>tay phải vào bình C</b> và chờ một lúc. ② Rút ra rồi nhúng <b>cả hai tay vào bình B</b>. Hai tay cảm thấy thế nào?</p>
+  </div>
+  <div class="card safety">
+    <h2>⚠️ Lưu ý an toàn – rất quan trọng</h2>
+    <p style="margin:0">Đây là <b>thí nghiệm ảo</b> trên màn hình. Khi làm thí nghiệm thật, em <b>tuyệt đối không được dùng nước nóng thật</b> (nước sôi, nước vừa đun, nước nóng từ bình thủy…) để nhúng tay – <b>có thể bị bỏng</b>.<br>
+    Thí nghiệm thật chỉ dùng <b>nước ấm</b> (hơi ấm tay), nước thường và nước mát; phải do <b>thầy cô hoặc người lớn chuẩn bị và giám sát</b>. Em không tự ý đun nước hay mang nước nóng.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <svg id="bowls" class="stage" viewBox="0 0 660 300"></svg>
+      <div class="feel">
+        <div>✋ Tay trái cảm thấy<span class="big" id="feelL">–</span></div>
+        <div>Tay phải cảm thấy ✋<span class="big" id="feelR">–</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Tay trái</h3>
+      <div class="seg" id="handL"><button data-v="" class="on">Ngoài</button><button data-v="0">Bình A</button><button data-v="1">Bình B</button><button data-v="2">Bình C</button></div>
+      <h3>Tay phải</h3>
+      <div class="seg" id="handR"><button data-v="" class="on">Ngoài</button><button data-v="0">Bình A</button><button data-v="1">Bình B</button><button data-v="2">Bình C</button></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn warm" id="bThermo">🌡 Dùng nhiệt kế đo ba bình</button>
+        <button class="btn ghost" id="bReset">↻ Làm lại</button>
+      </div>
+      <h3>Nước trong bình B nóng hay lạnh?</h3>
+      <div class="row" id="bAsk">
+        <button class="btn ghost" data-a="hot">Nóng</button>
+        <button class="btn ghost" data-a="cold">Lạnh</button>
+        <button class="btn ghost" data-a="cant">Tay không cho biết chính xác</button>
+      </div>
+      <div class="fb" id="bFb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="tab" id="t2">
+  <div class="card goal">
+    <h2>Đo nhiệt độ của nước bằng nhiệt kế</h2>
+    <p style="margin:0">Nhiệt kế hoạt động dựa trên sự <b>nở vì nhiệt</b> của chất lỏng. Đun nóng hoặc làm lạnh nước, nhúng nhiệt kế vào nước, <b>chờ cột chất lỏng đứng yên</b> rồi đọc số chỉ (nhiệt kế có GHĐ 110 °C, ĐCNN 1 °C). Không để bầu nhiệt kế chạm đáy cốc, và đọc khi nhiệt kế <b>vẫn còn trong nước</b>.</p>
+  </div>
+  <div class="card">
+    <div class="thermo-wrap">
+      <div><svg id="lab" class="stage" viewBox="0 0 400 420"></svg></div>
+      <div><svg id="big" viewBox="0 0 150 470"></svg><p class="note" style="text-align:center;margin:0">Nhiệt kế (phóng to)</p></div>
+      <div><svg id="lens" class="lens" viewBox="0 0 90 120"></svg><p class="note" style="text-align:center;margin:0">🔍 Kính lúp ở mực chất lỏng</p>
+        <p style="text-align:center"><span class="pill" id="tClock">t = 0 s</span></p></div>
+    </div>
+    <div class="row">
+      <button class="btn warm" id="lLamp">🔥 Bật đèn cồn</button>
+      <button class="btn" id="lIce">🧊 Thêm đá</button>
+      <button class="btn" id="lDip">⬇ Nhúng nhiệt kế</button>
+      <label class="lbl" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="lBottom"> Bầu nhiệt kế chạm đáy cốc</label>
+      <div class="seg" id="lSpeed"><button data-v="1" class="on">×1</button><button data-v="5">×5</button><button data-v="20">×20</button></div>
+      <button class="btn ghost" id="lReset">↻ Làm lại</button>
+    </div>
+    <div class="row">
+      <label class="lbl">Số chỉ nhiệt kế:</label>
+      <input class="num" id="lAns" inputmode="decimal"> <span>°C</span>
+      <button class="btn main" id="lCheck">Ghi &amp; kiểm tra</button>
+    </div>
+    <div class="fb" id="lFb"></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>📈 Đồ thị nhiệt độ theo thời gian (các lần em đọc đúng)</h3>
+      <svg id="chart" viewBox="0 0 420 240" style="width:100%"></svg>
+    </div>
+    <div class="card">
+      <h3>📋 Bảng số liệu</h3>
+      <div class="tablewrap" style="max-height:240px;overflow:auto"><table class="data" id="lTbl"><thead><tr><th>Thời điểm</th><th>Em đọc</th><th>Đánh giá</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🛠 Chế tạo thang nhiệt độ Celsius</h2>
+    <p>Năm 1742, nhà khoa học Celsius chọn hai mốc: nhiệt độ của <b>nước đá đang tan là 0 °C</b> và của <b>hơi nước đang sôi là 100 °C</b>, rồi chia khoảng giữa thành 100 phần bằng nhau, mỗi phần là 1 °C. Em hãy làm lại điều đó với một nhiệt kế <b>chưa có vạch chia</b>!</p>
+    <div class="grid2">
+      <svg id="cel" class="stage" viewBox="0 0 360 400" style="max-width:420px"></svg>
+      <div>
+        <div class="steps">
+          <button class="btn ghost" id="c1">① Nhúng bầu nhiệt kế vào nước đá đang tan</button>
+          <button class="btn ghost" id="c2">② Đánh dấu vạch ở mực chất lỏng</button>
+          <button class="btn ghost" id="c3">③ Đưa bầu nhiệt kế vào hơi nước đang sôi</button>
+          <button class="btn ghost" id="c4">④ Đánh dấu vạch ở mực chất lỏng</button>
+          <button class="btn ghost" id="c5">⑤ Chia khoảng giữa thành 100 phần bằng nhau</button>
+          <button class="btn ghost" id="c6">⑥ Thử đo nhiệt độ phòng học</button>
+          <button class="btn ghost" id="c0">↻ Làm lại</button>
+        </div>
+        <div class="fb" id="cFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="tab" id="t3">
+  <div class="card goal">
+    <h2>Đo thân nhiệt bằng nhiệt kế y tế</h2>
+    <p style="margin:0">Nhiệt kế y tế có GHĐ 42 °C và ĐCNN 0,1 °C. Ống nhiệt kế có một <b>chỗ thắt</b> nhỏ gần bầu, nên khi lấy ra khỏi cơ thể, mực chất lỏng <b>không tự tụt xuống</b> → phải <b>vẩy</b> trước mỗi lần đo.</p>
+  </div>
+  <div class="card">
+    <h2>1. Nhiệt kế y tế thủy ngân</h2>
+    <div class="row">
+      <label class="lbl">Người được đo:</label>
+      <div class="seg" id="mPat"><button data-v="0" class="on">👧 Bạn Lan</button><button data-v="1">👦 Bạn Nam</button><button data-v="2">👴 Ông Ba</button></div>
+    </div>
+    <svg id="med" class="stage" viewBox="0 0 640 150"></svg>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <div class="steps">
+          <button class="btn ghost" id="m1">Bước 1: Dùng bông y tế lau sạch thân và bầu nhiệt kế</button>
+          <button class="btn ghost" id="m2">Bước 2: Vẩy mạnh cho chất lỏng tụt xuống</button>
+          <button class="btn ghost" id="m3">Bước 3: Đặt bầu nhiệt kế vào nách, kẹp cánh tay lại</button>
+          <button class="btn ghost" id="m4">Bước 4: Lấy nhiệt kế ra để đọc</button>
+        </div>
+        <p>Thời gian kẹp nách: <span class="clock" id="mClock">0:00</span> <span class="note">(mô phỏng nhanh: 1 giây ≈ 30 giây thật)</span></p>
+      </div>
+      <div>
+        <svg id="mLens" class="lens" viewBox="0 0 120 70" style="width:100%;max-width:360px"></svg>
+        <p class="note" style="text-align:center;margin:2px 0">🔍 Kính lúp ở đầu cột chất lỏng</p>
+        <div class="row">
+          <label class="lbl">Thân nhiệt đọc được:</label>
+          <input class="num" id="mAns" inputmode="decimal"> <span>°C</span>
+          <button class="btn main" id="mCheck">Kiểm tra</button>
+        </div>
+        <div class="fb" id="mFb"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2. Nhiệt kế y tế điện tử</h2>
+    <div class="grid2">
+      <svg id="ele" class="stage" viewBox="0 0 520 170"></svg>
+      <div class="steps">
+        <button class="btn ghost" id="e1">Bước 1: Lau sạch đầu kim loại của nhiệt kế</button>
+        <button class="btn ghost" id="e2">Bước 2: Bấm nút khởi động</button>
+        <button class="btn ghost" id="e3">Bước 3: Đặt đầu kim loại của nhiệt kế xuống lưỡi</button>
+        <button class="btn ghost" id="e4">Bước 4: Chờ tín hiệu "bíp", rút nhiệt kế ra đọc</button>
+        <button class="btn ghost" id="e5">Bước 5: Tắt nút khởi động</button>
+        <div class="fb" id="eFb"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="tab" id="t4">
+  <div class="card goal">
+    <h2>Em có biết? Thang nhiệt độ Fa-ren-hai (Fahrenheit)</h2>
+    <p style="margin:0">Ở các nước nói tiếng Anh, người ta đo nhiệt độ theo độ <b>Fa-ren-hai (°F)</b>: nhiệt độ của nước đá đang tan là 32 °F, của hơi nước đang sôi là 212 °F (có 180 khoảng chia).<br>
+    Cách quy đổi: <b class="tex">$t(^\circ\text{F}) = t(^\circ\text{C}) \times 1{,}8 + 32$</b></p>
+  </div>
+  <div class="grid2">
+    <div class="card"><svg id="fc" class="stage" viewBox="0 0 420 460" style="max-width:480px;margin:0 auto"></svg></div>
+    <div class="card">
+      <label class="lbl">Kéo để thay đổi nhiệt độ: <span class="pill" id="fcV"></span></label>
+      <input type="range" id="fcR" min="-20" max="110" step="1" value="37">
+      <div class="row">
+        <button class="btn ghost" data-t="0">🧊 Nước đá tan</button>
+        <button class="btn ghost" data-t="25">🏠 Phòng học</button>
+        <button class="btn ghost" data-t="37">🧍 Thân nhiệt</button>
+        <button class="btn ghost" data-t="100">♨️ Nước sôi</button>
+      </div>
+      <h3>Máy đổi nhanh</h3>
+      <div class="row"><input class="num" id="cIn" inputmode="decimal" value="30"> °C = <b id="cOut"></b></div>
+      <div class="row"><input class="num" id="fIn" inputmode="decimal" value="104"> °F = <b id="fOut"></b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 5 ============ -->
+<section class="tab" id="t5">
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<!-- ============ TAB 6 ============ -->
+<section class="tab" id="t6">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 8: Đo nhiệt độ</h2>
+  <ol>
+    <li><b>Nhiệt độ</b> là số đo độ "nóng", "lạnh" của vật. Cảm giác của tay <b>không</b> cho biết chính xác nhiệt độ → phải đo bằng nhiệt kế.</li>
+    <li>Nhiệt kế thường dùng hoạt động dựa trên <b>sự dãn nở vì nhiệt</b> của chất lỏng (rượu, dầu…); ngoài ra có nhiệt kế điện tử, nhiệt kế hồng ngoại, nhiệt kế dán.</li>
+    <li>Thang nhiệt độ <b>Celsius</b>, đơn vị <b>°C</b>: nhiệt độ của nước đá đang tan là 0 °C, của nước đang sôi là 100 °C.</li>
+    <li>Các bước đo: ① ước lượng → ② chọn nhiệt kế phù hợp → ③ hiệu chỉnh nhiệt kế (với nhiệt kế y tế: vẩy cho chất lỏng xuống) → ④ cho bầu nhiệt kế tiếp xúc với vật cần đo, chờ ổn định → ⑤ mắt nhìn vuông góc, đọc kết quả theo vạch gần nhất.</li>
+    <li>Thân nhiệt bình thường của người khoảng <b>37 °C</b>.</li>
+  </ol>
+  <div class="key">🔑 Mở rộng: thang Fahrenheit (°F): nước đá tan 32 °F, nước sôi 212 °F; <b class="tex">$t(^\circ\text{F}) = t(^\circ\text{C}) \times 1{,}8 + 32$</b>.</div>
+</div>
+
+  <div class="card">
+    <h2>Em đã học</h2>
+    <ul class="tight">
+      <li><b>Nhiệt độ</b> là số đo mức độ nóng, lạnh của một vật.</li>
+      <li>Đơn vị đo nhiệt độ thường dùng ở nước ta là <b>độ C</b>, kí hiệu <b>°C</b>.</li>
+      <li><b>Nhiệt kế</b> là dụng cụ để đo nhiệt độ. Có nhiều loại nhiệt kế khác nhau: nhiệt kế dầu (phòng thí nghiệm), nhiệt kế y tế thủy ngân hoặc dầu, nhiệt kế rượu (đo nhiệt độ phòng), nhiệt kế hồng ngoại, nhiệt kế điện tử…</li>
+      <li>Cảm giác nóng lạnh của tay <b>không</b> cho biết chính xác nhiệt độ của vật.</li>
+      <li>Thang Celsius: nước đá đang tan là <b>0 °C</b>, hơi nước đang sôi là <b>100 °C</b>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Lưu ý an toàn</h2>
+    <p>Cẩn thận khi vẩy nhiệt kế, tránh va chạm với các vật khác. Khi đọc kết quả tránh cầm vào bầu nhiệt kế. Thủy ngân là chất độc dễ bay hơi. Nếu làm vỡ nhiệt kế, đừng sờ vào thủy ngân hoặc các mảnh thủy tinh, cần báo ngay cho giáo viên hoặc người phụ trách phòng thí nghiệm.</p>
+  </div>
+</section>
+<section class="tab" id="tx">
+  <div class="card goal">
+    <h2>Các loại nhiệt kế thường gặp</h2>
+    <p style="margin:0">Mỗi loại nhiệt kế có <b>GHĐ</b>, <b>ĐCNN</b> và cách dùng riêng. Chọn đúng nhiệt kế giúp đo nhanh, chính xác và an toàn.</p>
+  </div>
+  <div class="card tool">
+    <h2><span class="ic">🔫</span>Nhiệt kế hồng ngoại (đo không chạm)</h2>
+    <div class="specs"><span>GHĐ: khoảng 32 °C – 42,9 °C (đo thân nhiệt)</span><span>ĐCNN: 0,1 °C</span><span>Thời gian đo: khoảng 1 giây</span></div>
+    <svg id="hnSvg" class="stage" viewBox="0 0 860 230"></svg>
+    <div class="row" id="hnBtns">
+      <button class="btn ghost" data-k="0">🙂 Trán bạn Lan</button>
+      <button class="btn ghost" data-k="1">🤒 Trán bạn Minh</button>
+      <button class="btn ghost" data-k="2">🧑‍🏫 Trán thầy giáo</button>
+      <span class="lcd dark" id="hnV">--.- °C</span>
+    </div>
+    <div class="fb" id="hnFb"></div>
+    <ol class="howto">
+      <li>Bật nhiệt kế, hướng đầu đo vào giữa trán, cách trán khoảng 3 cm – 5 cm (theo hướng dẫn của nhà sản xuất).</li>
+      <li>Bấm nút đo, giữ yên khoảng 1 giây, đọc kết quả trên màn hình.</li>
+    </ol>
+    <p class="note">Ưu điểm: đo nhanh, không cần chạm vào người → dùng ở cổng trường, sân bay, bệnh viện. Không chiếu tia vào mắt.</p>
+  </div>
+  <div class="tgrid">
+    <div class="card tool">
+      <h2><span class="ic">📟</span>Nhiệt kế điện tử</h2>
+      <div class="specs"><span>GHĐ: 32 °C – 42 °C</span><span>ĐCNN: 0,1 °C</span></div>
+      <div class="row"><span class="lcd" id="dtT">--.-</span><b>°C</b><button class="btn warm" id="dtGo">▶ Bật và kẹp vào nách</button></div>
+      <ol class="howto">
+        <li>Lau sạch đầu đo, bấm nút bật, chờ màn hình hiện sẵn sàng.</li>
+        <li>Kẹp đầu đo vào giữa nách (hoặc ngậm dưới lưỡi), giữ yên.</li>
+        <li>Khi nghe tiếng <b>bíp bíp</b> thì lấy ra và đọc kết quả.</li>
+      </ol>
+    </div>
+    <div class="card tool">
+      <h2><span class="ic">🌡</span>Nhiệt kế rượu (đo nhiệt độ không khí)</h2>
+      <div class="specs"><span>GHĐ: −30 °C đến 50 °C</span><span>ĐCNN: 1 °C</span></div>
+      <svg id="nrSvg" class="stage" viewBox="0 0 420 300"></svg>
+      <div class="row"><label class="lbl">Thời tiết:</label><input type="range" id="nrR" min="-20" max="45" step="1" value="28" style="flex:1"><span class="pill" id="nrV"></span></div>
+      <p class="note">Rượu được pha màu đỏ cho dễ nhìn. Rượu nở ra khi nóng lên, co lại khi lạnh đi → cột rượu dâng lên hoặc hạ xuống. Treo nơi thoáng, không để nắng chiếu trực tiếp.</p>
+    </div>
+  </div>
+  <div class="card tool" style="margin-top:14px">
+    <h2><span class="ic">🩹</span>Nhiệt kế dán (băng nhiệt đổi màu)</h2>
+    <div class="specs"><span>Nhiệt kế dán trán: 35 °C – 40 °C</span><span>Nhiệt kế dán bể cá: 18 °C – 34 °C</span><span>ĐCNN: 1 °C</span></div>
+    <svg id="ndSvg" class="stage" viewBox="0 0 860 150"></svg>
+    <div class="row"><label class="lbl">Nhiệt độ trán:</label><input type="range" id="ndR" min="35" max="40" step="0.1" value="36.6" style="flex:1"><span class="pill" id="ndV"></span></div>
+    <p class="note">Băng dán chứa chất đổi màu theo nhiệt độ: ô số nào <b>sáng màu</b> thì đó là nhiệt độ. Dùng tiện cho trẻ nhỏ, nhưng kém chính xác hơn nhiệt kế điện tử.</p>
+  </div>
+  <div class="card tool">
+    <h2><span class="ic">🧪</span>Nhiệt kế phòng thí nghiệm và nhiệt kế thủy ngân</h2>
+    <div class="specs"><span>Nhiệt kế phòng thí nghiệm: GHĐ 100 °C – 110 °C, ĐCNN 1 °C</span></div>
+    <p>Nhiệt kế phòng thí nghiệm dùng đo nhiệt độ của nước, dung dịch khi làm thí nghiệm (xem tab <b>🌡 Nhiệt kế &amp; thang Celsius</b>).</p>
+    <p class="note">⚠️ Nhiệt kế thủy ngân hiện được khuyến cáo hạn chế sử dụng vì <b>thủy ngân rất độc</b>. Nếu làm vỡ nhiệt kế, em không được chạm tay vào, phải báo ngay cho thầy cô hoặc người lớn để xử lí.</p>
+  </div>
+  <div class="card">
+    <h2>🎯 Thử thách: Chọn nhiệt kế phù hợp</h2>
+    <div id="mt8"></div>
+  </div>
+</section>
+
+</main>
+
+<script>/* ===== Thư viện dùng chung cho các thí nghiệm ảo ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+var TEX_DEC = ',';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* ================== LaTeX → MathML (bộ chuyển đổi gọn, chạy offline) ================== */
+const TEX_SYM = { times: '×', cdot: '·', approx: '≈', Rightarrow: '⇒', to: '→', rightarrow: '→', le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠',
+  Delta: 'Δ', pi: 'π', '%': '%', ldots: '…', pm: '±', circ: '°', '{': '{', '}': '}', div: ':' };
+function tex2mml(src) {
+  let i = 0;
+  const peek = () => src[i];
+  function readGroupRaw() { // đọc {…} thô (cho \text)
+    while (src[i] === ' ') i++;
+    if (src[i] !== '{') return src[i++] || '';
+    let depth = 0, s = '';
+    for (i++; i < src.length; i++) {
+      if (src[i] === '{') depth++;
+      else if (src[i] === '}') { if (depth === 0) { i++; break; } depth--; }
+      s += src[i];
+    }
+    return s;
+  }
+  function atom() {
+    while (src[i] === ' ') i++;
+    const c = src[i];
+    if (c === undefined) return '';
+    if (c === '{') {
+      if (src.substr(i, 3) === '{,}') { i += 3; return '<mn>' + TEX_DEC + '</mn>'; }
+      i++; const inner = seq('}'); i++; return '<mrow>' + inner + '</mrow>';
+    }
+    if (c === '\\') {
+      i++;
+      let name = '';
+      if (/[a-zA-Z]/.test(src[i])) { while (/[a-zA-Z]/.test(src[i])) name += src[i++]; }
+      else name = src[i++];
+      if (name === ',') return '<mspace width="0.17em"/>';
+      if (name === ';' || name === ':') return '<mspace width="0.28em"/>';
+      if (name === 'quad') return '<mspace width="1em"/>';
+      if (name === 'text' || name === 'mathrm' || name === 'textrm') return '<mtext>' + esc(readGroupRaw()) + '</mtext>';
+      if (name === 'frac') { const a = atom(), b = atom(); return `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`; }
+      if (name === 'sqrt') { const a = atom(); return `<msqrt><mrow>${a}</mrow></msqrt>`; }
+      if (TEX_SYM[name]) return '<mo>' + TEX_SYM[name] + '</mo>';
+      return '<mtext>' + esc(name) + '</mtext>';
+    }
+    if (/[0-9]/.test(c)) {
+      let s = '';
+      while (i < src.length) {
+        if (/[0-9]/.test(src[i])) s += src[i++];
+        else if (src.substr(i, 3) === '{,}' && /[0-9]/.test(src[i + 3])) { s += TEX_DEC; i += 3; }
+        else if (src[i] === '.' && /[0-9]/.test(src[i + 1])) { s += TEX_DEC; i++; }
+        else break;
+      }
+      return '<mn>' + s + '</mn>';
+    }
+    if (/[a-zA-Z]/.test(c)) { i++; return '<mi>' + c + '</mi>'; }
+    i++;
+    if (c === '~') return '<mspace width="0.28em"/>';
+    if (c === '-') return '<mo>−</mo>';
+    if (c === '*') return '<mo>×</mo>';
+    return '<mo>' + esc(c) + '</mo>';
+  }
+  function seq(stop) {
+    let out = '';
+    while (i < src.length && src[i] !== stop) {
+      while (src[i] === ' ') i++;
+      if (i >= src.length || src[i] === stop) break;
+      if (src[i] === '^' || src[i] === '_') { i++; out += '<mrow></mrow>'; continue; }
+      let base = atom();
+      while (src[i] === '^' || src[i] === '_') {
+        const op = src[i]; i++;
+        while (src[i] === ' ') i++;
+        if (op === '^' && src.substr(i, 5) === '\\circ') { i += 5; base += '<mi mathvariant="normal">°</mi>'; continue; }
+        const s = atom();
+        base = op === '^' ? `<msup><mrow>${base}</mrow><mrow>${s}</mrow></msup>` : `<msub><mrow>${base}</mrow><mrow>${s}</mrow></msub>`;
+      }
+      out += base;
+    }
+    return out;
+  }
+  const body = seq(undefined);
+  return '<math display="inline" displaystyle="true"><mrow>' + body + '</mrow></math>';
+}
+/* Thay mọi $…$ trong một chuỗi HTML bằng MathML */
+function texify(html) { return String(html).replace(/\$([^$]+)\$/g, (m, t) => tex2mml(t)); }
+
+
+document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.tex').forEach(el=>el.innerHTML=texify(el.innerHTML)));
+
+/* ===== Tiện ích cho tab "Các loại dụng cụ" ===== */
+let _ac;
+function beep(f = 2000, d = 0.12, n = 1, gap = 0.08) {
+  try {
+    _ac = _ac || new (window.AudioContext || window.webkitAudioContext)();
+    let t = _ac.currentTime + 0.02;
+    for (let i = 0; i < n; i++) {
+      const o = _ac.createOscillator(), g = _ac.createGain();
+      o.type = 'square'; o.frequency.value = f; g.gain.value = 0.08;
+      o.connect(g); g.connect(_ac.destination); o.start(t); o.stop(t + d); t += d + gap;
+    }
+  } catch (_) {}
+}
+/* Trò chơi ghép: chọn dụng cụ phù hợp */
+function toolMatch(el, items, choices, title) {
+  el.classList.add('match');
+  const opts = '<option value="">– Chọn –</option>' + choices.map((c, i) => `<option value="${i}">${c}</option>`).join('');
+  el.innerHTML = items.map((it, i) => `<div class="mrow" data-i="${i}"><div>${i + 1}. ${it.q}</div><select class="sel">${opts}</select><div class="mk"></div></div>`).join('') +
+    `<div class="row"><button class="btn main">✔ Kiểm tra</button><button class="btn ghost">↻ Làm lại</button><span class="score"></span></div><div class="fb"></div>`;
+  const [bC, bR] = el.querySelectorAll('.row button'), sc = el.querySelector('.score'), fb = el.querySelector('.fb');
+  bC.onclick = () => {
+    let ok = 0, blank = 0;
+    el.querySelectorAll('.mrow').forEach(r => {
+      const it = items[+r.dataset.i], v = r.querySelector('select').value;
+      r.classList.remove('ok', 'no');
+      if (v === '') { blank++; r.querySelector('.mk').textContent = '❔'; return; }
+      const good = +v === it.a; if (good) ok++;
+      r.classList.add(good ? 'ok' : 'no'); r.querySelector('.mk').textContent = good ? '✅' : '❌';
+    });
+    sc.textContent = `Đúng ${ok}/${items.length}`;
+    if (blank) feedback(fb, 'info', 'Em hãy chọn đủ cho tất cả các dòng nhé.');
+    else if (ok === items.length) { feedback(fb, 'good', '🎉 Xuất sắc! Em đã chọn đúng tất cả.'); beep(1500, .08, 2); }
+    else feedback(fb, 'bad', 'Còn dòng chưa đúng (❌). Gợi ý: ' + items.filter((it, i) => { const r = el.querySelectorAll('.mrow')[i]; return r.classList.contains('no'); }).map(it => it.h || '').filter(Boolean).join(' ') );
+  };
+  bR.onclick = () => { el.querySelectorAll('.mrow').forEach(r => { r.classList.remove('ok', 'no'); r.querySelector('select').value = ''; r.querySelector('.mk').textContent = ''; }); sc.textContent = ''; fb.className = 'fb'; };
+}
+/* Thước có vạch chia (SVG) */
+function drawScale(g, { x0, y, len, unit, n, dir = -1, major = 10, mid = 5, label = i => i / major, lab = true, color = '#222', h = [8, 13, 19], fs = 13, ly = null }) {
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + i * unit, L = i % major === 0 ? h[2] : i % mid === 0 ? h[1] : h[0];
+    S('line', { x1: x, y1: y, x2: x, y2: y + dir * L, stroke: color, 'stroke-width': i % major === 0 ? 1.6 : 1 }, g);
+    if (lab && i % major === 0) S('text', { x, y: ly != null ? ly : y + dir * (h[2] + 6) + (dir > 0 ? fs * .8 : 0), 'text-anchor': 'middle', 'font-size': fs, fill: color, 'font-weight': 700, text: label(i) }, g);
+  }
+}
+
+/* ================== TAB: CÁC LOẠI NHIỆT KẾ ================== */
+(function () {
+  const hs = $('#hnSvg'); if (!hs) return;
+  const P = [{ n: 'Lan', t: () => rndInt(364, 372) / 10, f: '🙂' }, { n: 'Minh', t: () => rndInt(381, 392) / 10, f: '🤒' }, { n: 'thầy giáo', t: () => rndInt(363, 371) / 10, f: '🧑‍🏫' }];
+  let sel = 0;
+  function drawHN(beam) {
+    hs.innerHTML = '';
+    S('path', { d: 'M70 80 h150 q20 0 20 20 v20 q0 20 -20 20 h-90 l-20 70 h-40 l18 -70 h-18 z', fill: '#eceff1', stroke: '#455a64', 'stroke-width': 3 }, hs);
+    S('rect', { x: 92, y: 92, width: 90, height: 36, rx: 6, fill: '#0d1b2a' }, hs);
+    S('text', { x: 137, y: 117, 'text-anchor': 'middle', 'font-family': 'Courier New,monospace', 'font-size': 18, 'font-weight': 700, fill: '#7cf9ff', text: $('#hnV').textContent.replace(' °C', '') }, hs);
+    if (beam) S('path', { d: 'M240 102 L640 70 L640 140 L240 118 Z', fill: 'rgba(229,57,53,.18)', stroke: 'rgba(229,57,53,.5)', 'stroke-dasharray': '6 5' }, hs);
+    S('text', { x: 700, y: 135, 'text-anchor': 'middle', 'font-size': 110, text: P[sel].f }, hs);
+    S('text', { x: 440, y: 205, 'text-anchor': 'middle', 'font-size': 13, fill: '#455a64', text: 'khoảng cách 3 cm – 5 cm (không chạm vào da)' }, hs);
+  }
+  const fb = $('#hnFb');
+  $$('#hnBtns [data-k]').forEach(b => b.onclick = () => {
+    sel = +b.dataset.k; const t = P[sel].t(); $('#hnV').textContent = '--.- °C'; drawHN(true);
+    setTimeout(() => { $('#hnV').textContent = fmt(t, 1) + ' °C'; drawHN(false); beep(t >= 37.5 ? 900 : 2200, .1, t >= 37.5 ? 3 : 1);
+      feedback(fb, t >= 37.5 ? 'bad' : 'good', t >= 37.5 ? `Nhiệt độ ${fmt(t, 1)} °C – cao hơn bình thường (khoảng 37 °C). Bạn ${P[sel].n} có thể bị sốt, cần báo thầy cô và đến phòng y tế.` : `Nhiệt độ ${fmt(t, 1)} °C – thân nhiệt bình thường (khoảng 37 °C).`); }, 900);
+  });
+  drawHN(false);
+
+  /* --- Nhiệt kế điện tử --- */
+  $('#dtGo').onclick = () => {
+    const end = rndInt(364, 373) / 10; let v = 32; const el = $('#dtT'); el.textContent = 'Lo';
+    setTimeout(function f() { v = Math.min(end, v + 0.1 + Math.random() * .25); el.textContent = fmt(v, 1); if (v < end) setTimeout(f, 90); else { beep(2600, .12, 3); toast('Bíp bíp! Đọc kết quả: ' + fmt(end, 1) + ' °C'); } }, 700);
+  };
+
+  /* --- Nhiệt kế rượu --- */
+  const nr = $('#nrSvg'), rr = $('#nrR');
+  function drawNR() {
+    nr.innerHTML = ''; const t = +rr.value, y0 = 250, k = 2.6, x = 200; // y = y0 - (t+30)*k
+    S('rect', { x: x - 60, y: 20, width: 120, height: 270, rx: 14, fill: '#fff8e1', stroke: '#8d6e63', 'stroke-width': 3 }, nr);
+    S('rect', { x: x - 6, y: y0 - 80 * k - 6, width: 12, height: 80 * k + 10, rx: 6, fill: '#fff', stroke: '#90a4ae' }, nr);
+    S('circle', { cx: x, cy: y0 + 14, r: 13, fill: '#e53935', stroke: '#90a4ae' }, nr);
+    S('rect', { x: x - 3.5, y: y0 - (t + 30) * k, width: 7, height: (t + 30) * k + 6, fill: '#e53935' }, nr);
+    for (let c = -30; c <= 50; c++) { const y = y0 - (c + 30) * k, big = c % 10 === 0; S('line', { x1: x + 9, y1: y, x2: x + 9 + (big ? 14 : c % 5 ? 5 : 9), y2: y, stroke: '#333', 'stroke-width': big ? 1.6 : 0.8 }, nr); if (big) S('text', { x: x + 28, y: y + 4, 'font-size': 11, 'font-weight': 700, text: c < 0 ? '−' + (-c) : c }, nr); }
+    S('text', { x: x - 30, y: 40, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#8d6e63', text: '°C' }, nr);
+    S('text', { x: 330, y: 150, 'text-anchor': 'middle', 'font-size': 54, text: t <= 0 ? '❄️' : t < 18 ? '🧥' : t < 32 ? '🌤' : '🔥' }, nr);
+    $('#nrV').textContent = (t < 0 ? '−' + (-t) : t) + ' °C';
+  }
+  rr.addEventListener('input', drawNR); drawNR();
+
+  /* --- Nhiệt kế dán --- */
+  const nd = $('#ndSvg'), dr = $('#ndR');
+  const COL = ['#5e35b1', '#1e88e5', '#43a047', '#fdd835', '#fb8c00', '#e53935'];
+  function drawND() {
+    nd.innerHTML = ''; const t = +dr.value, on = Math.round(t);
+    S('rect', { x: 60, y: 20, width: 740, height: 100, rx: 30, fill: '#263238' }, nd);
+    for (let c = 35; c <= 40; c++) { const i = c - 35, x = 110 + i * 112, lit = c === on;
+      S('rect', { x, y: 38, width: 92, height: 64, rx: 12, fill: lit ? COL[i] : '#37474f', stroke: lit ? '#fff' : '#455a64', 'stroke-width': lit ? 3 : 1 }, nd);
+      S('text', { x: x + 46, y: 80, 'text-anchor': 'middle', 'font-size': 24, 'font-weight': 800, fill: lit ? '#fff' : '#607d8b', text: c }, nd); }
+    $('#ndV').textContent = `Ô sáng: ${on} °C`;
+  }
+  dr.addEventListener('input', drawND); drawND();
+
+  toolMatch($('#mt8'), [
+    { q: 'Đo nhanh thân nhiệt học sinh ở cổng trường, không chạm vào người', a: 0, h: 'Đo không chạm → nhiệt kế hồng ngoại.' },
+    { q: 'Mẹ đo thân nhiệt cho em ở nách khi bị ốm', a: 1, h: 'Kẹp nách, nghe bíp → nhiệt kế điện tử.' },
+    { q: 'Theo dõi nhiệt độ không khí trong phòng học hằng ngày', a: 2, h: 'Đo nhiệt độ không khí → nhiệt kế rượu.' },
+    { q: 'Theo dõi nhiệt độ nước trong bể cá cảnh', a: 3, h: 'Dán ngoài thành bể, xem ô đổi màu → nhiệt kế dán.' },
+    { q: 'Đo nhiệt độ của nước đang đun trong thí nghiệm (đến 100 °C)', a: 4, h: 'Cần GHĐ tới 100 °C → nhiệt kế phòng thí nghiệm.' }
+  ], ['Nhiệt kế hồng ngoại', 'Nhiệt kế điện tử', 'Nhiệt kế rượu', 'Nhiệt kế dán', 'Nhiệt kế phòng thí nghiệm']);
+})();
+
+
+let actx = null;
+function beep(n = 3) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    for (let i = 0; i < n; i++) {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = 2600; o.connect(g); g.connect(actx.destination);
+      const t = actx.currentTime + i * 0.22;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      o.start(t); o.stop(t + 0.16);
+    }
+  } catch (_) {}
+}
+function segBind(id, cb) {
+  $$('#' + id + ' button').forEach(b => b.addEventListener('click', () => {
+    $$('#' + id + ' button').forEach(x => x.classList.toggle('on', x === b)); cb(b.dataset.v, b);
+  }));
+}
+
+/* ================== TAB 1: CẢM GIÁC ================== */
+(function () {
+  const svg = $('#bowls');
+  const W = [{ x: 115, T: 45, c: '#ef9a9a', n: 'A' }, { x: 330, T: 30, c: '#b3e5fc', n: 'B' }, { x: 545, T: 8, c: '#4fc3f7', n: 'C' }];
+  const st = { L: null, R: null, sL: 33, sR: 33, shown: false };
+  S('rect', { x: 0, y: 262, width: 660, height: 38, fill: '#e9dcc4' }, svg);
+  const steam = S('g', {}, svg), tLabels = S('g', {}, svg);
+  W.forEach(w => {
+    S('path', { d: `M${w.x - 85} 150 L${w.x + 85} 150 L${w.x + 70} 262 L${w.x - 70} 262 Z`, fill: '#eceff1', 'fill-opacity': .6, stroke: '#90a4ae', 'stroke-width': 3 }, svg);
+    S('path', { d: `M${w.x - 80} 170 L${w.x + 80} 170 L${w.x + 69} 259 L${w.x - 69} 259 Z`, fill: w.c, 'fill-opacity': .85 }, svg);
+    S('text', { x: w.x, y: 290, 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#4a148c', text: 'Bình ' + w.n }, svg);
+  });
+  for (let i = 0; i < 3; i++) S('path', { d: `M${85 + i * 30} 140 q-10 -18 0 -34 q10 -16 0 -32`, stroke: '#b0bec5', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', opacity: .7 }, steam);
+  [[505, 190], [560, 200], [590, 182]].forEach(([x, y]) => S('rect', { x, y, width: 26, height: 22, rx: 4, fill: '#e1f5fe', stroke: '#81d4fa', transform: `rotate(15 ${x} ${y})` }, svg));
+  const hands = S('g', {}, svg);
+  function feelText(d) {
+    if (d === null) return '–';
+    if (d < -10) return 'Rất lạnh 🥶';
+    if (d < -3) return 'Lạnh 🙁';
+    if (d <= 3) return 'Bình thường 🙂';
+    if (d <= 10) return 'Ấm, nóng 😊';
+    return 'Rất nóng 🥵';
+  }
+  function drawHands() {
+    hands.innerHTML = '';
+    const pos = (b, side) => b === null ? { x: side === 'L' ? 230 : 430, y: 70 } : { x: W[b].x + (st.L === st.R ? (side === 'L' ? -32 : 32) : 0), y: 170 };
+    [['L', st.L], ['R', st.R]].forEach(([s, b]) => {
+      const p = pos(b, s);
+      const g = S('g', { transform: `translate(${p.x} ${p.y})` }, hands);
+      S('text', { x: 0, y: 0, 'font-size': 64, 'text-anchor': 'middle', transform: s === 'L' ? 'scale(-1 1) rotate(180)' : 'rotate(180)', text: '✋' }, g);
+      S('text', { x: 0, y: -58, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: '#8e1f8f', text: s === 'L' ? 'Tay trái' : 'Tay phải' }, g);
+    });
+  }
+  loop(dt => {
+    ['L', 'R'].forEach(s => {
+      const b = st[s], k = 's' + s;
+      const env = b === null ? 33 : W[b].T, tau = b === null ? 15 : 5;
+      st[k] += (env - st[k]) * dt / tau;
+      $('#feel' + s).textContent = b === null ? '–' : feelText(W[b].T - st[k]);
+    });
+  });
+  segBind('handL', v => { st.L = v === '' ? null : +v; drawHands(); });
+  segBind('handR', v => { st.R = v === '' ? null : +v; drawHands(); });
+  $('#bThermo').onclick = () => {
+    tLabels.innerHTML = '';
+    W.forEach(w => {
+      S('rect', { x: w.x - 46, y: 224, width: 92, height: 30, rx: 8, fill: '#fff', stroke: '#8e1f8f', 'stroke-width': 2 }, tLabels);
+      S('text', { x: w.x, y: 246, 'font-size': 18, 'font-weight': 700, 'text-anchor': 'middle', fill: '#8e1f8f', text: '🌡 ' + w.T + ' °C' }, tLabels);
+    });
+  };
+  $('#bReset').onclick = () => {
+    st.L = st.R = null; st.sL = st.sR = 33; tLabels.innerHTML = ''; drawHands();
+    ['handL', 'handR'].forEach(id => $$('#' + id + ' button').forEach((x, i) => x.classList.toggle('on', i === 0)));
+    $('#bFb').className = 'fb';
+  };
+  $$('#bAsk button').forEach(b => b.onclick = () => {
+    if (b.dataset.a === 'cant') feedback($('#bFb'), 'good', '✔ Đúng! Cùng một bình nước B nhưng <b>tay trái thấy lạnh, tay phải thấy nóng</b>. Cảm giác của tay phụ thuộc vào việc trước đó tay tiếp xúc với vật nóng hay lạnh, nên <b>không xác định đúng</b> được nhiệt độ. Muốn biết chính xác phải dùng <b>nhiệt kế</b>.');
+    else feedback($('#bFb'), 'bad', '✘ Hãy làm lại thí nghiệm: nhúng tay trái vào A, tay phải vào C khoảng vài giây, rồi chuyển cả hai tay sang B. Hai tay có cảm thấy giống nhau không?');
+  });
+  drawHands();
+})();
+
+/* ================== TAB 2: NHIỆT KẾ PHÒNG THÍ NGHIỆM ================== */
+(function () {
+  const lab = $('#lab'), big = $('#big');
+  const ROOM = 27;
+  const st = { T: ROOM, ice: 0, lamp: false, dip: false, Tb: ROOM, speed: 1, t: 0, m: 200, log: [] };
+  // cảnh
+  S('rect', { x: 0, y: 380, width: 400, height: 40, fill: '#e9dcc4' }, lab);
+  S('rect', { x: 120, y: 260, width: 160, height: 10, fill: '#616161' }, lab); // lưới
+  [[130, 270, 120, 380], [270, 270, 280, 380]].forEach(([a, b, c, d]) => S('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#616161', 'stroke-width': 6 }, lab));
+  S('path', { d: 'M175 380 L225 380 L218 335 L182 335 Z', fill: '#e3f2fd', stroke: '#90a4ae', 'stroke-width': 2 }, lab); // đèn cồn
+  S('rect', { x: 196, y: 322, width: 8, height: 14, fill: '#eee', stroke: '#999' }, lab);
+  const flame = S('path', { d: 'M200 322 q-14 -22 0 -50 q14 28 0 50', fill: '#ff9800', opacity: 0 }, lab);
+  S('path', { d: 'M135 140 L265 140 L262 258 Q262 262 258 262 L142 262 Q138 262 138 258 Z', fill: '#e3f2fd', 'fill-opacity': .4, stroke: '#78909c', 'stroke-width': 3 }, lab);
+  const water = S('rect', { x: 140, y: 170, width: 120, height: 90, fill: '#81d4fa', 'fill-opacity': .8 }, lab);
+  const iceG = S('g', {}, lab), bubbles = S('g', {}, lab);
+  const th = S('g', {}, lab);
+  S('rect', { x: -6, y: 0, width: 12, height: 240, rx: 6, fill: '#fafafa', stroke: '#90a4ae' }, th);
+  S('circle', { cx: 0, cy: 244, r: 8, fill: '#e53935' }, th);
+  const thCol = S('rect', { x: -2, y: 100, width: 4, height: 144, fill: '#e53935' }, th);
+  const wTxt = S('text', { x: 200, y: 30, 'font-size': 14, 'text-anchor': 'middle', fill: '#555', text: '' }, lab);
+  // nhiệt kế phóng to
+  const TOP = 30, BOT = 430, MIN = -10, MAX = 110, yOf = T => BOT - (T - MIN) / (MAX - MIN) * (BOT - TOP);
+  const bg = S('g', { id: 'bigT' }, big);
+  S('rect', { x: 50, y: 10, width: 50, height: 440, rx: 25, fill: '#fff', stroke: '#90a4ae', 'stroke-width': 2 }, bg);
+  S('rect', { x: 71, y: 20, width: 8, height: 420, rx: 4, fill: '#eceff1' }, bg);
+  S('circle', { cx: 75, cy: 450, r: 16, fill: '#e53935' }, bg);
+  for (let T = MIN; T <= MAX; T++) {
+    const y = yOf(T), b10 = T % 10 === 0, b5 = T % 5 === 0;
+    S('line', { x1: 55, y1: y, x2: 55 + (b10 ? 14 : b5 ? 10 : 6), y2: y, stroke: '#222', 'stroke-width': b10 ? 1.2 : .6 }, bg);
+    if (b10) S('text', { x: 44, y: y + 4, 'font-size': 11, 'text-anchor': 'end', fill: '#222', text: T }, bg);
+  }
+  S('text', { x: 118, y: 24, 'font-size': 12, fill: '#555', text: '°C' }, bg);
+  const bigCol = S('rect', { x: 72, y: 200, width: 6, height: 250, fill: '#e53935' }, bg);
+  S('use', { href: '#bigT' }, $('#lens'));
+  function render() {
+    const lvl = 170 - Math.min(30, st.ice / 10);
+    water.setAttribute('y', lvl); water.setAttribute('height', 260 - lvl);
+    water.setAttribute('fill', st.T > 60 ? '#90caf9' : '#81d4fa');
+    flame.setAttribute('opacity', st.lamp ? 0.95 : 0);
+    iceG.innerHTML = '';
+    for (let i = 0; i < Math.ceil(st.ice / 25); i++) S('rect', { x: 150 + (i * 37) % 90, y: lvl - 6 + (i % 2) * 8, width: 20, height: 16, rx: 3, fill: '#e1f5fe', stroke: '#4fc3f7' }, iceG);
+    bubbles.innerHTML = '';
+    if (st.T >= 99.5) for (let i = 0; i < 8; i++) S('circle', { cx: 150 + Math.random() * 100, cy: lvl + 10 + Math.random() * 80, r: 2 + Math.random() * 3, fill: '#fff', opacity: .8 }, bubbles);
+    const bottom = $('#lBottom').checked;
+    const ty = st.dip ? (bottom ? 18 : 6) : -110;
+    th.setAttribute('transform', `translate(${st.dip ? 225 : 330} ${st.dip ? ty : 60})`);
+    const colTop = 244 - clamp((st.Tb - MIN) / (MAX - MIN), 0, 1.02) * 230;
+    thCol.setAttribute('y', colTop); thCol.setAttribute('height', 244 - colTop);
+    const yb = yOf(clamp(st.Tb, MIN - 2, MAX + 3));
+    bigCol.setAttribute('y', yb); bigCol.setAttribute('height', 450 - yb);
+    $('#lens').setAttribute('viewBox', `22 ${yb - 60} 90 120`);
+    $('#tClock').textContent = 't = ' + Math.floor(st.t) + ' s';
+  }
+  loop(dt0 => {
+    const dt = dt0 * st.speed;
+    st.t += dt;
+    let dQ = (st.lamp ? 80 : 0) * dt - 0.8 * (st.T - ROOM) * dt; // cal
+    if (st.ice > 0) {
+      const melt = Math.min(st.ice, Math.max(0, (st.T * st.m * 0.08 * dt + Math.max(0, dQ)) / 80));
+      st.ice -= melt; st.m += melt;
+      dQ -= melt * 80 + melt * st.T; // nóng chảy + đá vừa tan ở 0 °C hòa vào
+    }
+    st.T += dQ / st.m;
+    if (st.T > 100) st.T = 100;
+    if (st.ice > 0 && st.T < 0) st.T = 0;
+    const bottom = $('#lBottom').checked;
+    const env = st.dip ? st.T + (bottom && st.lamp ? 14 : 0) : ROOM;
+    st.Tb += (env - st.Tb) * Math.min(1, dt / 3);
+    render();
+  });
+  $('#lLamp').onclick = () => { st.lamp = !st.lamp; $('#lLamp').textContent = st.lamp ? '🔥 Tắt đèn cồn' : '🔥 Bật đèn cồn'; };
+  $('#lIce').onclick = () => { if (st.ice > 120) return toast('Cốc đã nhiều đá rồi'); st.ice += 50; toast('Đã thêm 50 g nước đá'); };
+  $('#lDip').onclick = () => { st.dip = !st.dip; $('#lDip').textContent = st.dip ? '⬆ Rút nhiệt kế ra' : '⬇ Nhúng nhiệt kế'; };
+  segBind('lSpeed', v => st.speed = +v);
+  $('#lReset').onclick = () => { Object.assign(st, { T: ROOM, ice: 0, lamp: false, dip: false, Tb: ROOM, t: 0, m: 200, log: [] }); $('#lLamp').textContent = '🔥 Bật đèn cồn'; $('#lDip').textContent = '⬇ Nhúng nhiệt kế'; $('#lTbl tbody').innerHTML = ''; drawChart(); $('#lFb').className = 'fb'; };
+  // đồ thị
+  const ch = $('#chart');
+  function drawChart() {
+    ch.innerHTML = '';
+    const X0 = 40, Y0 = 210, Wd = 360, Ht = 190;
+    const tmax = Math.max(60, ...st.log.map(p => p.t)) * 1.1;
+    S('line', { x1: X0, y1: Y0, x2: X0 + Wd, y2: Y0, stroke: '#333' }, ch);
+    S('line', { x1: X0, y1: Y0, x2: X0, y2: Y0 - Ht, stroke: '#333' }, ch);
+    for (let T = 0; T <= 100; T += 20) {
+      const y = Y0 - T / 110 * Ht;
+      S('line', { x1: X0, y1: y, x2: X0 + Wd, y2: y, stroke: '#eee' }, ch);
+      S('text', { x: X0 - 6, y: y + 4, 'font-size': 10, 'text-anchor': 'end', text: T }, ch);
+    }
+    S('text', { x: X0 + Wd, y: Y0 + 22, 'font-size': 11, 'text-anchor': 'end', text: 'thời gian (s)' }, ch);
+    S('text', { x: X0 + 4, y: 14, 'font-size': 11, text: 'nhiệt độ (°C)' }, ch);
+    for (let k = 0; k <= 4; k++) S('text', { x: X0 + k * Wd / 4, y: Y0 + 13, 'font-size': 10, 'text-anchor': 'middle', text: Math.round(tmax * k / 4) }, ch);
+    const pts = st.log.map(p => `${X0 + p.t / tmax * Wd},${Y0 - p.T / 110 * Ht}`);
+    if (pts.length > 1) S('polyline', { points: pts.join(' '), fill: 'none', stroke: '#c2185b', 'stroke-width': 2 }, ch);
+    pts.forEach(p => { const [x, y] = p.split(','); S('circle', { cx: x, cy: y, r: 4, fill: '#8e1f8f' }, ch); });
+  }
+  drawChart();
+  $('#lCheck').onclick = () => {
+    const v = parseNum($('#lAns').value), fb = $('#lFb');
+    if (isNaN(v)) return feedback(fb, 'info', 'Hãy nhập số chỉ của nhiệt kế.');
+    const reading = st.Tb, ok = Math.abs(v - reading) <= 0.8;
+    let msg, good = false;
+    if (!st.dip) msg = '✘ Em đang đọc khi nhiệt kế đã <b>ra khỏi nước</b>. Số chỉ sẽ thay đổi theo nhiệt độ không khí → phải đọc khi bầu nhiệt kế <b>vẫn ngập trong nước</b>.';
+    else if ($('#lBottom').checked && st.lamp) msg = '✘ Bầu nhiệt kế đang <b>chạm đáy cốc</b> nóng (gần ngọn lửa) nên chỉ nhiệt độ cao hơn nước. Hãy để bầu nhiệt kế ngập trong nước, không chạm đáy và thành cốc.';
+    else if (Math.abs(st.Tb - st.T) > 1.2) msg = '⏳ Cột chất lỏng trong nhiệt kế <b>đang dâng/hạ</b>. Hãy chờ cột chất lỏng đứng yên rồi mới đọc.';
+    else if (ok) { msg = `✔ <b>Chính xác!</b> Nước có nhiệt độ khoảng <b>${Math.round(st.T)} °C</b> tại thời điểm t = ${Math.round(st.t)} s.`; good = true; }
+    else msg = `✘ Chưa đúng. Nhìn kính lúp và đọc theo vạch chia gần nhất với mực chất lỏng (mỗi vạch nhỏ là 1 °C).`;
+    feedback(fb, good ? 'good' : 'bad', msg);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${Math.round(st.t)} s</td><td>${fmt(v, 1)} °C</td><td style="color:${good ? '#1b8a4b' : '#d32f2f'};font-weight:700">${good ? '✔ Đúng' : '✘ Sai'}</td>`;
+    $('#lTbl tbody').appendChild(tr);
+    if (good) { st.log.push({ t: st.t, T: v }); drawChart(); }
+  };
+
+  /* ---- Chế tạo thang Celsius ---- */
+  const cel = $('#cel'), cs = { env: 27, h: 27, m0: null, m100: null, div: false, step: 0 };
+  const cy = T => 330 - 30 - T * 2.4; // vị trí mực chất lỏng (ẩn thang)
+  S('rect', { x: 150, y: 20, width: 40, height: 330, rx: 20, fill: '#fff', stroke: '#90a4ae', 'stroke-width': 2 }, cel);
+  S('rect', { x: 166, y: 30, width: 8, height: 320, rx: 4, fill: '#eceff1' }, cel);
+  S('circle', { cx: 170, cy: 352, r: 16, fill: '#1e88e5' }, cel);
+  const ccol = S('rect', { x: 167, y: 200, width: 6, height: 150, fill: '#1e88e5' }, cel);
+  const marks = S('g', {}, cel);
+  const envG = S('g', {}, cel);
+  function drawEnv() {
+    envG.innerHTML = '';
+    if (cs.env === 0) {
+      S('rect', { x: 110, y: 330, width: 120, height: 60, rx: 6, fill: '#b3e5fc', 'fill-opacity': .7, stroke: '#4fc3f7' }, envG);
+      [[118, 335], [150, 340], [196, 334], [128, 360], [192, 362]].forEach(([x, y]) => S('rect', { x, y, width: 22, height: 18, rx: 4, fill: '#e1f5fe', stroke: '#4fc3f7' }, envG));
+      S('text', { x: 300, y: 365, 'font-size': 13, 'text-anchor': 'middle', fill: '#0277bd', text: 'Nước đá đang tan' }, envG);
+    } else if (cs.env === 100) {
+      S('path', { d: 'M100 395 L240 395 L240 360 Q170 330 100 360 Z', fill: '#b0bec5', stroke: '#546e7a' }, envG);
+      for (let i = 0; i < 4; i++) S('path', { d: `M${120 + i * 30} 350 q-8 -15 0 -28 q8 -13 0 -26`, stroke: '#cfd8dc', 'stroke-width': 4, fill: 'none' }, envG);
+      S('text', { x: 300, y: 365, 'font-size': 13, 'text-anchor': 'middle', fill: '#455a64', text: 'Hơi nước đang sôi' }, envG);
+    } else S('text', { x: 300, y: 365, 'font-size': 13, 'text-anchor': 'middle', fill: '#555', text: 'Không khí phòng' }, envG);
+  }
+  loop(dt => {
+    cs.h += (cs.env - cs.h) * Math.min(1, dt / 1.5);
+    const y = cy(cs.h); ccol.setAttribute('y', y); ccol.setAttribute('height', 352 - y);
+  });
+  function mark(y, label) {
+    S('line', { x1: 140, y1: y, x2: 200, y2: y, stroke: '#c2185b', 'stroke-width': 2 }, marks);
+    S('text', { x: 206, y: y + 5, 'font-size': 15, 'font-weight': 700, fill: '#c2185b', text: label }, marks);
+  }
+  const cfb = $('#cFb'), done = id => $('#' + id).classList.add('done');
+  $('#c1').onclick = () => { cs.env = 0; drawEnv(); done('c1'); feedback(cfb, 'info', 'Chờ mực chất lỏng đứng yên rồi đánh dấu.'); };
+  $('#c2').onclick = () => {
+    if (cs.env !== 0) return feedback(cfb, 'bad', 'Bầu nhiệt kế chưa ở trong nước đá đang tan.');
+    if (Math.abs(cs.h) > 0.5) return feedback(cfb, 'bad', '⏳ Mực chất lỏng vẫn đang hạ, chờ thêm chút nữa!');
+    cs.m0 = cy(0); mark(cs.m0, '0 °C'); done('c2'); feedback(cfb, 'good', '✔ Đã đánh dấu mốc 0 °C.');
+  };
+  $('#c3').onclick = () => { cs.env = 100; drawEnv(); done('c3'); feedback(cfb, 'info', 'Chờ mực chất lỏng đứng yên rồi đánh dấu.'); };
+  $('#c4').onclick = () => {
+    if (cs.env !== 100) return feedback(cfb, 'bad', 'Bầu nhiệt kế chưa ở trong hơi nước đang sôi.');
+    if (Math.abs(cs.h - 100) > 0.5) return feedback(cfb, 'bad', '⏳ Mực chất lỏng vẫn đang dâng, chờ thêm chút nữa!');
+    cs.m100 = cy(100); mark(cs.m100, '100 °C'); done('c4'); feedback(cfb, 'good', '✔ Đã đánh dấu mốc 100 °C.');
+  };
+  $('#c5').onclick = () => {
+    if (cs.m0 === null || cs.m100 === null) return feedback(cfb, 'bad', 'Cần đánh dấu đủ hai mốc 0 °C và 100 °C trước.');
+    for (let T = 1; T < 100; T++) {
+      const y = cs.m0 + (cs.m100 - cs.m0) * T / 100, b10 = T % 10 === 0, b5 = T % 5 === 0;
+      S('line', { x1: 150, y1: y, x2: 150 + (b10 ? 14 : b5 ? 10 : 6), y2: y, stroke: '#333', 'stroke-width': b10 ? 1.2 : .6 }, marks);
+      if (b10) S('text', { x: 144, y: y + 4, 'font-size': 11, 'text-anchor': 'end', text: T }, marks);
+    }
+    cs.div = true; done('c5'); feedback(cfb, 'good', '✔ Mỗi khoảng chia ứng với <b>1 °C</b>. Đây chính là thang nhiệt độ Celsius!');
+  };
+  $('#c6').onclick = () => {
+    if (!cs.div) return feedback(cfb, 'bad', 'Hãy chia vạch cho nhiệt kế trước.');
+    cs.env = 27; drawEnv(); done('c6');
+    setTimeout(() => feedback(cfb, 'good', '🎉 Nhiệt kế em tự chế tạo chỉ khoảng <b>27 °C</b> – đúng bằng nhiệt độ phòng học!'), 1800);
+  };
+  $('#c0').onclick = () => { Object.assign(cs, { env: 27, m0: null, m100: null, div: false }); marks.innerHTML = ''; drawEnv(); $$('.steps button[id^=c]').forEach(b => b.classList.remove('done')); cfb.className = 'fb'; };
+  drawEnv();
+})();
+
+/* ================== TAB 3: NHIỆT KẾ Y TẾ ================== */
+(function () {
+  const svg = $('#med'), X0 = 110, PX = 70; // 70 px cho 1 °C
+  const PAT = [36.6 + rndInt(0, 4) / 10, 38.3 + rndInt(0, 9) / 10, 37.0 + rndInt(0, 3) / 10];
+  const xOf = T => X0 + (T - 35) * PX;
+  const st = { p: 0, col: 38.9, bulb: 27, inArm: false, armTime: 0, clean: false, shaken: false, shaking: 0, measured: false };
+  const g = S('g', { id: 'medT' }, svg);
+  S('rect', { x: 30, y: 40, width: 600, height: 56, rx: 28, fill: '#fff', stroke: '#90a4ae', 'stroke-width': 2 }, g);
+  S('circle', { cx: 48, cy: 68, r: 16, fill: '#b0bec5' }, g);
+  S('rect', { x: 48, y: 65, width: 570, height: 6, rx: 3, fill: '#eceff1' }, g);
+  S('path', { d: 'M90 64 L96 67 L90 72', stroke: '#90a4ae', fill: 'none' }, g); // chỗ thắt
+  for (let i = 0; i <= 70; i++) {
+    const T = 35 + i / 10, x = xOf(T), b1 = i % 10 === 0, b5 = i % 5 === 0;
+    S('line', { x1: x, y1: 44, x2: x, y2: 44 + (b1 ? 16 : b5 ? 12 : 7), stroke: '#222', 'stroke-width': b1 ? 1.4 : .7 }, g);
+    if (b1) S('text', { x, y: 92, 'font-size': 14, 'font-weight': 700, 'text-anchor': 'middle', fill: T === 37 ? '#d32f2f' : '#222', text: T }, g);
+  }
+  S('text', { x: xOf(37) + 3, y: 62, 'font-size': 10, fill: '#d32f2f', text: '▲' }, g);
+  S('text', { x: 612, y: 92, 'font-size': 11, text: '°C' }, g);
+  const col = S('rect', { x: 48, y: 66, width: 100, height: 4, fill: '#78909c' }, g);
+  S('use', { href: '#medT' }, $('#mLens'));
+  const pTxt = S('text', { x: 320, y: 130, 'font-size': 15, 'text-anchor': 'middle', fill: '#8e1f8f', 'font-weight': 700, text: '' }, svg);
+  loop(dt => {
+    if (st.inArm) {
+      st.armTime += dt * 30;                // 1 s mô phỏng = 30 s
+      st.bulb += (PAT[st.p] - st.bulb) * Math.min(1, dt * 30 / 45);
+    } else st.bulb += (27 - st.bulb) * Math.min(1, dt / 4);
+    st.col = Math.max(st.col, st.bulb);    // chỗ thắt giữ mực chất lỏng
+    let shake = 0;
+    if (st.shaking > 0) { st.shaking -= dt; shake = Math.sin(st.shaking * 50) * 14; if (st.shaking <= 0) { st.col = 34.8; st.shaken = true; } }
+    g.setAttribute('transform', `rotate(${shake} 320 68)`);
+    const x = clamp(xOf(st.col), 56, 618);
+    col.setAttribute('width', x - 48);
+    $('#mLens').setAttribute('viewBox', `${x - 60} 36 120 70`);
+    const s = Math.floor(st.armTime); $('#mClock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    pTxt.textContent = st.inArm ? '📍 Đang kẹp ở nách – hãy chờ…' : '';
+  });
+  const mfb = $('#mFb'), D = id => $('#' + id).classList.add('done');
+  function resetMed(keepCol) {
+    Object.assign(st, { inArm: false, armTime: 0, clean: false, shaken: false, measured: false });
+    if (!keepCol) st.col = 38.9;
+    $$('[id^=m][id$="1"],[id^=m][id$="2"],[id^=m][id$="3"],[id^=m][id$="4"]').forEach(b => b.classList && b.classList.remove('done'));
+    ['m1', 'm2', 'm3', 'm4'].forEach(id => $('#' + id).classList.remove('done'));
+    $('#mAns').value = ''; mfb.className = 'fb';
+  }
+  segBind('mPat', v => { st.p = +v; resetMed(true); toast('Chuẩn bị đo cho người mới – nhớ lau và vẩy nhiệt kế!'); });
+  $('#m1').onclick = () => { st.clean = true; D('m1'); toast('Đã lau sạch bằng bông y tế'); };
+  $('#m2').onclick = () => { if (st.inArm) return toast('Hãy lấy nhiệt kế ra trước'); st.shaking = 0.8; D('m2'); toast('Vẩy… vẩy… chất lỏng đã tụt xuống'); };
+  $('#m3').onclick = () => {
+    if (st.inArm) return;
+    if (st.shaking > 0) return toast('Đang vẩy, chờ chút');
+    st.inArm = true; st.armTime = 0; D('m3');
+  };
+  $('#m4').onclick = () => {
+    if (!st.inArm) return toast('Nhiệt kế chưa được kẹp vào nách');
+    st.inArm = false; st.measured = true; D('m4');
+    feedback(mfb, 'info', 'Đã lấy nhiệt kế ra. Hãy nhìn kính lúp và đọc thân nhiệt (ĐCNN 0,1 °C). Chú ý: mực chất lỏng <b>không tụt xuống</b> nhờ chỗ thắt.');
+  };
+  $('#mCheck').onclick = () => {
+    const v = parseNum($('#mAns').value);
+    if (!st.measured) return feedback(mfb, 'info', 'Hãy thực hiện đủ các bước đo rồi mới đọc kết quả.');
+    if (isNaN(v)) return feedback(mfb, 'info', 'Hãy nhập thân nhiệt đọc được.');
+    const shown = Math.round(st.col * 10) / 10, real = PAT[st.p];
+    const notes = [];
+    if (!st.clean) notes.push('🧽 Em quên <b>lau sạch</b> nhiệt kế trước khi đo (bước 1) – không hợp vệ sinh.');
+    if (Math.abs(v - shown) > 0.06) return feedback(mfb, 'bad', `✘ Đọc chưa đúng. Mỗi vạch nhỏ ứng với <b>0,1 °C</b>. Đếm số vạch nhỏ từ vạch có số gần nhất đến đầu cột chất lỏng.` + (notes.length ? '<br>' + notes.join('<br>') : ''));
+    if (!st.shaken && shown > real + 0.05) return feedback(mfb, 'bad', `✘ Em đọc đúng số chỉ (${fmt(shown, 1)} °C) nhưng <b>kết quả sai</b>: em <b>chưa vẩy</b> nhiệt kế (bước 2), nên mực chất lỏng vẫn còn ở mức của lần đo trước. Thân nhiệt thật thấp hơn!`);
+    if (st.armTime < 120 && shown < real - 0.05) return feedback(mfb, 'bad', `✘ Em đọc đúng số chỉ nhưng <b>lấy nhiệt kế ra quá sớm</b> (mới ${Math.floor(st.armTime)} giây). Cần chờ khoảng <b>2 – 3 phút</b> để nhiệt kế chỉ đúng thân nhiệt.`);
+    const fever = shown >= 37.5 ? ` → Người này đang <b>bị sốt</b> 🤒 (thân nhiệt bình thường khoảng 37 °C), cần nghỉ ngơi và báo người lớn/nhân viên y tế.` : ' → Thân nhiệt <b>bình thường</b> 🙂.';
+    feedback(mfb, notes.length ? 'info' : 'good', `✔ Chính xác! Thân nhiệt là <b>${fmt(shown, 1)} °C</b>${fever}` + (notes.length ? '<br>' + notes.join('<br>') : ''));
+  };
+
+  /* ---- nhiệt kế điện tử ---- */
+  const es = $('#ele'), E = { step: 0, on: false, val: null, prog: 0, inMouth: false };
+  const tg = S('g', {}, es);
+  S('path', { d: 'M40 70 L380 58 Q420 56 470 70 Q500 85 470 100 Q420 114 380 112 L40 100 Q20 85 40 70 Z', fill: '#e3f2fd', stroke: '#1e88e5', 'stroke-width': 2 }, tg);
+  S('rect', { x: 12, y: 78, width: 34, height: 14, rx: 6, fill: '#b0bec5', stroke: '#78909c' }, tg);
+  S('rect', { x: 250, y: 66, width: 140, height: 38, rx: 6, fill: '#c5e1a5', stroke: '#558b2f' }, tg);
+  const eTxt = S('text', { x: 380, y: 95, 'font-size': 26, 'text-anchor': 'end', 'font-family': 'monospace', 'font-weight': 700, fill: '#1b5e20', text: '' }, tg);
+  const btn = S('circle', { cx: 430, cy: 85, r: 11, fill: '#1e88e5' }, tg);
+  const bar = S('rect', { x: 250, y: 120, width: 0, height: 8, rx: 4, fill: '#8e1f8f' }, es);
+  const eNote = S('text', { x: 260, y: 155, 'font-size': 14, 'text-anchor': 'middle', fill: '#8e1f8f', 'font-weight': 700, text: '' }, es);
+  const efb = $('#eFb');
+  const want = n => { if (E.step !== n - 1) { feedback(efb, 'bad', `✘ Chưa đúng thứ tự! Bước tiếp theo là <b>bước ${E.step + 1}</b>.`); return false; } E.step = n; $('#e' + n).classList.add('done'); efb.className = 'fb'; return true; };
+  $('#e1').onclick = () => { if (E.step === 5) resetE(); if (want(1)) toast('Đã lau sạch đầu kim loại'); };
+  $('#e2').onclick = () => { if (!want(2)) return; E.on = true; eTxt.textContent = 'Lo'; eNote.textContent = 'Màn hình sáng – sẵn sàng đo'; beep(1); };
+  $('#e3').onclick = () => { if (!want(3)) return; E.inMouth = true; E.prog = 0; eNote.textContent = '👅 Đang đo dưới lưỡi…'; };
+  $('#e4').onclick = () => {
+    if (E.step === 3 && E.prog < 1) return feedback(efb, 'bad', '⏳ Chưa có tín hiệu "bíp", hãy chờ thêm!');
+    if (!want(4)) return; E.inMouth = false; eNote.textContent = 'Kết quả: ' + fmt(E.val, 1) + ' °C';
+  };
+  $('#e5').onclick = () => { if (!want(5)) return; E.on = false; eTxt.textContent = ''; bar.setAttribute('width', 0); eNote.textContent = ''; feedback(efb, 'good', '✔ Em đã thực hiện đúng 5 bước đo bằng nhiệt kế y tế điện tử! Thân nhiệt đo được: <b>' + fmt(E.val, 1) + ' °C</b>.'); };
+  function resetE() { Object.assign(E, { step: 0, on: false, val: null, prog: 0, inMouth: false }); ['e1', 'e2', 'e3', 'e4', 'e5'].forEach(i => $('#' + i).classList.remove('done')); eTxt.textContent = ''; eNote.textContent = ''; bar.setAttribute('width', 0); }
+  const target = 36.5 + rndInt(0, 6) / 10;
+  loop(dt => {
+    if (E.inMouth && E.prog < 1) {
+      E.prog = Math.min(1, E.prog + dt / 5);
+      const cur = 33 + (target - 33) * (1 - Math.exp(-4 * E.prog));
+      eTxt.textContent = fmt(cur, 1); bar.setAttribute('width', 140 * E.prog);
+      if (E.prog >= 1) { E.val = target; eTxt.textContent = fmt(target, 1); beep(3); eNote.textContent = '🔔 Bíp! Bíp! Bíp! – có thể rút ra đọc'; }
+    }
+  });
+})();
+
+/* ================== TAB 4: °C – °F ================== */
+(function () {
+  const svg = $('#fc'), TOP = 40, BOT = 400, MIN = -20, MAX = 110;
+  const yC = c => BOT - (c - MIN) / (MAX - MIN) * (BOT - TOP);
+  S('rect', { x: 180, y: 20, width: 60, height: 400, rx: 30, fill: '#fff', stroke: '#90a4ae', 'stroke-width': 2 }, svg);
+  S('rect', { x: 204, y: 30, width: 12, height: 400, rx: 6, fill: '#eceff1' }, svg);
+  S('circle', { cx: 210, cy: 425, r: 22, fill: '#e53935' }, svg);
+  for (let c = MIN; c <= MAX; c += 5) {
+    const y = yC(c), b = c % 10 === 0;
+    S('line', { x1: 180, y1: y, x2: 180 + (b ? 16 : 9), y2: y, stroke: '#222' }, svg);
+    if (b) S('text', { x: 172, y: y + 4, 'font-size': 12, 'text-anchor': 'end', text: c }, svg);
+  }
+  for (let f = 0; f <= 230; f += 10) {
+    const c = (f - 32) / 1.8; if (c < MIN || c > MAX) continue;
+    const y = yC(c), b = f % 20 === 0;
+    S('line', { x1: 240, y1: y, x2: 240 - (b ? 16 : 9), y2: y, stroke: '#1565c0' }, svg);
+    if (b) S('text', { x: 248, y: y + 4, 'font-size': 12, fill: '#1565c0', text: f }, svg);
+  }
+  S('text', { x: 150, y: 24, 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', text: '°C' }, svg);
+  S('text', { x: 270, y: 24, 'font-size': 16, 'font-weight': 700, 'text-anchor': 'middle', fill: '#1565c0', text: '°F' }, svg);
+  [[0, '🧊 Nước đá tan'], [37, '🧍 Thân nhiệt'], [100, '♨️ Nước sôi']].forEach(([c, n]) => {
+    S('line', { x1: 280, y1: yC(c), x2: 300, y2: yC(c), stroke: '#8e1f8f', 'stroke-dasharray': '3 2' }, svg);
+    S('text', { x: 302, y: yC(c) + 4, 'font-size': 12, fill: '#8e1f8f', text: n }, svg);
+  });
+  const colm = S('rect', { x: 205, y: 200, width: 10, height: 225, fill: '#e53935' }, svg);
+  const lab = S('text', { x: 20, y: 0, 'font-size': 14, 'font-weight': 700, fill: '#c2185b', text: '' }, svg);
+  let cur = 37, shown = 37;
+  function set(c) { cur = c; $('#fcR').value = c; }
+  loop(dt => {
+    shown += (cur - shown) * Math.min(1, dt * 6);
+    const y = yC(shown); colm.setAttribute('y', y); colm.setAttribute('height', 425 - y);
+    lab.setAttribute('y', y + 5);
+    lab.textContent = '';
+    $('#fcV').textContent = `${Math.round(cur)} °C = ${fmt(cur * 1.8 + 32, 1)} °F`;
+  });
+  $('#fcR').oninput = e => set(+e.target.value);
+  $$('[data-t]').forEach(b => b.onclick = () => set(+b.dataset.t));
+  const cv = () => { const c = parseNum($('#cIn').value); $('#cOut').textContent = isNaN(c) ? '?' : fmt(c * 1.8 + 32, 1) + ' °F'; };
+  const fv = () => { const f = parseNum($('#fIn').value); $('#fOut').textContent = isNaN(f) ? '?' : fmt((f - 32) / 1.8, 1) + ' °C'; };
+  $('#cIn').oninput = cv; $('#fIn').oninput = fv; cv(); fv();
+})();
+
+/* ================== TAB 5: LUYỆN TẬP ================== */
+buildQuiz($('#quiz'), [
+  { q: 'Nhiệt độ là', o: ['số đo mức độ nóng, lạnh của một vật', 'lượng chất chứa trong vật', 'cảm giác nóng lạnh của tay', 'độ dãn nở của vật'], a: 0 },
+  { q: 'Đơn vị đo nhiệt độ thường dùng ở nước ta là', o: ['độ C (°C)', 'độ F (°F)', 'kelvin (K)', 'calo (cal)'], a: 0 },
+  { q: 'Nhiệt kế thường dùng hoạt động dựa trên hiện tượng', o: ['dãn nở vì nhiệt của chất lỏng', 'nóng chảy của chất rắn', 'bay hơi của chất lỏng', 'đông đặc của nước'], a: 0 },
+  { q: 'Trong thang nhiệt độ Celsius, nhiệt độ của nước đá đang tan và của hơi nước đang sôi lần lượt là', o: ['0 °C và 100 °C', '32 °C và 212 °C', '0 °C và 37 °C', '–10 °C và 110 °C'], a: 0 },
+  { q: 'Để đo nhiệt độ cơ thể người, ta dùng', o: ['nhiệt kế y tế', 'nhiệt kế rượu treo tường', 'nhiệt kế dầu trong phòng thí nghiệm', 'tay sờ lên trán'], a: 0 },
+  { q: 'Vì sao phải vẩy nhiệt kế y tế thủy ngân trước khi đo?', o: ['Để chất lỏng trong ống tụt xuống dưới mức 35 °C', 'Để làm sạch nhiệt kế', 'Để nhiệt kế nóng lên', 'Để kiểm tra nhiệt kế có vỡ không'], a: 0, e: 'Nhờ chỗ thắt, mực chất lỏng không tự tụt xuống sau lần đo trước.' },
+  { q: 'Thao tác nào sau đây là SAI khi dùng nhiệt kế?', o: ['Sau khi lấy nhiệt kế ra khỏi môi trường cần đo, đợi một lúc sau mới đọc kết quả', 'Vẩy mạnh nhiệt kế y tế trước khi đo', 'Kẹp nhiệt kế vào nách khoảng 2 – 3 phút', 'Lau sạch nhiệt kế bằng bông y tế'], a: 0, e: 'Đợi lâu, số chỉ của nhiệt kế (trừ nhiệt kế y tế có chỗ thắt) sẽ thay đổi theo nhiệt độ không khí. Ngoài ra không được nắm chặt bầu nhiệt kế.' },
+  { q: 'Khi đo nhiệt độ của nước đang đun, cách làm đúng là', o: ['để bầu nhiệt kế ngập trong nước, không chạm đáy và thành cốc', 'để bầu nhiệt kế chạm đáy cốc cho chắc', 'rút nhiệt kế ra khỏi nước rồi mới đọc', 'cầm chặt bầu nhiệt kế khi đọc'], a: 0 },
+  { q: 'Nhiệt kế y tế thường có GHĐ và ĐCNN là', o: ['42 °C và 0,1 °C', '100 °C và 1 °C', '50 °C và 1 °C', '37 °C và 0,5 °C'], a: 0 },
+  { q: 'Để đo nhiệt độ của không khí trong phòng, ta dùng', o: ['nhiệt kế rượu', 'nhiệt kế y tế', 'cân điện tử', 'đồng hồ bấm giây'], a: 0 },
+  { q: 'Thân nhiệt 37 °C ứng với bao nhiêu độ F?', o: ['98,6 °F', '37 °F', '69 °F', '100 °F'], a: 0, e: '1,8 × 37 + 32 = 98,6 °F.' },
+  { q: 'Nhiệt kế y tế điện tử cho biết đã đo xong bằng cách nào?', o: ['Phát ra tín hiệu "bíp"', 'Tự tắt màn hình', 'Màn hình chuyển sang màu đỏ', 'Đầu kim loại nóng lên'], a: 0 }
+]);
+</script>
+</body>
+</html>

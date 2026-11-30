@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 15 – Một số lương thực, thực phẩm | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ===== Bổ sung cho Chương II – III ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #d9cce6;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;min-height:44px;color:var(--ink);touch-action:manipulation;transition:transform .15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{background:var(--c2);color:#fff;border-color:var(--c2);box-shadow:0 0 0 3px rgba(194,24,91,.25)}
+.chip.done{opacity:.35;pointer-events:none}
+.bins{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:640px){.bins{grid-template-columns:repeat(var(--n,2),1fr)}}
+.bin{border:2px dashed #cdbfdc;border-radius:14px;padding:10px;min-height:96px;background:#fdfbff;cursor:pointer;transition:background .2s}
+.bin:hover,.bin.hot{background:#f4ecfb}
+.bin h4{margin:0 0 6px;color:var(--c1);font-size:16px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#e6f6ec;border:1px solid #b6e2c6;border-radius:999px;padding:3px 10px;font-size:14px}
+.bin .in span.no{background:#fdecec;border-color:#f3c0c0}
+.bar{height:22px;border-radius:999px;background:#eee;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.bar b{position:absolute;right:8px;top:1px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{color:var(--c1)}
+.big{font-size:26px;font-weight:800;color:var(--c1)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600}
+.flow em{font-style:normal;color:var(--c2);font-weight:800}
+.tbl-res td.y{background:#e6f6ec;color:#0f5c31;font-weight:700}.tbl-res td.n{background:#fdecec;color:#8a1c1c;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="tabs">
+  <button class="on" data-tab="t1">🔬 Thí nghiệm với thực phẩm</button>
+  <button data-tab="t2">🍱 Bữa ăn cân đối</button>
+  <button data-tab="t3">🧊 Bảo quản thực phẩm</button>
+  <button data-tab="t4">✅ Luyện tập</button>
+  <button data-tab="t5">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<section class="tab on" id="t1">
+  <div class="card goal"><h2>Thí nghiệm ảo: Tìm hiểu tính chất của một số lương thực, thực phẩm</h2><p style="margin:0">Chọn <b>mẫu thực phẩm</b> và <b>phép thử</b>. Quan sát hiện tượng để biết mẫu đó giàu <b>tinh bột</b>, <b>chất đạm (protein)</b> hay <b>chất béo (lipid)</b>.</p></div>
+  <div class="grid2">
+    <div class="card"><svg id="fx" class="stage" viewBox="0 0 640 380"></svg><div class="row"><span class="status" id="fxS"></span></div></div>
+    <div class="card">
+      <h3>1. Mẫu</h3><div class="seg" id="smp"></div>
+      <h3>2. Phép thử</h3>
+      <div class="row" style="flex-direction:column;align-items:stretch">
+        <button class="btn" data-t="iod">🟤 Nhỏ dung dịch iodine</button>
+        <button class="btn warm" data-t="heat">🔥 Đun nóng trong nước</button>
+        <button class="btn" data-t="paper">📄 Miết lên giấy trắng, soi ra ánh sáng</button>
+      </div>
+      <div class="fb" id="fxFb"></div>
+    </div>
+  </div>
+  <div class="card"><h2>📋 Bảng kết quả</h2><div class="tablewrap"><table class="data tbl-res" id="fxTbl"><tr><th>Mẫu</th><th>Nhỏ iodine</th><th>Đun nóng</th><th>Miết lên giấy</th><th>Giàu chất</th></tr></table></div>
+  <p class="note">Ghi nhớ: tinh bột + iodine → <b>màu xanh tím</b>; lòng trắng trứng (protein) đun nóng → <b>đông tụ</b>; chất béo để lại <b>vết mờ trong mờ</b> trên giấy.</p></div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="card goal"><h2>Thiết kế một bữa trưa cân đối</h2><p style="margin:0">Chạm vào món ăn để thêm/bớt khỏi khay. Một bữa ăn cân đối cần đủ các nhóm chất: <b>tinh bột – đạm – béo – vitamin, chất khoáng</b> và không quá nhiều đường, dầu mỡ, muối.</p></div>
+  <div class="grid2">
+    <div class="card"><h3>Thực đơn</h3><div class="chips" id="menu"></div><div class="fb" id="mealFb"></div></div>
+    <div class="card"><h3>Khay ăn của em</h3><div class="big" id="tray">🍽</div>
+      <div id="bars"></div><div class="row"><span class="status" id="kcal"></span></div><button class="btn main" id="mealChk">✔ Đánh giá bữa ăn</button></div>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="card goal"><h2>Mô phỏng: Thực phẩm giữ được bao lâu?</h2><p style="margin:0">Lương thực, thực phẩm dễ bị <b>hư hỏng, ôi thiu</b> do vi khuẩn, nấm mốc phát triển. Chọn thực phẩm và cách bảo quản, rồi kéo thanh thời gian.</p></div>
+  <div class="grid2">
+    <div class="card"><svg id="sp" class="stage" viewBox="0 0 640 320"></svg>
+      <div class="row"><label class="lbl">Thời gian:</label><input type="range" id="day" min="0" max="30" value="0"><b id="dayV">0 ngày</b></div></div>
+    <div class="card">
+      <h3>Thực phẩm</h3><div class="seg" id="food"><button data-v="meat" class="on">🥩 Thịt tươi</button><button data-v="veg">🥬 Rau xanh</button><button data-v="rice">🍚 Cơm chín</button></div>
+      <h3>Cách bảo quản</h3><div class="seg" id="how"><button data-v="room" class="on">🌡 Để ngoài (30 °C)</button><button data-v="cool">🧊 Ngăn mát tủ lạnh</button><button data-v="frz">❄️ Ngăn đá</button><button data-v="dry">☀️ Phơi khô / ướp muối</button></div>
+      <div class="fb" id="spFb"></div>
+    </div>
+  </div>
+  <div class="card"><h2>Một số cách bảo quản thực phẩm</h2><ul class="tight"><li><b>Làm lạnh, đông lạnh</b>: tủ lạnh, tủ đông.</li><li><b>Làm khô</b>: phơi, sấy (cá khô, mực khô, nho khô…).</li><li><b>Ướp muối, ngâm đường, ngâm giấm</b>: dưa muối, mứt…</li><li><b>Đóng hộp, hút chân không</b>.</li><li>Không dùng thực phẩm đã ôi thiu, mốc, quá hạn sử dụng; không dùng chất bảo quản không rõ nguồn gốc.</li></ul></div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="card"><h2>🧩 Thực phẩm này giàu nhóm chất nào?</h2><div id="g1"></div></div>
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<section class="tab" id="t5">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 15: Một số lương thực, thực phẩm</h2>
+  <ol>
+    <li><b>Lương thực</b>: thức ăn chứa nhiều tinh bột, là nguồn chính cung cấp năng lượng (gạo, ngô, khoai, sắn, lúa mì…). <b>Thực phẩm</b>: đồ ăn, thức uống của con người dưới dạng tươi sống hoặc đã qua sơ chế, chế biến.</li>
+    <li>Các nhóm chất dinh dưỡng: <b>carbohydrate</b> (tinh bột, đường), <b>protein</b> (chất đạm), <b>lipid</b> (chất béo), <b>vitamin</b> và <b>chất khoáng</b>.</li>
+    <li>Vai trò: tinh bột và chất béo cung cấp năng lượng; chất đạm xây dựng, tái tạo tế bào; vitamin, chất khoáng giúp cơ thể khoẻ mạnh, chống bệnh tật.</li>
+    <li>Tính chất: lương thực, thực phẩm dễ bị <b>biến đổi, hư hỏng</b> (ôi thiu) nếu không bảo quản đúng cách ⇒ cần bảo quản, chế biến an toàn.</li>
+    <li>Ăn uống <b>cân đối, đa dạng</b>, đủ các nhóm chất; hạn chế đường, muối, dầu mỡ; ăn nhiều rau, quả.</li>
+  </ol>
+  <div class="key">🔑 Tinh bột + iodine → xanh tím. Lòng trắng trứng + nhiệt → đông tụ. Chất béo → vết mờ trên giấy.</div>
+</div>
+</section>
+</main>
+<script>const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+/* ===== Trò chơi phân loại: chạm thẻ rồi chạm ô (chạy tốt trên điện thoại) ===== */
+function sortGame(box, items, bins, { onDone } = {}) {
+  box.innerHTML = '';
+  let sel = null, right = 0, done = 0;
+  const chips = document.createElement('div'); chips.className = 'chips';
+  const grid = document.createElement('div'); grid.className = 'bins'; grid.style.setProperty('--n', Math.min(bins.length, 4));
+  const fbx = document.createElement('div'); fbx.className = 'fb';
+  const sc = document.createElement('div'); sc.className = 'row';
+  const order = items.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach(i => {
+    const it = items[i], b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = it.t;
+    b.onclick = () => { $$('.chip', chips).forEach(x => x.classList.remove('sel')); sel = { b, it }; b.classList.add('sel'); };
+    chips.appendChild(b);
+  });
+  bins.forEach((name, k) => {
+    const d = document.createElement('div'); d.className = 'bin';
+    d.innerHTML = `<h4>${name}</h4><div class="in"></div>`;
+    d.onclick = () => {
+      if (!sel) { toast('Hãy chạm chọn một thẻ trước, rồi chạm vào ô.'); return; }
+      const ok = sel.it.bin === k, sp = document.createElement('span');
+      sp.innerHTML = sel.it.t + (ok ? ' ✔' : ' ✘'); if (!ok) sp.className = 'no';
+      $('.in', d).appendChild(sp); sel.b.classList.remove('sel'); sel.b.classList.add('done');
+      done++; if (ok) right++;
+      feedback(fbx, ok ? 'good' : 'bad', (ok ? '✔ Đúng! ' : `✘ Chưa đúng – thẻ này thuộc ô "<b>${bins[sel.it.bin]}</b>". `) + (sel.it.e || ''));
+      sel = null; upd();
+      if (done === items.length) { toast(`Hoàn thành! Đúng ${right}/${items.length}.`); onDone && onDone(right, items.length); }
+    };
+    grid.appendChild(d);
+  });
+  const s = document.createElement('span'); s.className = 'score';
+  const again = document.createElement('button'); again.className = 'btn ghost'; again.textContent = '↻ Chơi lại';
+  again.onclick = () => sortGame(box, items, bins, { onDone });
+  const upd = () => s.textContent = `Đúng ${right}/${done} (còn ${items.length - done} thẻ)`;
+  sc.append(s, again); upd();
+  box.append(chips, grid, fbx, sc);
+}
+
+/* ===== Nối cột bằng ô chọn ===== */
+function matchGame(box, rows, opts) {
+  box.innerHTML = ''; box.classList.add('match');
+  rows.forEach(([left, ans]) => {
+    const r = document.createElement('div'); r.className = 'mrow';
+    r.innerHTML = `<div>${left}</div><select class="sel"><option value="">– chọn –</option>${opts.map(o => `<option>${o}</option>`).join('')}</select><div class="mk"></div>`;
+    r.dataset.a = ans; box.appendChild(r);
+  });
+  const row = document.createElement('div'); row.className = 'row';
+  const chk = document.createElement('button'); chk.className = 'btn main'; chk.textContent = '✔ Kiểm tra';
+  const sc = document.createElement('span'); sc.className = 'score';
+  chk.onclick = () => {
+    let k = 0;
+    $$('.mrow', box).forEach(r => { const ok = $('select', r).value === r.dataset.a; r.classList.toggle('ok', ok); r.classList.toggle('no', !ok); $('.mk', r).textContent = ok ? '✔' : '✘'; if (ok) k++; });
+    sc.textContent = `Đúng ${k}/${rows.length}`; if (k === rows.length) toast('Xuất sắc! Nối đúng tất cả.');
+  };
+  row.append(chk, sc); box.appendChild(row);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const SMP = {
+  rice: { n: '🍚 Cơm', c: '#fafafa', iod: 1, heat: 'Mềm, nở ra, nước hơi sánh', fat: 0, g: 'Tinh bột' },
+  pot: { n: '🥔 Khoai lang', c: '#ffe0b2', iod: 1, heat: 'Mềm ra, nước sánh (hồ tinh bột)', fat: 0, g: 'Tinh bột' },
+  arr: { n: '🥣 Bột sắn dây', c: '#ffffff', iod: 1, heat: 'Tạo hồ sánh, trong (hồ tinh bột)', fat: 0, g: 'Tinh bột' },
+  egg: { n: '🥚 Lòng trắng trứng', c: '#fffde7', iod: 0, heat: 'Đông tụ thành chất rắn màu trắng', fat: 0, g: 'Chất đạm (protein)', coag: 1 },
+  meat: { n: '🥩 Thịt nạc', c: '#e57373', iod: 0, heat: 'Co lại, chuyển màu nâu, nước có váng đục (protein đông tụ)', fat: 0, g: 'Chất đạm (protein)', coag: 1 },
+  nut: { n: '🥜 Hạt lạc', c: '#d7a86e', iod: 0, heat: 'Không thay đổi rõ', fat: 1, g: 'Chất béo (lipid)' },
+  oil: { n: '🫗 Dầu ăn', c: '#ffd54f', iod: 0, heat: 'Dầu nổi trên mặt nước', fat: 1, g: 'Chất béo (lipid)' }
+};
+(function () {
+  const svg = $('#fx'); let cur = 'rice', run = null; const R = {};
+  Object.entries(SMP).forEach(([k, m], i) => { const b = document.createElement('button'); b.textContent = m.n; b.dataset.v = k; if (!i) b.className = 'on'; b.onclick = () => { $$('#smp button').forEach(x => x.classList.toggle('on', x === b)); cur = k; idle(); }; $('#smp').appendChild(b); });
+  function idle() { run && run(); svg.innerHTML = `<rect width="640" height="380" fill="#fdfbff"/><ellipse cx="320" cy="250" rx="160" ry="40" fill="#eceff1" stroke="#90a4ae" stroke-width="3"/><ellipse cx="320" cy="235" rx="80" ry="34" fill="${SMP[cur].c}" stroke="#bdbdbd" stroke-width="2"/><text x="320" y="330" font-size="22" text-anchor="middle" font-weight="700">${SMP[cur].n}</text>`; $('#fxS').textContent = 'Mẫu: ' + SMP[cur].n; $('#fxFb').className = 'fb'; }
+  function rec(col, val, good) {
+    R[cur] = R[cur] || {}; R[cur][col] = val;
+    let tr = $(`#fxTbl tr[data-m="${cur}"]`);
+    if (!tr) { tr = document.createElement('tr'); tr.dataset.m = cur; tr.innerHTML = `<td><b>${SMP[cur].n}</b></td><td></td><td></td><td></td><td></td>`; $('#fxTbl').appendChild(tr); }
+    const td = tr.children[col]; td.textContent = val; td.className = good ? 'y' : '';
+    if (Object.keys(R[cur]).length >= 3) { tr.children[4].innerHTML = '<b>' + SMP[cur].g + '</b>'; tr.children[4].className = 'y'; }
+  }
+  const T = {
+    iod: t => { const m = SMP[cur]; const c = m.iod ? `rgb(${Math.round(255 - 205 * t)},${Math.round(250 - 210 * t)},${Math.round(250 - 110 * t)})` : m.c; let s = `<rect width="640" height="380" fill="#fdfbff"/><ellipse cx="320" cy="250" rx="160" ry="40" fill="#eceff1" stroke="#90a4ae" stroke-width="3"/><ellipse cx="320" cy="235" rx="80" ry="34" fill="${m.c}" stroke="#bdbdbd" stroke-width="2"/><ellipse cx="320" cy="232" rx="${30 + 30 * t}" ry="${12 + 12 * t}" fill="${m.iod ? c : '#a1662f'}" opacity="${m.iod ? 1 : .6 * t + .1}"/><rect x="310" y="60" width="20" height="90" fill="#e3f2fd" stroke="#546e7a" stroke-width="2"/><ellipse cx="320" cy="60" rx="20" ry="12" fill="#6d4c41"/>`; if (t < 1) s += `<path d="M320 ${160 + t * 60} q-6 10 0 14 q6 -4 0 -14z" fill="#8d4a2a"/>`; s += `<text x="420" y="110" font-size="17">dung dịch iodine</text>`; svg.innerHTML = s; },
+    heat: t => { const m = SMP[cur]; let s = `<rect width="640" height="380" fill="#fdfbff"/><path d="M220 110 h200 l-12 200 h-176z" fill="#e3f2fd" fill-opacity=".45" stroke="#546e7a" stroke-width="4"/><rect x="226" y="150" width="188" height="158" fill="${cur === 'arr' ? `rgba(240,244,248,${.4 + .5 * t})` : '#b3e5fc'}" opacity=".7"/><path d="M320 340 q-14 -26 0 -40 q14 14 0 40z" fill="#ffb300"/>`;
+      if (m.coag) for (let i = 0; i < 6; i++) s += `<ellipse cx="${260 + i * 22}" cy="${200 + (i % 3) * 25}" rx="${8 + 12 * t}" ry="${5 + 7 * t}" fill="#fff" stroke="#e0e0e0" opacity="${t}"/>`;
+      else if (cur === 'oil') s += `<rect x="228" y="150" width="184" height="12" fill="#ffd54f"/>`;
+      else s += `<ellipse cx="320" cy="280" rx="${40 + 10 * t}" ry="18" fill="${m.c}" stroke="#bdbdbd"/>`;
+      if (t > .3) for (let i = 0; i < 6; i++) s += `<circle cx="${240 + Math.random() * 160}" cy="${170 + Math.random() * 120}" r="3" fill="#fff" stroke="#90caf9"/>`;
+      svg.innerHTML = s; },
+    paper: t => { const m = SMP[cur]; let s = `<rect width="640" height="380" fill="#fff8e1"/><circle cx="560" cy="60" r="34" fill="#ffeb3b"/><rect x="170" y="80" width="300" height="230" fill="#ffffff" stroke="#bdbdbd" stroke-width="2" opacity=".95"/>`; s += `<ellipse cx="320" cy="195" rx="70" ry="40" fill="${m.fat ? '#fff59d' : '#f5f5f5'}" opacity="${m.fat ? .25 + .6 * t : .3}"/>`; if (m.fat && t > .5) s += `<text x="320" y="200" font-size="15" text-anchor="middle" fill="#8d6e00">vết trong mờ</text>`; svg.innerHTML = s; }
+  };
+  const RES = {
+    iod: m => [m.iod ? 'Màu xanh tím' : 'Không đổi màu xanh tím', m.iod, m.iod ? '🟣 Mẫu chuyển <b>màu xanh tím</b> ⇒ mẫu chứa nhiều <b>tinh bột</b>.' : 'Mẫu không chuyển màu xanh tím ⇒ không chứa (hoặc chứa rất ít) tinh bột.'],
+    heat: m => [m.heat, !!m.coag || cur === 'arr', '🔥 ' + m.heat + (m.coag ? ' ⇒ đặc trưng của <b>chất đạm (protein)</b>: bị đông tụ khi đun nóng.' : cur === 'arr' ? ' ⇒ tinh bột trong nước nóng tạo thành hồ.' : '')],
+    paper: m => [m.fat ? 'Vết trong mờ' : 'Không có vết mờ', m.fat, m.fat ? '📄 Giấy có <b>vết trong mờ</b>, không khô đi ⇒ mẫu chứa nhiều <b>chất béo</b>.' : 'Không để lại vết mờ ⇒ chứa rất ít chất béo.']
+  };
+  $$('[data-t]').forEach(b => b.onclick = () => { run && run(); const k = b.dataset.t; let t = 0; run = loop(dt => { t = Math.min(1, t + dt / 2); T[k](t); if (t >= 1) { run(); run = null; const r = RES[k](SMP[cur]); rec({ iod: 1, heat: 2, paper: 3 }[k], r[0], r[1]); feedback($('#fxFb'), 'info', r[2]); } }); });
+  idle();
+})();
+(function () {
+  const M = [['🍚 Cơm trắng', [3, 0.5, 0, 0], 200], ['🍞 Bánh mì', [3, .5, .5, 0], 180], ['🍟 Khoai tây chiên', [2, 0, 2.5, 0], 320], ['🐟 Cá kho', [0, 3, 1, .5], 180], ['🍗 Thịt gà luộc', [0, 3, .5, .3], 190], ['🥚 Trứng rán', [0, 2, 1.5, .5], 150], ['🫘 Đậu phụ sốt cà', [.3, 2.5, 1, 1], 140], ['🥬 Rau muống luộc', [.3, .3, 0, 3], 30], ['🥕 Canh bí đỏ, cà rốt', [.5, .3, 0, 3], 60], ['🍊 Cam', [.5, 0, 0, 3], 60], ['🥤 Nước ngọt có ga', [2.5, 0, 0, 0], 150], ['🍬 Bánh kẹo', [2.5, 0, 1, 0], 220], ['🥛 Sữa tươi không đường', [.5, 1.5, 1, 1.5], 120]];
+  const G = ['Tinh bột, đường', 'Chất đạm', 'Chất béo', 'Vitamin, chất khoáng', 'Năng lượng'], C = ['#ffb300', '#e53935', '#8d6e63', '#43a047'];
+  const pick = new Set();
+  M.forEach(([n], i) => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = n; b.onclick = () => { pick.has(i) ? pick.delete(i) : pick.add(i); b.classList.toggle('sel'); upd(); }; $('#menu').appendChild(b); });
+  function sum() { const s = [0, 0, 0, 0]; let k = 0; pick.forEach(i => { M[i][1].forEach((v, j) => s[j] += v); k += M[i][2]; }); return [s, k]; }
+  function upd() {
+    const [s, k] = sum(); $('#tray').textContent = pick.size ? [...pick].map(i => M[i][0].split(' ')[0]).join(' ') : '🍽';
+    $('#bars').innerHTML = s.map((v, j) => `<div style="margin:6px 0"><b>${G[j]}</b><div class="bar"><i style="width:${Math.min(100, v / 6 * 100)}%;background:${C[j]}"></i></div></div>`).join('');
+    $('#kcal').textContent = `≈ ${k} kcal (bữa trưa của học sinh lớp 6 khoảng 600 – 800 kcal)`;
+  }
+  $('#mealChk').onclick = () => {
+    const [s, k] = sum(), miss = [], tips = [];
+    s.forEach((v, j) => { if (v < 2) miss.push(G[j]); });
+    if ([...pick].some(i => /Nước ngọt|Bánh kẹo/.test(M[i][0]))) tips.push('hạn chế đồ ngọt, nước ngọt có ga');
+    if (s[2] > 4) tips.push('quá nhiều chất béo (đồ chiên rán)');
+    if (k > 950) tips.push('quá nhiều năng lượng'); if (k < 450 && pick.size) tips.push('chưa đủ năng lượng');
+    if (!pick.size) feedback($('#mealFb'), 'bad', 'Hãy chọn món ăn trước.');
+    else if (!miss.length && !tips.length) feedback($('#mealFb'), 'good', '🌟 Tuyệt vời! Bữa ăn cân đối, đủ các nhóm chất dinh dưỡng và năng lượng hợp lí.');
+    else feedback($('#mealFb'), 'bad', (miss.length ? `Bữa ăn còn thiếu: <b>${miss.join(', ')}</b>. ` : '') + (tips.length ? `Lưu ý: ${tips.join('; ')}.` : ''));
+  };
+  upd();
+})();
+(function () {
+  const svg = $('#sp'); let food = 'meat', how = 'room';
+  const LIFE = { meat: { room: .5, cool: 3, frz: 180, dry: 60 }, veg: { room: 1.5, cool: 6, frz: 90, dry: 120 }, rice: { room: 1, cool: 3, frz: 30, dry: 90 } };
+  const NAME = { meat: 'Thịt tươi', veg: 'Rau xanh', rice: 'Cơm chín' }, HOW = { room: 'để ngoài ở 30 °C', cool: 'trong ngăn mát tủ lạnh', frz: 'trong ngăn đá', dry: 'phơi khô / ướp muối' };
+  function draw() {
+    const d = +$('#day').value, L = LIFE[food][how], rot = clamp((d - L) / Math.max(1, L), 0, 1), ok = d <= L;
+    $('#dayV').textContent = d + ' ngày';
+    let s = `<rect width="640" height="320" fill="${how === 'frz' ? '#e1f5fe' : how === 'cool' ? '#e8f5e9' : how === 'dry' ? '#fff8e1' : '#fff3e0'}"/><ellipse cx="320" cy="240" rx="200" ry="40" fill="#eceff1" stroke="#90a4ae" stroke-width="3"/>`;
+    const base = { meat: '#e57373', veg: '#66bb6a', rice: '#fafafa' }[food], spoil = { meat: '#8d6e63', veg: '#827717', rice: '#c5e1a5' }[food];
+    s += `<ellipse cx="320" cy="215" rx="130" ry="45" fill="${ok ? base : spoil}" stroke="#757575" stroke-width="2"/>`;
+    if (!ok) { for (let i = 0; i < 25 * rot + 5; i++) s += `<circle cx="${220 + (i * 53) % 200}" cy="${190 + (i * 31) % 50}" r="${3 + (i % 4)}" fill="#33691e" opacity=".55"/>`; s += `<text x="470" y="100" font-size="38">🦠</text><text x="140" y="100" font-size="30">🪰</text>`; }
+    if (how === 'frz') s += `<text x="560" y="60" font-size="30">❄️</text>`;
+    s += `<text x="320" y="300" font-size="18" text-anchor="middle" font-weight="700" fill="${ok ? '#1b5e20' : '#b71c1c'}">${ok ? '✔ Còn dùng được' : '✘ Đã hỏng, ôi thiu – không được ăn!'}</text>`;
+    svg.innerHTML = s;
+    feedback($('#spFb'), ok ? 'good' : 'bad', `${NAME[food]} ${HOW[how]}: giữ được khoảng <b>${L < 1 ? 'vài giờ' : L + ' ngày'}</b>. ` + (how === 'room' ? 'Ở nhiệt độ cao, vi khuẩn sinh sôi rất nhanh.' : how === 'dry' ? 'Làm khô, ướp muối làm vi khuẩn khó phát triển.' : 'Nhiệt độ thấp làm chậm sự phát triển của vi khuẩn.'));
+  }
+  $$('#food button').forEach(b => b.onclick = () => { $$('#food button').forEach(x => x.classList.toggle('on', x === b)); food = b.dataset.v; draw(); });
+  $$('#how button').forEach(b => b.onclick = () => { $$('#how button').forEach(x => x.classList.toggle('on', x === b)); how = b.dataset.v; draw(); });
+  $('#day').oninput = draw; draw();
+})();
+sortGame($('#g1'), [
+  { t: '🍚 Gạo', bin: 0 }, { t: '🌽 Ngô', bin: 0 }, { t: '🥔 Khoai', bin: 0 }, { t: '🍞 Bánh mì', bin: 0 },
+  { t: '🥩 Thịt', bin: 1 }, { t: '🐟 Cá', bin: 1 }, { t: '🥚 Trứng', bin: 1 }, { t: '🫘 Đậu nành', bin: 1 },
+  { t: '🧈 Bơ', bin: 2 }, { t: '🫗 Dầu ăn', bin: 2 }, { t: '🥜 Lạc', bin: 2 },
+  { t: '🥬 Rau cải', bin: 3 }, { t: '🍊 Cam', bin: 3 }, { t: '🥕 Cà rốt', bin: 3 }
+], ['🍚 Tinh bột (carbohydrate)', '🍗 Chất đạm (protein)', '🧈 Chất béo (lipid)', '🥬 Vitamin, chất khoáng']);
+buildQuiz($('#quiz'), [
+  { q: 'Lương thực là thức ăn chứa nhiều', o: ['tinh bột', 'chất đạm', 'chất béo', 'vitamin'], a: 0 },
+  { q: 'Nhóm nào chỉ gồm lương thực?', o: ['Gạo, ngô, khoai, sắn', 'Thịt, cá, trứng', 'Rau, củ, quả', 'Dầu, mỡ, bơ'], a: 0 },
+  { q: 'Thực phẩm nào giàu chất đạm (protein)?', o: ['Thịt bò', 'Cơm', 'Rau muống', 'Dầu ăn'], a: 0 },
+  { q: 'Nhỏ dung dịch iodine vào lát khoai lang thấy xuất hiện màu xanh tím. Chứng tỏ khoai lang có', o: ['tinh bột', 'chất béo', 'chất đạm', 'vitamin C'], a: 0 },
+  { q: 'Khi đun nóng, lòng trắng trứng', o: ['bị đông tụ', 'tan hết trong nước', 'chuyển màu xanh tím', 'bay hơi hết'], a: 0 },
+  { q: 'Vai trò chính của chất đạm (protein) đối với cơ thể là', o: ['xây dựng, tái tạo tế bào, giúp cơ thể lớn lên', 'chỉ cung cấp nước', 'làm thức ăn ngọt hơn', 'không có vai trò gì'], a: 0 },
+  { q: 'Rau xanh và quả chín cung cấp chủ yếu', o: ['vitamin và chất khoáng', 'chất béo', 'tinh bột', 'chất đạm'], a: 0 },
+  { q: 'Cách nào giúp bảo quản thịt tươi được lâu nhất?', o: ['Để trong ngăn đá tủ lạnh', 'Để ngoài không khí', 'Ngâm vào nước ấm', 'Để trong túi kín ngoài nắng'], a: 0 },
+  { q: 'Thực phẩm bị ôi thiu, nấm mốc thì', o: ['không được sử dụng', 'rửa sạch rồi dùng', 'đun kĩ rồi dùng', 'trộn với thực phẩm tươi'], a: 0 },
+  { q: 'Một bữa ăn cân đối cần', o: ['đủ các nhóm chất: tinh bột, đạm, béo, vitamin và chất khoáng', 'chỉ cần nhiều thịt', 'chỉ cần nhiều cơm', 'nhiều đồ ngọt, nước ngọt'], a: 0 }
+]);
+</script>
+</body>
+</html>

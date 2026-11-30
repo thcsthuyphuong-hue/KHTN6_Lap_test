@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 13 – Một số nguyên liệu | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ===== Bổ sung cho Chương II – III ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #d9cce6;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;min-height:44px;color:var(--ink);touch-action:manipulation;transition:transform .15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{background:var(--c2);color:#fff;border-color:var(--c2);box-shadow:0 0 0 3px rgba(194,24,91,.25)}
+.chip.done{opacity:.35;pointer-events:none}
+.bins{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:640px){.bins{grid-template-columns:repeat(var(--n,2),1fr)}}
+.bin{border:2px dashed #cdbfdc;border-radius:14px;padding:10px;min-height:96px;background:#fdfbff;cursor:pointer;transition:background .2s}
+.bin:hover,.bin.hot{background:#f4ecfb}
+.bin h4{margin:0 0 6px;color:var(--c1);font-size:16px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#e6f6ec;border:1px solid #b6e2c6;border-radius:999px;padding:3px 10px;font-size:14px}
+.bin .in span.no{background:#fdecec;border-color:#f3c0c0}
+.bar{height:22px;border-radius:999px;background:#eee;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.bar b{position:absolute;right:8px;top:1px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{color:var(--c1)}
+.big{font-size:26px;font-weight:800;color:var(--c1)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600}
+.flow em{font-style:normal;color:var(--c2);font-weight:800}
+.tbl-res td.y{background:#e6f6ec;color:#0f5c31;font-weight:700}.tbl-res td.n{background:#fdecec;color:#8a1c1c;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="tabs">
+  <button class="on" data-tab="t1">🪨 Tính chất của đá vôi</button>
+  <button data-tab="t2">🏭 Từ nguyên liệu đến sản phẩm</button>
+  <button data-tab="t3">🌏 Khai thác bền vững</button>
+  <button data-tab="t4">✅ Luyện tập</button>
+  <button data-tab="t5">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<section class="tab on" id="t1">
+  <div class="card goal"><h2>Thí nghiệm ảo: Tìm hiểu tính chất của đá vôi</h2><p style="margin:0">Đá vôi (thành phần chính là <b>calcium carbonate</b>) là nguyên liệu quan trọng để sản xuất vôi, xi măng, làm đá xây dựng. Hãy làm lần lượt 4 thí nghiệm và nhận xét.</p></div>
+  <div class="grid2">
+    <div class="card"><svg id="lv" class="stage" viewBox="0 0 640 380"></svg><div class="row"><span class="status" id="lvS">Chọn thí nghiệm.</span></div></div>
+    <div class="card">
+      <div class="row" style="flex-direction:column;align-items:stretch">
+        <button class="btn" data-e="water">① Cho mẩu đá vôi vào cốc nước</button>
+        <button class="btn" data-e="acid">② Nhỏ giấm ăn (hoặc dung dịch hydrochloric acid loãng) lên đá vôi</button>
+        <button class="btn warm" data-e="fire">③ Nung mạnh đá vôi (lò nung vôi)</button>
+        <button class="btn" data-e="slake">④ Cho vôi sống vừa nung vào nước</button>
+      </div>
+      <div class="fb" id="lvFb"></div>
+      <h3>Hiện tượng vừa quan sát thể hiện…</h3>
+      <div class="row"><button class="btn ghost" id="kVL">tính chất vật lí</button><button class="btn ghost" id="kHH">tính chất hoá học</button></div>
+      <div class="fb" id="kFb"></div>
+    </div>
+  </div>
+  <div class="card safety"><h2>⚠️ An toàn</h2><ul class="tight"><li>Vôi sống, vôi tôi đang toả nhiệt có thể gây <b>bỏng da, hại mắt</b>: không chạm tay, đứng xa hố vôi.</li><li>Dùng giấm ăn thay acid khi làm ở nhà; đeo kính, găng tay khi làm thí nghiệm với acid.</li></ul></div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="card goal"><h2>Nguyên liệu → Sản phẩm</h2><p style="margin:0"><b>Nguyên liệu</b> là vật liệu tự nhiên (vật liệu thô) chưa qua xử lí, cần được khai thác, chế biến để làm nguyên liệu cho quá trình sản xuất. Chọn sản phẩm chính được làm từ mỗi nguyên liệu.</p></div>
+  <div class="card"><div id="m1"></div></div>
+  <div class="card"><h2>🔩 Ví dụ: Từ quặng sắt đến chiếc xe đạp</h2>
+    <svg id="fl" class="stage" viewBox="0 0 900 200"></svg>
+    <div class="row"><button class="btn main" id="flGo">▶ Xem quy trình</button></div></div>
+  <div class="card"><h2>Một số quặng thường gặp</h2><div class="tablewrap"><table class="data"><tr><th>Quặng</th><th>Kim loại / sản phẩm</th><th>Nơi khai thác ở Việt Nam (ví dụ)</th></tr>
+    <tr><td>Quặng bauxite</td><td>Nhôm</td><td>Tây Nguyên (Lâm Đồng, Đắk Nông)</td></tr>
+    <tr><td>Quặng sắt (hematite, magnetite)</td><td>Gang, thép</td><td>Thái Nguyên, Hà Tĩnh</td></tr>
+    <tr><td>Quặng apatite</td><td>Phân lân</td><td>Lào Cai</td></tr>
+    <tr><td>Quặng titanium</td><td>Titanium</td><td>Ven biển miền Trung</td></tr></table></div></div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="card goal"><h2>Mô phỏng: Mỏ nguyên liệu còn dùng được bao lâu?</h2><p style="margin:0">Nguyên liệu khoáng sản <b>không phải là vô tận</b>. Thay đổi tốc độ khai thác và tỉ lệ tái chế để xem trữ lượng mỏ giảm thế nào theo thời gian.</p></div>
+  <div class="grid2">
+    <div class="card"><svg id="res" class="stage" viewBox="0 0 640 320"></svg></div>
+    <div class="card">
+      <div class="row"><label class="lbl" style="min-width:170px">Khai thác mỗi năm:</label><input type="range" id="rK" min="1" max="10" value="5"><b id="rKv">5 %</b></div>
+      <div class="row"><label class="lbl" style="min-width:170px">Tỉ lệ tái chế:</label><input type="range" id="rT" min="0" max="80" step="10" value="0"><b id="rTv">0 %</b></div>
+      <div class="big" id="rY"></div>
+      <div class="fb" id="rFb"></div>
+      <h3>Khai thác, sử dụng nguyên liệu hiệu quả, an toàn, bền vững</h3>
+      <ul class="tight"><li>Khai thác <b>có kế hoạch</b>, đúng quy định; không khai thác bừa bãi (gây sạt lở, ô nhiễm).</li><li>Sử dụng <b>tiết kiệm</b>, tăng cường <b>tái chế</b> (sắt, nhôm, thuỷ tinh…).</li><li>Tìm <b>vật liệu thay thế</b>; hoàn nguyên môi trường sau khai thác.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="card"><h2>🧩 Đâu là nguyên liệu, đâu là sản phẩm đã qua chế biến?</h2><div id="g1"></div></div>
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<section class="tab" id="t5">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 13: Một số nguyên liệu</h2>
+  <ol>
+    <li><b>Nguyên liệu</b> là vật liệu tự nhiên (vật liệu thô) chưa qua xử lí và cần được khai thác, chế biến để làm nguyên liệu cho quá trình sản xuất.</li>
+    <li>Một số nguyên liệu: <b>quặng</b> (sắt, bauxite…), <b>đá vôi</b>, cát, đất sét, dầu mỏ, khí thiên nhiên, gỗ, mía…</li>
+    <li><b>Đá vôi</b>: chất rắn, không tan trong nước; bị phân huỷ khi nung nóng tạo thành vôi sống và khí carbon dioxide; tác dụng với giấm (acid) tạo bọt khí. Dùng sản xuất vôi, xi măng, làm đá xây dựng.</li>
+    <li>Nguyên liệu khoáng sản có hạn ⇒ cần khai thác <b>hợp lí, an toàn, tiết kiệm</b>, tăng cường tái chế và bảo vệ môi trường.</li>
+  </ol>
+  <div class="key">🔑 Đá vôi →(nung)→ vôi sống + carbon dioxide; vôi sống + nước → vôi tôi (toả nhiều nhiệt).</div>
+</div>
+</section>
+</main>
+<script>const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+/* ===== Trò chơi phân loại: chạm thẻ rồi chạm ô (chạy tốt trên điện thoại) ===== */
+function sortGame(box, items, bins, { onDone } = {}) {
+  box.innerHTML = '';
+  let sel = null, right = 0, done = 0;
+  const chips = document.createElement('div'); chips.className = 'chips';
+  const grid = document.createElement('div'); grid.className = 'bins'; grid.style.setProperty('--n', Math.min(bins.length, 4));
+  const fbx = document.createElement('div'); fbx.className = 'fb';
+  const sc = document.createElement('div'); sc.className = 'row';
+  const order = items.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach(i => {
+    const it = items[i], b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = it.t;
+    b.onclick = () => { $$('.chip', chips).forEach(x => x.classList.remove('sel')); sel = { b, it }; b.classList.add('sel'); };
+    chips.appendChild(b);
+  });
+  bins.forEach((name, k) => {
+    const d = document.createElement('div'); d.className = 'bin';
+    d.innerHTML = `<h4>${name}</h4><div class="in"></div>`;
+    d.onclick = () => {
+      if (!sel) { toast('Hãy chạm chọn một thẻ trước, rồi chạm vào ô.'); return; }
+      const ok = sel.it.bin === k, sp = document.createElement('span');
+      sp.innerHTML = sel.it.t + (ok ? ' ✔' : ' ✘'); if (!ok) sp.className = 'no';
+      $('.in', d).appendChild(sp); sel.b.classList.remove('sel'); sel.b.classList.add('done');
+      done++; if (ok) right++;
+      feedback(fbx, ok ? 'good' : 'bad', (ok ? '✔ Đúng! ' : `✘ Chưa đúng – thẻ này thuộc ô "<b>${bins[sel.it.bin]}</b>". `) + (sel.it.e || ''));
+      sel = null; upd();
+      if (done === items.length) { toast(`Hoàn thành! Đúng ${right}/${items.length}.`); onDone && onDone(right, items.length); }
+    };
+    grid.appendChild(d);
+  });
+  const s = document.createElement('span'); s.className = 'score';
+  const again = document.createElement('button'); again.className = 'btn ghost'; again.textContent = '↻ Chơi lại';
+  again.onclick = () => sortGame(box, items, bins, { onDone });
+  const upd = () => s.textContent = `Đúng ${right}/${done} (còn ${items.length - done} thẻ)`;
+  sc.append(s, again); upd();
+  box.append(chips, grid, fbx, sc);
+}
+
+/* ===== Nối cột bằng ô chọn ===== */
+function matchGame(box, rows, opts) {
+  box.innerHTML = ''; box.classList.add('match');
+  rows.forEach(([left, ans]) => {
+    const r = document.createElement('div'); r.className = 'mrow';
+    r.innerHTML = `<div>${left}</div><select class="sel"><option value="">– chọn –</option>${opts.map(o => `<option>${o}</option>`).join('')}</select><div class="mk"></div>`;
+    r.dataset.a = ans; box.appendChild(r);
+  });
+  const row = document.createElement('div'); row.className = 'row';
+  const chk = document.createElement('button'); chk.className = 'btn main'; chk.textContent = '✔ Kiểm tra';
+  const sc = document.createElement('span'); sc.className = 'score';
+  chk.onclick = () => {
+    let k = 0;
+    $$('.mrow', box).forEach(r => { const ok = $('select', r).value === r.dataset.a; r.classList.toggle('ok', ok); r.classList.toggle('no', !ok); $('.mk', r).textContent = ok ? '✔' : '✘'; if (ok) k++; });
+    sc.textContent = `Đúng ${k}/${rows.length}`; if (k === rows.length) toast('Xuất sắc! Nối đúng tất cả.');
+  };
+  row.append(chk, sc); box.appendChild(row);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+(function () {
+  const svg = $('#lv'); let run = null, last = null;
+  const D = {
+    water: ['Đá vôi chìm xuống đáy, <b>không tan</b> trong nước, nước vẫn trong.', 'VL'],
+    acid: ['Có nhiều <b>bọt khí</b> (khí carbon dioxide) thoát ra trên bề mặt đá vôi ⇒ đã có chất mới tạo thành.', 'HH'],
+    fire: ['Đá vôi bị <b>phân huỷ</b> thành vôi sống (màu trắng, xốp) và khí carbon dioxide.', 'HH'],
+    slake: ['Vôi sống tác dụng với nước tạo thành <b>vôi tôi</b>, phản ứng <b>toả rất nhiều nhiệt</b>, nước sủi lên và bốc hơi.', 'HH']
+  };
+  const rock = (x, y, c = '#cfc6b8') => `<path d="M${x - 45} ${y} q5 -40 40 -45 q40 0 50 30 q10 20 -5 15z" fill="${c}" stroke="#8d8070" stroke-width="3"/>`;
+  function scene(k, t) {
+    let s = `<rect width="640" height="380" fill="#fdfbff"/><rect y="340" width="640" height="40" fill="#d7ccc8"/>`;
+    if (k === 'water' || k === 'slake') {
+      s += `<path d="M220 120 h200 l-12 215 h-176z" fill="#e3f2fd" fill-opacity=".4" stroke="#546e7a" stroke-width="4"/><rect x="226" y="170" width="188" height="163" fill="${k === 'slake' ? `rgba(250,250,250,${.3 + .6 * t})` : '#81d4fa'}" opacity=".7"/>`;
+      if (k === 'water') s += rock(320, 330 - Math.max(0, 1 - t) * 150);
+      else { s += `<path d="M280 330 q10 -30 40 -32 q30 2 40 32z" fill="#fafafa" stroke="#bdbdbd"/>`; for (let i = 0; i < 5; i++) s += `<path d="M${260 + i * 25} 110 q-12 -25 0 -50 q12 -25 0 -50" stroke="#cfd8dc" stroke-width="6" fill="none" opacity="${t}"/>`; s += `<text x="480" y="180" font-size="40" font-weight="800" fill="#d32f2f" opacity="${t}">🌡 ${Math.round(25 + 65 * t)} °C</text>`; for (let i = 0; i < 12 * t; i++) s += `<circle cx="${240 + Math.random() * 160}" cy="${180 + Math.random() * 140}" r="4" fill="#fff" stroke="#bdbdbd"/>`; }
+    } else if (k === 'acid') {
+      s += rock(320, 320);
+      s += `<g transform="translate(${320 + 0} ${80 - 0})"><rect x="-8" y="0" width="16" height="70" fill="#e3f2fd" stroke="#546e7a" stroke-width="2"/><ellipse cx="0" cy="0" rx="16" ry="10" fill="#d32f2f"/></g>`;
+      for (let i = 0; i < Math.min(40, t * 60); i++) { const x = 285 + Math.random() * 75, y = 290 - Math.random() * 80 * t; s += `<circle cx="${x}" cy="${y}" r="${2 + Math.random() * 4}" fill="#fff" stroke="#90a4ae"/>`; }
+      if (t > 0) s += `<path d="M320 152 q-6 10 0 14 q6 -4 0 -14z" fill="#90caf9"><animateTransform attributeName="transform" type="translate" values="0 0;0 120" dur=".6s" repeatCount="indefinite"/></path>`;
+      s += `<text x="420" y="150" font-size="18" fill="#123e73">giấm ăn</text>`;
+    } else if (k === 'fire') {
+      s += `<path d="M200 340 V160 q120 -90 240 0 V340z" fill="#8d6e63" stroke="#4e342e" stroke-width="4"/><path d="M250 340 V220 q70 -50 140 0 V340z" fill="#3e2723"/>`;
+      for (let i = 0; i < 5; i++) s += `<path d="M${270 + i * 25} 340 q-14 -${40 + 30 * t} 0 -${70 + 40 * t} q14 ${30 + 30 * t} 0 ${70 + 40 * t}z" fill="${i % 2 ? '#ff7043' : '#ffb300'}" opacity=".85"/>`;
+      s += rock(320, 300, t < .6 ? '#cfc6b8' : '#fafafa');
+      for (let i = 0; i < 4; i++) s += `<path d="M${300 + i * 15} 90 q-10 -20 0 -40" stroke="#9e9e9e" stroke-width="5" fill="none" opacity="${t}"/>`;
+      s += `<text x="470" y="80" font-size="18" fill="#bf360c" font-weight="700">khoảng 900 °C</text>`;
+      if (t >= 1) s += `<text x="470" y="300" font-size="17" fill="#1b5e20" font-weight="700">vôi sống (trắng)</text><text x="380" y="40" font-size="17" fill="#455a64" font-weight="700">khí carbon dioxide ↑</text>`;
+    }
+    svg.innerHTML = s;
+  }
+  $$('[data-e]').forEach(b => b.onclick = () => {
+    run && run(); const k = b.dataset.e; let t = 0; last = k; $('#kFb').className = 'fb';
+    feedback($('#lvFb'), 'info', 'Đang quan sát…'); $('#lvS').textContent = b.textContent;
+    run = loop(dt => { t = Math.min(1, t + dt / 2.5); scene(k, t); if (t >= 1) { run(); run = null; feedback($('#lvFb'), 'info', '🔎 ' + D[k][0]); } });
+  });
+  function judge(x) { if (!last) { feedback($('#kFb'), 'bad', 'Hãy làm một thí nghiệm trước.'); return; } const ok = D[last][1] === x; feedback($('#kFb'), ok ? 'good' : 'bad', ok ? '✔ Chính xác!' + (x === 'HH' ? ' Có chất mới tạo thành.' : ' Không có chất mới tạo thành.') : '✘ Chưa đúng. Có chất mới tạo thành hay không?'); }
+  $('#kVL').onclick = () => judge('VL'); $('#kHH').onclick = () => judge('HH');
+  scene('water', 0);
+})();
+matchGame($('#m1'), [
+  ['⛏ Quặng bauxite', 'Nhôm'], ['⛏ Quặng sắt', 'Gang, thép'], ['🪨 Đá vôi', 'Vôi, xi măng'], ['🏖 Cát trắng', 'Thuỷ tinh'],
+  ['🟫 Đất sét', 'Gạch, ngói, gốm sứ'], ['🛢 Dầu mỏ', 'Xăng, dầu, nhựa'], ['🎋 Cây mía', 'Đường'], ['🌲 Gỗ', 'Giấy']
+], ['Nhôm', 'Gang, thép', 'Vôi, xi măng', 'Thuỷ tinh', 'Gạch, ngói, gốm sứ', 'Xăng, dầu, nhựa', 'Đường', 'Giấy']);
+(function () {
+  const svg = $('#fl'); const st = ['⛏ Khai thác quặng sắt', '🔥 Luyện quặng thành gang', '⚙️ Luyện gang thành thép', '🔧 Cán, kéo, hàn thép', '🚲 Xe đạp'];
+  function draw(k) { let s = `<rect width="900" height="200" fill="#fdfbff"/>`; st.forEach((t, i) => { const x = 20 + i * 178, on = i <= k; s += `<rect x="${x}" y="60" width="150" height="80" rx="14" fill="${on ? '#f1eaf6' : '#fafafa'}" stroke="${on ? '#8e1f8f' : '#ccc'}" stroke-width="3"/><text x="${x + 75}" y="98" font-size="14" text-anchor="middle" font-weight="700" fill="${on ? '#5a0f63' : '#aaa'}">${t.split(' ')[0]}</text><text x="${x + 75}" y="120" font-size="12.5" text-anchor="middle" fill="${on ? '#333' : '#aaa'}">${t.split(' ').slice(1).join(' ')}</text>`; if (i < 4) s += `<text x="${x + 162}" y="108" font-size="22" fill="${i < k ? '#c2185b' : '#ccc'}">➜</text>`; }); svg.innerHTML = s; }
+  $('#flGo').onclick = () => { let k = -1; const id = setInterval(() => { draw(++k); if (k >= 4) clearInterval(id); }, 700); };
+  draw(4);
+})();
+(function () {
+  const svg = $('#res');
+  function upd() {
+    const k = +$('#rK').value, r = +$('#rT').value; $('#rKv').textContent = k + ' %'; $('#rTv').textContent = r + ' %';
+    const need = k * (1 - r / 100); let R = 100, pts = [], yr = 0;
+    while (R > 0 && yr < 100) { pts.push([yr, R]); R -= need; yr++; } pts.push([yr, Math.max(0, R)]);
+    const X = y => 50 + y * 5.6, Y = v => 280 - v * 2.4;
+    let s = `<rect width="640" height="320" fill="#fff"/><line x1="50" y1="280" x2="620" y2="280" stroke="#333"/><line x1="50" y1="30" x2="50" y2="280" stroke="#333"/>`;
+    for (let y = 0; y <= 100; y += 20) s += `<text x="${X(y)}" y="300" font-size="12" text-anchor="middle">${y}</text>`;
+    for (let v = 0; v <= 100; v += 25) s += `<text x="44" y="${Y(v) + 4}" font-size="12" text-anchor="end">${v}%</text><line x1="50" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee"/>`;
+    s += `<polyline fill="none" stroke="#c2185b" stroke-width="4" points="${pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' ')}"/><text x="620" y="316" font-size="13" text-anchor="end">năm</text><text x="56" y="24" font-size="13">trữ lượng mỏ còn lại</text>`;
+    svg.innerHTML = s;
+    $('#rY').textContent = R > 0 ? 'Sau 100 năm mỏ vẫn còn!' : `⛏ Mỏ cạn sau khoảng ${yr} năm`;
+    feedback($('#rFb'), yr >= 40 || R > 0 ? 'good' : 'bad', r > 0 ? `Nhờ tái chế ${r} %, mỗi năm chỉ cần khai thác thêm ${fmt(need, 1)} % trữ lượng.` : 'Không tái chế: phải khai thác toàn bộ nhu cầu từ mỏ ⇒ mỏ nhanh cạn kiệt.');
+  }
+  $('#rK').oninput = upd; $('#rT').oninput = upd; upd();
+})();
+sortGame($('#g1'), [
+  { t: 'Quặng sắt', bin: 0 }, { t: 'Đá vôi', bin: 0 }, { t: 'Dầu mỏ', bin: 0 }, { t: 'Cát', bin: 0 }, { t: 'Đất sét', bin: 0 }, { t: 'Quặng bauxite', bin: 0 },
+  { t: 'Thép', bin: 1 }, { t: 'Xi măng', bin: 1 }, { t: 'Xăng', bin: 1 }, { t: 'Cốc thuỷ tinh', bin: 1 }, { t: 'Viên gạch', bin: 1 }, { t: 'Nhôm', bin: 1 }
+], ['⛏ Nguyên liệu (khai thác từ tự nhiên)', '🏭 Sản phẩm đã qua chế biến']);
+buildQuiz($('#quiz'), [
+  { q: 'Nguyên liệu là', o: ['vật liệu tự nhiên chưa qua xử lí, cần khai thác, chế biến để làm nguyên liệu cho sản xuất', 'sản phẩm đã hoàn thiện', 'chất dùng để đốt cháy cung cấp nhiệt', 'thức ăn của con người'], a: 0 },
+  { q: 'Quặng bauxite là nguyên liệu để sản xuất', o: ['nhôm', 'sắt', 'đồng', 'xi măng'], a: 0 },
+  { q: 'Nguyên liệu chính để sản xuất xi măng là', o: ['đá vôi và đất sét', 'cát và dầu mỏ', 'quặng sắt', 'gỗ'], a: 0 },
+  { q: 'Nhỏ giấm lên mẩu đá vôi thấy có bọt khí. Khí đó là', o: ['carbon dioxide', 'oxygen', 'nitrogen', 'hơi nước'], a: 0 },
+  { q: 'Tính chất nào là của đá vôi?', o: ['Không tan trong nước, bị phân huỷ khi nung nóng', 'Tan nhiều trong nước', 'Dẫn điện tốt', 'Là chất lỏng'], a: 0 },
+  { q: 'Thuỷ tinh được sản xuất chủ yếu từ', o: ['cát', 'đất sét', 'quặng sắt', 'đá vôi và nước'], a: 0 },
+  { q: 'Việc làm nào giúp sử dụng nguyên liệu bền vững?', o: ['Thu gom, tái chế kim loại, thuỷ tinh', 'Khai thác khoáng sản tự do', 'Vứt bỏ đồ cũ còn dùng được', 'Đốt rác thải nhựa'], a: 0 },
+  { q: 'Khai thác cát trái phép ở lòng sông có thể gây', o: ['sạt lở bờ sông', 'tăng diện tích đất', 'làm sạch nước sông', 'tăng lượng cá'], a: 0 },
+  { q: 'Khi cho vôi sống vào nước, hiện tượng nổi bật là', o: ['toả nhiều nhiệt', 'nước đóng băng', 'không có hiện tượng gì', 'nước chuyển màu xanh'], a: 0 },
+  { q: 'Dầu mỏ là nguyên liệu để sản xuất', o: ['xăng, dầu, nhựa', 'gạch, ngói', 'thuỷ tinh', 'đường'], a: 0 }
+]);
+</script>
+</body>
+</html>

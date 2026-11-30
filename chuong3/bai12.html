@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8e1f8f">
+<title>Bài 12 – Một số vật liệu | Phòng học đa năng KHTN 6</title>
+<style>:root{
+  --c1:#8e1f8f; --c2:#c2185b; --c3:#f57c00; --ink:#1d2433; --muted:#5b6478;
+  --bg:#f6f3fa; --card:#ffffff; --line:#e3dcec; --ok:#1b8a4b; --bad:#d32f2f;
+  --blue:#1565c0; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;font-size:16px;
+  padding-bottom:env(safe-area-inset-bottom)}
+header.top{background:linear-gradient(120deg,var(--c1),var(--c2) 70%,var(--c3));color:#fff;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px}
+header.top .badge{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:#fff;color:var(--c1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 0 0 5px rgba(255,255,255,.35);line-height:1.05}
+header.top .badge small{font-size:11px;font-weight:700}
+header.top .badge b{font-size:24px}
+header.top h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.5px;text-transform:uppercase}
+header.top p{margin:2px 0 0;opacity:.92;font-size:14px}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:6px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:0;background:#f1eaf6;color:var(--c1);font:inherit;font-weight:600;
+  padding:9px 14px;border-radius:999px;cursor:pointer;font-size:15px;white-space:nowrap}
+nav.tabs button.on{background:var(--c1);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 24px}
+section.tab{display:none;animation:fade .25s ease}
+section.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;
+  box-shadow:0 2px 10px rgba(60,20,80,.07);border:1px solid var(--line)}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--c1)}
+.card h3{margin:10px 0 6px;font-size:16px;color:var(--c2)}
+.goal{background:#fff7ec;border-left:5px solid var(--c3)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.grid2{grid-template-columns:3fr 2fr}}
+.stage{width:100%;background:#fdfbff;border:1px solid var(--line);border-radius:12px;display:block;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.btn{border:0;font:inherit;font-weight:600;font-size:15px;padding:10px 14px;border-radius:12px;cursor:pointer;
+  background:#ece3f3;color:var(--c1);min-height:44px;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--c1);color:#fff}
+.btn.warm{background:var(--c3);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ghost{background:#fff;border:1.5px solid var(--line)}
+.btn.on{background:var(--c2);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex;background:#f1eaf6;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:var(--c1);
+  padding:8px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+label.lbl{font-weight:600;font-size:15px}
+input.num,select.sel{font:inherit;font-size:17px;padding:8px 10px;border-radius:10px;border:1.5px solid #cdbfdc;
+  width:120px;min-height:44px;background:#fff;color:var(--ink)}
+select.sel{width:auto}
+input[type=range]{width:100%;accent-color:var(--c1);height:32px}
+.fb{margin:8px 0 0;padding:10px 12px;border-radius:10px;font-weight:500;display:none}
+.fb.show{display:block}
+.fb.good{background:#e6f6ec;color:#0f5c31;border:1px solid #b6e2c6}
+.fb.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f3c0c0}
+.fb.info{background:#eaf2fd;color:#123e73;border:1px solid #c3d9f5}
+table.data{width:100%;border-collapse:collapse;font-size:15px}
+table.data th,table.data td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.data th{background:#f4eef9;color:var(--c1)}
+.tablewrap{overflow-x:auto}
+.note{font-size:14px;color:var(--muted)}
+.kbd{display:inline-block;background:#f1eaf6;border-radius:6px;padding:0 6px;font-weight:700;color:var(--c1)}
+.quiz .q{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px;background:#fff}
+.quiz .q p{margin:0 0 8px;font-weight:600}
+.quiz .opts{display:grid;gap:8px}
+@media(min-width:640px){.quiz .opts{grid-template-columns:1fr 1fr}}
+.quiz .opts button{text-align:left;border:1.5px solid #d9cce6;background:#fbf8fe;font:inherit;font-size:15px;
+  padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--ink)}
+.quiz .opts button.right{background:#e6f6ec;border-color:var(--ok)}
+.quiz .opts button.wrong{background:#fdecec;border-color:var(--bad)}
+.quiz .exp{display:none;margin-top:8px;font-size:14px;color:#33415c;background:#f3f7fd;padding:8px 10px;border-radius:8px}
+.quiz .exp.show{display:block}
+.score{font-size:18px;font-weight:700;color:var(--c1)}
+ul.tight{margin:6px 0;padding-left:22px}
+ul.tight li{margin:3px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1eaf6;color:var(--c1);font-weight:700;font-size:14px}
+footer.credit{text-align:center;padding:18px 12px calc(18px + env(safe-area-inset-bottom));color:#fff;
+  background:linear-gradient(120deg,var(--c1),var(--c2));font-size:14px;line-height:1.6}
+footer.credit b{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(120px);
+  background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;transition:transform .3s;z-index:99;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+svg text{font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+/* ===== Tab "Các loại dụng cụ" + Tóm tắt + An toàn ===== */
+.tool{border-top:5px solid var(--c2)}
+.tool h2 .ic{font-size:24px;margin-right:6px}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.specs span{background:#eef4ff;color:#123e73;border:1px solid #c3d9f5;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.howto{margin:6px 0;padding-left:22px}.howto li{margin:3px 0}
+.tgrid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.tgrid{grid-template-columns:1fr 1fr}}
+.tgrid .card{margin:0}
+.lens{width:100%;max-width:620px;margin:0 auto;display:block;border:3px solid #7e57c2;border-radius:14px;background:#fffef8}
+.lcd{display:inline-block;font-family:"Courier New",Consolas,monospace;font-weight:700;font-size:30px;letter-spacing:2px;
+  background:#c9e7a6;color:#132408;border:4px solid #3c4a32;border-radius:10px;padding:4px 14px;min-width:150px;text-align:right}
+.lcd.dark{background:#0d1b2a;color:#7cf9ff;border-color:#33475b}
+.match .mrow{display:grid;grid-template-columns:1fr;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#fff}
+@media(min-width:640px){.match .mrow{grid-template-columns:3fr 2fr auto}}
+.match .mrow select{width:100%}
+.match .mrow .mk{font-size:22px;min-width:28px;text-align:center}
+.match .mrow.ok{border-color:var(--ok);background:#f1fbf4}.match .mrow.no{border-color:var(--bad);background:#fff5f5}
+.safety{background:#fff1f1;border:2px solid #d32f2f;border-left:10px solid #d32f2f;color:#5f1010}
+.safety h2{color:#b71c1c!important}
+.safety b{color:#b71c1c}
+.sumbox{background:linear-gradient(135deg,#fff8e1,#fdeefe);border:2px solid #f0b429;border-left:10px solid var(--c3)}
+.sumbox h2{color:#8a4b00!important}
+.sumbox ol{margin:6px 0;padding-left:24px}.sumbox li{margin:5px 0}
+.sumbox .key{background:#fff;border:1.5px dashed #e3a008;border-radius:10px;padding:6px 10px;margin:8px 0;font-weight:600}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ===== Bổ sung cho Chương II – III ===== */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1.5px solid #d9cce6;background:#fff;border-radius:999px;padding:8px 13px;font:inherit;font-size:15px;font-weight:600;
+  cursor:pointer;min-height:44px;color:var(--ink);touch-action:manipulation;transition:transform .15s}
+.chip:active{transform:scale(.96)}
+.chip.sel{background:var(--c2);color:#fff;border-color:var(--c2);box-shadow:0 0 0 3px rgba(194,24,91,.25)}
+.chip.done{opacity:.35;pointer-events:none}
+.bins{display:grid;grid-template-columns:1fr;gap:10px;margin-top:8px}
+@media(min-width:640px){.bins{grid-template-columns:repeat(var(--n,2),1fr)}}
+.bin{border:2px dashed #cdbfdc;border-radius:14px;padding:10px;min-height:96px;background:#fdfbff;cursor:pointer;transition:background .2s}
+.bin:hover,.bin.hot{background:#f4ecfb}
+.bin h4{margin:0 0 6px;color:var(--c1);font-size:16px}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:#e6f6ec;border:1px solid #b6e2c6;border-radius:999px;padding:3px 10px;font-size:14px}
+.bin .in span.no{background:#fdecec;border-color:#f3c0c0}
+.bar{height:22px;border-radius:999px;background:#eee;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .5s}
+.bar b{position:absolute;right:8px;top:1px;font-size:13px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+.kv b{color:var(--c1)}
+.big{font-size:26px;font-weight:800;color:var(--c1)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.flow span{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:600}
+.flow em{font-style:normal;color:var(--c2);font-weight:800}
+.tbl-res td.y{background:#e6f6ec;color:#0f5c31;font-weight:700}.tbl-res td.n{background:#fdecec;color:#8a1c1c;font-weight:700}
+</style>
+</head>
+<body>
+<nav class="tabs">
+  <button class="on" data-tab="t1">🧪 Thử tính chất vật liệu</button>
+  <button data-tab="t2">🛠 Chọn vật liệu phù hợp</button>
+  <button data-tab="t3">♻️ Dùng vật liệu bền vững</button>
+  <button data-tab="t4">✅ Luyện tập</button>
+  <button data-tab="t5">⭐ Tóm tắt trọng tâm</button>
+</nav>
+<main>
+<section class="tab on" id="t1">
+  <div class="card goal"><h2>Nhiệm vụ</h2><p style="margin:0">Chọn một mẫu vật liệu, lần lượt làm 4 thí nghiệm: <b>dẫn điện</b>, <b>dẫn nhiệt</b>, <b>va đập</b> và <b>để trong không khí ẩm</b>. Kết quả tự ghi vào bảng – từ đó rút ra tính chất của từng vật liệu.</p></div>
+  <div class="grid2">
+    <div class="card"><svg id="lab" class="stage" viewBox="0 0 640 380"></svg><div class="row"><span class="status" id="labS">Chọn vật liệu và thí nghiệm.</span></div></div>
+    <div class="card">
+      <h3>1. Mẫu vật liệu</h3>
+      <div class="seg" id="mat"></div>
+      <h3>2. Thí nghiệm</h3>
+      <div class="row"><button class="btn" data-x="elec">⚡ Dẫn điện</button><button class="btn" data-x="heat">🔥 Dẫn nhiệt</button><button class="btn" data-x="hit">🔨 Va đập</button><button class="btn" data-x="rust">💧 Không khí ẩm</button></div>
+      <div class="fb" id="labFb"></div>
+    </div>
+  </div>
+  <div class="card"><h2>📋 Bảng kết quả</h2><div class="tablewrap"><table class="data tbl-res" id="tbl"><tr><th>Vật liệu</th><th>Dẫn điện</th><th>Dẫn nhiệt</th><th>Va đập</th><th>Không khí ẩm</th></tr></table></div>
+  <div class="row"><button class="btn warm" id="allBtn">⚡ Làm nhanh tất cả</button></div></div>
+</section>
+
+<section class="tab" id="t2">
+  <div class="card goal"><h2>Chọn vật liệu phù hợp với công dụng</h2><p style="margin:0">Mỗi đồ vật cần vật liệu có tính chất phù hợp. Hãy chọn vật liệu chính cho từng bộ phận và đọc giải thích.</p></div>
+  <div class="card"><div id="m1"></div></div>
+  <div class="tgrid">
+    <div class="card tool"><h2><span class="ic">🔩</span>Kim loại</h2><p>Dẫn điện, dẫn nhiệt tốt, cứng, bền, dễ uốn, dát mỏng. Sắt, thép dễ bị <b>gỉ</b> trong không khí ẩm.</p><div class="specs"><span>nồi, xoong</span><span>dây điện</span><span>khung xe</span></div></div>
+    <div class="card tool"><h2><span class="ic">🧴</span>Nhựa</h2><p>Nhẹ, bền, cách điện, cách nhiệt, dễ tạo hình, ít bị ăn mòn; khó phân huỷ trong tự nhiên.</p><div class="specs"><span>vỏ dây điện</span><span>chai, hộp</span><span>đồ chơi</span></div></div>
+    <div class="card tool"><h2><span class="ic">🪵</span>Gỗ</h2><p>Cách điện, cách nhiệt, dễ gia công; dễ bị mối mọt, ẩm mốc nếu không bảo quản.</p><div class="specs"><span>bàn ghế</span><span>nhà cửa</span><span>tủ</span></div></div>
+    <div class="card tool"><h2><span class="ic">🛞</span>Cao su</h2><p>Đàn hồi tốt, chịu mài mòn, cách điện, không thấm nước.</p><div class="specs"><span>lốp xe</span><span>găng tay</span><span>ủng</span></div></div>
+    <div class="card tool"><h2><span class="ic">🪟</span>Thuỷ tinh</h2><p>Trong suốt, không gỉ, cách điện; <b>giòn, dễ vỡ</b>.</p><div class="specs"><span>cửa kính</span><span>cốc, chai lọ</span><span>kính mắt</span></div></div>
+    <div class="card tool"><h2><span class="ic">🏺</span>Gốm, sứ</h2><p>Cứng, cách điện, cách nhiệt, chịu nhiệt tốt, bền với hoá chất; giòn, dễ vỡ.</p><div class="specs"><span>bát đĩa</span><span>gạch ngói</span><span>sứ cách điện</span></div></div>
+  </div>
+</section>
+
+<section class="tab" id="t3">
+  <div class="card goal"><h2>Sử dụng vật liệu an toàn, hiệu quả và bảo đảm sự phát triển bền vững</h2><p style="margin:0">Phân loại rác thải vào đúng thùng để <b>tái chế</b>. Chạm một món rác, rồi chạm thùng phù hợp.</p></div>
+  <div class="card"><div id="g1"></div></div>
+  <div class="card"><h2>Em có thể làm gì?</h2><ul class="tight"><li><b>Giảm thiểu</b>: dùng túi vải thay túi nilon, bình nước cá nhân thay chai nhựa dùng một lần.</li><li><b>Tái sử dụng</b>: dùng lại chai lọ, hộp, giấy viết mặt sau.</li><li><b>Tái chế</b>: thu gom, phân loại giấy, nhựa, kim loại, thuỷ tinh.</li><li>Bảo quản đồ vật: sơn chống gỉ cho đồ sắt, để đồ gỗ nơi khô ráo, nhẹ tay với đồ thuỷ tinh, gốm sứ.</li></ul></div>
+</section>
+
+<section class="tab" id="t4">
+  <div class="card"><h2>📝 Câu hỏi trắc nghiệm</h2><div id="quiz"></div></div>
+</section>
+
+<section class="tab" id="t5">
+<div class="card sumbox">
+  <h2>⭐ Tóm tắt kiến thức trọng tâm – Bài 12: Một số vật liệu</h2>
+  <ol>
+    <li><b>Vật liệu</b> là chất hoặc hỗn hợp một số chất được con người sử dụng như là nguyên liệu đầu vào trong một quá trình sản xuất hoặc chế tạo để làm ra những sản phẩm phục vụ cuộc sống.</li>
+    <li>Một số vật liệu thông dụng: <b>kim loại, nhựa, gỗ, cao su, thuỷ tinh, gốm, sứ</b>… Mỗi vật liệu có tính chất và ứng dụng riêng.</li>
+    <li>Kim loại dẫn điện, dẫn nhiệt tốt; nhựa, gỗ, cao su, thuỷ tinh, gốm sứ cách điện. Thuỷ tinh, gốm sứ giòn, dễ vỡ. Sắt, thép dễ bị gỉ.</li>
+    <li>Sử dụng vật liệu <b>an toàn, hiệu quả, bền vững</b>: chọn đúng vật liệu, bảo quản đúng cách, giảm thiểu – tái sử dụng – tái chế.</li>
+  </ol>
+  <div class="key">🔑 Chọn vật liệu theo tính chất phù hợp với công dụng: nồi bằng kim loại (dẫn nhiệt), tay cầm bằng nhựa/gỗ (cách nhiệt).</div>
+</div>
+</section>
+</main>
+<script>const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) {
+    if (k === 'text') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const rndInt = (a, b) => Math.floor(rnd(a, b + 1));
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+const parseNum = s => parseFloat(String(s).trim().replace(',', '.'));
+
+/* Chuyển tab */
+function initTabs() {
+  const btns = $$('nav.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.classList.toggle('on', x === b));
+    $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('tabchange', { detail: b.dataset.tab }));
+  }));
+}
+
+/* Thông báo nhanh */
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast');
+  if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* Hộp phản hồi */
+function feedback(el, kind, html) {
+  el.className = 'fb show ' + kind; el.innerHTML = html;
+}
+
+/* Toạ độ con trỏ trong hệ toạ độ SVG (chuột + cảm ứng) */
+function svgPoint(svg, evt) {
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+/* Kéo thả bằng Pointer Events (chạy trên iOS, Android, PC) */
+function makeDraggable(svg, target, { onStart, onMove, onEnd } = {}) {
+  let active = false, start = null, id = null;
+  target.style.cursor = 'grab';
+  target.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    active = true; id = e.pointerId;
+    try { target.setPointerCapture(id); } catch (_) {}
+    start = svgPoint(svg, e);
+    target.style.cursor = 'grabbing';
+    onStart && onStart(start, e);
+  });
+  target.addEventListener('pointermove', e => {
+    if (!active || e.pointerId !== id) return;
+    e.preventDefault();
+    const p = svgPoint(svg, e);
+    onMove && onMove(p, { dx: p.x - start.x, dy: p.y - start.y }, e);
+  });
+  const end = e => {
+    if (!active || e.pointerId !== id) return;
+    active = false; target.style.cursor = 'grab';
+    onEnd && onEnd(svgPoint(svg, e), e);
+  };
+  target.addEventListener('pointerup', end);
+  target.addEventListener('pointercancel', end);
+}
+
+/* Bộ câu hỏi trắc nghiệm */
+function buildQuiz(container, questions, { shuffle = true } = {}) {
+  container.innerHTML = '';
+  container.classList.add('quiz');
+  let answered = 0, correct = 0;
+  const score = document.createElement('div');
+  score.className = 'score';
+  const upd = () => score.textContent = `Điểm: ${correct}/${questions.length}  (đã làm ${answered} câu)`;
+  questions.forEach((q, i) => {
+    const box = document.createElement('div'); box.className = 'q';
+    box.innerHTML = `<p>Câu ${i + 1}. ${q.q}</p>`;
+    const opts = document.createElement('div'); opts.className = 'opts';
+    let order = q.o.map((t, k) => ({ t, k }));
+    if (shuffle && !q.keep) order.sort(() => Math.random() - .5);
+    const exp = document.createElement('div'); exp.className = 'exp';
+    exp.innerHTML = q.e || '';
+    order.forEach(({ t, k }, pos) => {
+      const b = document.createElement('button'); b.innerHTML = '<b style="color:#6a1070">' + 'ABCD'[pos] + '.</b> ' + t;
+      b.addEventListener('click', () => {
+        if (box.dataset.done) return;
+        box.dataset.done = 1; answered++;
+        if (k === q.a) { correct++; b.classList.add('right'); }
+        else {
+          b.classList.add('wrong');
+          $$('button', opts).forEach(x => { if (x.dataset.k == q.a) x.classList.add('right'); });
+        }
+        exp.classList.add('show'); upd();
+        if (answered === questions.length) toast(`Hoàn thành! Em đúng ${correct}/${questions.length} câu.`);
+      });
+      b.dataset.k = k; opts.appendChild(b);
+    });
+    box.appendChild(opts); box.appendChild(exp); container.appendChild(box);
+  });
+  const again = document.createElement('button');
+  again.className = 'btn main'; again.textContent = '↻ Làm lại';
+  again.onclick = () => buildQuiz(container, questions, { shuffle });
+  const r = document.createElement('div'); r.className = 'row';
+  r.appendChild(score); r.appendChild(again);
+  container.appendChild(r); upd();
+}
+
+/* Vòng lặp hoạt hình */
+function loop(fn) {
+  let last = performance.now(), run = true;
+  function f(t) { if (!run) return; const dt = Math.min(0.05, (t - last) / 1000); last = t; fn(dt, t); requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+  return () => run = false;
+}
+
+document.addEventListener('DOMContentLoaded', initTabs);
+
+/* ===== Trò chơi phân loại: chạm thẻ rồi chạm ô (chạy tốt trên điện thoại) ===== */
+function sortGame(box, items, bins, { onDone } = {}) {
+  box.innerHTML = '';
+  let sel = null, right = 0, done = 0;
+  const chips = document.createElement('div'); chips.className = 'chips';
+  const grid = document.createElement('div'); grid.className = 'bins'; grid.style.setProperty('--n', Math.min(bins.length, 4));
+  const fbx = document.createElement('div'); fbx.className = 'fb';
+  const sc = document.createElement('div'); sc.className = 'row';
+  const order = items.map((_, i) => i).sort(() => Math.random() - .5);
+  order.forEach(i => {
+    const it = items[i], b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = it.t;
+    b.onclick = () => { $$('.chip', chips).forEach(x => x.classList.remove('sel')); sel = { b, it }; b.classList.add('sel'); };
+    chips.appendChild(b);
+  });
+  bins.forEach((name, k) => {
+    const d = document.createElement('div'); d.className = 'bin';
+    d.innerHTML = `<h4>${name}</h4><div class="in"></div>`;
+    d.onclick = () => {
+      if (!sel) { toast('Hãy chạm chọn một thẻ trước, rồi chạm vào ô.'); return; }
+      const ok = sel.it.bin === k, sp = document.createElement('span');
+      sp.innerHTML = sel.it.t + (ok ? ' ✔' : ' ✘'); if (!ok) sp.className = 'no';
+      $('.in', d).appendChild(sp); sel.b.classList.remove('sel'); sel.b.classList.add('done');
+      done++; if (ok) right++;
+      feedback(fbx, ok ? 'good' : 'bad', (ok ? '✔ Đúng! ' : `✘ Chưa đúng – thẻ này thuộc ô "<b>${bins[sel.it.bin]}</b>". `) + (sel.it.e || ''));
+      sel = null; upd();
+      if (done === items.length) { toast(`Hoàn thành! Đúng ${right}/${items.length}.`); onDone && onDone(right, items.length); }
+    };
+    grid.appendChild(d);
+  });
+  const s = document.createElement('span'); s.className = 'score';
+  const again = document.createElement('button'); again.className = 'btn ghost'; again.textContent = '↻ Chơi lại';
+  again.onclick = () => sortGame(box, items, bins, { onDone });
+  const upd = () => s.textContent = `Đúng ${right}/${done} (còn ${items.length - done} thẻ)`;
+  sc.append(s, again); upd();
+  box.append(chips, grid, fbx, sc);
+}
+
+/* ===== Nối cột bằng ô chọn ===== */
+function matchGame(box, rows, opts) {
+  box.innerHTML = ''; box.classList.add('match');
+  rows.forEach(([left, ans]) => {
+    const r = document.createElement('div'); r.className = 'mrow';
+    r.innerHTML = `<div>${left}</div><select class="sel"><option value="">– chọn –</option>${opts.map(o => `<option>${o}</option>`).join('')}</select><div class="mk"></div>`;
+    r.dataset.a = ans; box.appendChild(r);
+  });
+  const row = document.createElement('div'); row.className = 'row';
+  const chk = document.createElement('button'); chk.className = 'btn main'; chk.textContent = '✔ Kiểm tra';
+  const sc = document.createElement('span'); sc.className = 'score';
+  chk.onclick = () => {
+    let k = 0;
+    $$('.mrow', box).forEach(r => { const ok = $('select', r).value === r.dataset.a; r.classList.toggle('ok', ok); r.classList.toggle('no', !ok); $('.mk', r).textContent = ok ? '✔' : '✘'; if (ok) k++; });
+    sc.textContent = `Đúng ${k}/${rows.length}`; if (k === rows.length) toast('Xuất sắc! Nối đúng tất cả.');
+  };
+  row.append(chk, sc); box.appendChild(row);
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const MAT = {
+  fe: { n: 'Kim loại (thép)', c: '#90a4ae', elec: 1, heat: 1, hit: 'Bị móp nhẹ, không vỡ', rust: 'Bị gỉ (màu nâu đỏ)', bad: { rust: 1 } },
+  cu: { n: 'Kim loại (đồng)', c: '#e07a3f', elec: 1, heat: 1, hit: 'Bị móp nhẹ, không vỡ', rust: 'Bị xỉn màu chậm' },
+  pl: { n: 'Nhựa', c: '#ef5350', elec: 0, heat: 0, hit: 'Không vỡ (hơi biến dạng)', rust: 'Không thay đổi' },
+  wo: { n: 'Gỗ', c: '#a1887f', elec: 0, heat: 0, hit: 'Không vỡ', rust: 'Dễ ẩm mốc, mục nếu để lâu', bad: { rust: 1 } },
+  ru: { n: 'Cao su', c: '#37474f', elec: 0, heat: 0, hit: 'Nảy lại (đàn hồi)', rust: 'Không thay đổi' },
+  gl: { n: 'Thuỷ tinh', c: '#b3e5fc', elec: 0, heat: 0, hit: 'Vỡ (giòn)', rust: 'Không thay đổi', bad: { hit: 1 } },
+  ce: { n: 'Gốm sứ', c: '#f5f5f5', elec: 0, heat: 0, hit: 'Vỡ (giòn)', rust: 'Không thay đổi', bad: { hit: 1 } }
+};
+(function () {
+  const svg = $('#lab'); let cur = 'fe', run = null; const done = {};
+  Object.entries(MAT).forEach(([k, m], i) => { const b = document.createElement('button'); b.dataset.v = k; b.textContent = m.n; if (!i) b.className = 'on'; b.onclick = () => { $$('#mat button').forEach(x => x.classList.toggle('on', x === b)); cur = k; idle(); }; $('#mat').appendChild(b); });
+  const bar = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="#455a64" stroke-width="2"/>`;
+  function idle() { run && run(); svg.innerHTML = `<rect width="640" height="380" fill="#fdfbff"/>` + bar(170, 170, 300, 40, MAT[cur].c) + `<text x="320" y="250" font-size="20" text-anchor="middle" font-weight="700">${MAT[cur].n}</text>`; $('#labS').textContent = 'Mẫu: ' + MAT[cur].n; $('#labFb').className = 'fb'; }
+  function record(x, val, bad) {
+    done[cur] = done[cur] || {}; done[cur][x] = [val, bad];
+    let tr = $(`#tbl tr[data-m="${cur}"]`);
+    if (!tr) { tr = document.createElement('tr'); tr.dataset.m = cur; tr.innerHTML = `<td><b>${MAT[cur].n}</b></td><td></td><td></td><td></td><td></td>`; $('#tbl').appendChild(tr); }
+    const td = tr.children[['elec', 'heat', 'hit', 'rust'].indexOf(x) + 1]; td.textContent = val; td.className = bad ? 'n' : 'y';
+  }
+  function elec(quick) {
+    const m = MAT[cur], on = m.elec;
+    let s = `<rect width="640" height="380" fill="#fdfbff"/><rect x="60" y="250" width="90" height="50" rx="6" fill="#ffca28" stroke="#5d4037" stroke-width="2"/><text x="105" y="282" font-size="18" text-anchor="middle">PIN</text>`;
+    s += `<path d="M105 250 V80 H300 M320 80 H560 V230 M150 275 H230" stroke="#c62828" stroke-width="5" fill="none"/>` + bar(230, 255, 230, 36, m.c) + `<path d="M460 273 H560 V230" stroke="#c62828" stroke-width="5" fill="none"/>`;
+    s += `<circle cx="310" cy="80" r="30" fill="${on ? '#ffeb3b' : '#eeeeee'}" stroke="#757575" stroke-width="3"/>${on ? `<circle cx="310" cy="80" r="52" fill="#ffeb3b" opacity=".35"/>` : ''}<text x="310" y="140" font-size="15" text-anchor="middle">bóng đèn</text>`;
+    svg.innerHTML = s;
+    const v = on ? 'Dẫn điện (đèn sáng)' : 'Không dẫn điện'; record('elec', v, 0);
+    if (!quick) feedback($('#labFb'), 'info', on ? '💡 Đèn sáng ⇒ <b>' + m.n + '</b> dẫn điện tốt.' : '⚫ Đèn không sáng ⇒ <b>' + m.n + '</b> không dẫn điện (cách điện).');
+  }
+  function heat(quick) {
+    const m = MAT[cur]; let t = 0; run && run();
+    const end = () => { const v = m.heat ? 'Dẫn nhiệt tốt (đầu kia nóng)' : 'Dẫn nhiệt kém (đầu kia vẫn mát)'; record('heat', v, 0); feedback($('#labFb'), 'info', m.heat ? '🔥 Sau 1 phút, đầu thanh trên đã nóng ⇒ <b>' + m.n + '</b> dẫn nhiệt tốt.' : '🧊 Đầu thanh trên vẫn mát ⇒ <b>' + m.n + '</b> dẫn nhiệt kém (cách nhiệt).'); };
+    if (quick) { end(); return; }
+    run = loop(dt => {
+      t = Math.min(1, t + dt / 3); const T = 25 + (m.heat ? 45 : 2) * t;
+      svg.innerHTML = `<rect width="640" height="380" fill="#fdfbff"/><path d="M200 170 h220 l-12 180 h-196z" fill="#e3f2fd" fill-opacity=".4" stroke="#546e7a" stroke-width="4"/><rect x="206" y="210" width="208" height="138" fill="#ef9a9a" opacity=".55"/>` + `<g transform="rotate(-20 310 260)">${bar(290, 60, 30, 260, m.c)}</g>` + `<text x="460" y="80" font-size="34">✋</text><text x="470" y="130" font-size="22" font-weight="800" fill="${T > 50 ? '#d32f2f' : '#1565c0'}">${fmt(T, 0)} °C</text><text x="230" y="200" font-size="15">nước nóng 80 °C</text>`;
+      $('#labS').textContent = `Nhúng một đầu vào nước nóng… ${Math.round(t * 60)} giây`;
+      if (t >= 1) { run(); run = null; end(); }
+    });
+  }
+  function hit(quick) {
+    const m = MAT[cur], br = !!(m.bad && m.bad.hit); let t = 0; run && run();
+    const end = () => { record('hit', m.hit, br); feedback($('#labFb'), br ? 'bad' : 'info', `🔨 ${m.hit}. ` + (br ? '<b>' + m.n + '</b> giòn, dễ vỡ – cần nhẹ tay khi sử dụng.' : '<b>' + m.n + '</b> chịu va đập tốt.')); };
+    if (quick) { end(); return; }
+    run = loop(dt => {
+      t += dt; const y = Math.min(300, 60 + t * t * 400);
+      let s = `<rect width="640" height="380" fill="#fdfbff"/><rect y="330" width="640" height="50" fill="#bcaaa4"/>`;
+      if (y < 300 || !br) s += `<g transform="translate(0 ${y - 170 + (y >= 300 && cur === 'ru' ? -Math.abs(Math.sin(t * 6)) * 60 * Math.max(0, 1.6 - t) : 0)})">${bar(250, 170, 140, 30, m.c)}</g>`;
+      else for (let i = 0; i < 7; i++) s += `<polygon points="${250 + i * 22},${318} ${266 + i * 22},${305 + (i % 3) * 4} ${276 + i * 22},${326}" fill="${m.c}" stroke="#455a64" transform="rotate(${i * 25 - 60} ${266 + i * 22} 318)"/>`;
+      s += `<text x="320" y="40" font-size="16" text-anchor="middle">Thả mẫu từ độ cao 1 m xuống nền cứng</text>`;
+      svg.innerHTML = s;
+      if (t > 1.7) { run(); run = null; end(); }
+    });
+  }
+  function rust(quick) {
+    const m = MAT[cur], bad = !!(m.bad && m.bad.rust);
+    const end = () => { record('rust', m.rust, bad); feedback($('#labFb'), bad ? 'bad' : 'info', `💧 Sau 1 tuần trong không khí ẩm: ${m.rust}.` + (cur === 'fe' ? ' Sắt, thép bị <b>ăn mòn (gỉ)</b> – cần sơn, mạ, bôi dầu mỡ để bảo vệ.' : cur === 'wo' ? ' Đồ gỗ cần để nơi khô ráo, sơn phủ, chống mối mọt.' : '')); };
+    if (quick) { end(); return; }
+    let s = `<rect width="640" height="380" fill="#e8f5e9"/><text x="40" y="50" font-size="18">📅 Sau 7 ngày trong không khí ẩm</text>` + bar(170, 170, 300, 40, cur === 'fe' ? '#8d4a2a' : cur === 'wo' ? '#6d5b4b' : m.c);
+    if (cur === 'fe') for (let i = 0; i < 25; i++) s += `<circle cx="${180 + Math.random() * 280}" cy="${175 + Math.random() * 30}" r="${2 + Math.random() * 5}" fill="#bf5b2a"/>`;
+    if (cur === 'wo') for (let i = 0; i < 12; i++) s += `<circle cx="${180 + Math.random() * 280}" cy="${175 + Math.random() * 30}" r="${3 + Math.random() * 4}" fill="#33691e" opacity=".6"/>`;
+    svg.innerHTML = s; end();
+  }
+  const F = { elec, heat, hit, rust };
+  $$('[data-x]').forEach(b => b.onclick = () => F[b.dataset.x]());
+  $('#allBtn').onclick = () => { const keep = cur; Object.keys(MAT).forEach(k => { cur = k; elec(1); heat(1); hit(1); rust(1); }); cur = keep; idle(); toast('Đã điền đầy đủ bảng kết quả. Hãy so sánh các vật liệu!'); };
+  idle();
+})();
+matchGame($('#m1'), [
+  ['🍲 Thân nồi nấu canh', 'Kim loại'], ['🫕 Tay cầm, núm vung nồi', 'Nhựa'], ['🔌 Lõi dây điện', 'Kim loại'], ['🔌 Vỏ bọc dây điện', 'Nhựa'], ['🛞 Lốp xe đạp', 'Cao su'],
+  ['🪟 Cửa sổ lấy ánh sáng', 'Thuỷ tinh'], ['🍚 Bát ăn cơm', 'Gốm, sứ'], ['🪑 Bàn ghế học sinh', 'Gỗ']
+], ['Kim loại', 'Nhựa', 'Gỗ', 'Cao su', 'Thuỷ tinh', 'Gốm, sứ']);
+sortGame($('#g1'), [
+  { t: '🥫 Lon nước ngọt', bin: 0 }, { t: '🔩 Đinh, ốc cũ', bin: 0 }, { t: '🍳 Chảo hỏng', bin: 0 },
+  { t: '🧴 Chai nhựa', bin: 1 }, { t: '🥤 Cốc nhựa', bin: 1 }, { t: '🪣 Xô nhựa vỡ', bin: 1 },
+  { t: '🍾 Chai thuỷ tinh', bin: 2 }, { t: '🫙 Lọ thuỷ tinh', bin: 2 },
+  { t: '📰 Báo cũ', bin: 3 }, { t: '📦 Thùng các-tông', bin: 3 }, { t: '📒 Vở đã dùng hết', bin: 3 }
+], ['🔩 Kim loại', '🧴 Nhựa', '🍾 Thuỷ tinh', '📰 Giấy']);
+buildQuiz($('#quiz'), [
+  { q: 'Vật liệu nào sau đây dẫn điện tốt?', o: ['Đồng', 'Nhựa', 'Cao su', 'Gỗ khô'], a: 0 },
+  { q: 'Vì sao vỏ dây điện thường làm bằng nhựa?', o: ['Vì nhựa cách điện', 'Vì nhựa dẫn điện tốt', 'Vì nhựa dẫn nhiệt tốt', 'Vì nhựa dễ vỡ'], a: 0 },
+  { q: 'Tính chất nào là của thuỷ tinh?', o: ['Trong suốt, giòn, dễ vỡ', 'Đàn hồi tốt', 'Dẫn điện tốt', 'Dễ bị gỉ'], a: 0 },
+  { q: 'Lốp xe được làm từ cao su vì cao su', o: ['có tính đàn hồi, chịu mài mòn', 'dẫn nhiệt tốt', 'trong suốt', 'dẫn điện tốt'], a: 0 },
+  { q: 'Đồ dùng bằng sắt để lâu ngoài không khí ẩm thường bị', o: ['gỉ', 'vỡ', 'mốc', 'tan chảy'], a: 0 },
+  { q: 'Để chống gỉ cho cánh cổng sắt, người ta thường', o: ['sơn phủ bên ngoài', 'ngâm vào nước', 'để ngoài mưa', 'hơ nóng thường xuyên'], a: 0 },
+  { q: 'Gạch, ngói, bát đĩa thuộc loại vật liệu nào?', o: ['Gốm', 'Kim loại', 'Nhựa', 'Cao su'], a: 0 },
+  { q: 'Việc làm nào góp phần sử dụng vật liệu bền vững?', o: ['Phân loại rác để tái chế', 'Dùng nhiều túi nilon', 'Vứt chai nhựa ra sông', 'Đốt rác nhựa'], a: 0 },
+  { q: 'Thân nồi nấu bằng kim loại vì kim loại', o: ['dẫn nhiệt tốt, bền', 'cách nhiệt tốt', 'nhẹ, dễ vỡ', 'trong suốt'], a: 0 },
+  { q: 'Nhược điểm lớn của đồ nhựa đối với môi trường là', o: ['khó phân huỷ trong tự nhiên', 'dễ bị gỉ', 'dẫn điện', 'dễ vỡ'], a: 0 }
+]);
+</script>
+</body>
+</html>
